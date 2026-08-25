@@ -1,40 +1,107 @@
 # Mean-Reversion Stability in China A-Shares
 
-This repository studies whether mean-reverting relationships between China
-A-share stocks remain stable out of sample. The research focuses on the
-reproducibility and robustness of statistical relationships across time; it
-does **not** yet implement pair selection, portfolio construction, or
-backtesting.
+This repository studies whether residual-spread mean reversion between
+economically related China A-share stocks remains stable out of sample under an
+annual walk-forward design.
 
-## Research pipeline
+## Research question
 
-1. Place source market data in `data/raw/` (never committed).
-2. Clean and standardize inputs into `data/intermediate/`.
-3. Build analysis-ready datasets in `data/processed/`.
-4. Implement reusable research code in `src/` and validate it in `tests/`.
-5. Use `notebooks/` only for inspection, diagnostics, and analysis.
-6. Write generated tables, figures, and diagnostics to `outputs/`.
+How stable are formation-period mean-reverting stock-pair relationships when
+they are evaluated in the following out-of-sample trading year?
 
-Configuration defaults live in `config/baseline.yaml`. Research decisions and
-methodological notes belong in `docs/`.
+## Current research design
 
-## Setup
+- Market and frequency: China A-shares, daily data.
+- Prototype area: pharmaceutical/healthcare.
+- Main taxonomy path: `医药生物 / 化学制药 / 医药化学制剂`.
+- Economic universe: fixed static snapshot of 63 stocks.
+- Prototype price source: Sina through AKShare, uniformly `qfq` adjusted.
+- Provider availability: 59 Sina-available stocks and four unavailable stocks;
+  all 63 remain economic-universe members.
+- Walk-forward schedule: 36 calendar months of formation followed by 12 calendar
+  months of trading, rolled annually.
+- Basic formation eligibility: verified listing by formation start, full
+  observable formation span, and at least 95% coverage against a common market
+  calendar.
+- Complete annual OOS windows run through 2025. The 2026 YTD window is separate
+  incomplete/pseudo-live evidence.
 
-Requires Python 3.11 or newer.
+The planned core pair baseline uses formation-period return-correlation
+screening, Top `K = 5`, a log-price OLS residual spread, an ADF screen at
+`p < 0.05`, and a rolling residual-spread Z-score. These analyses have **not**
+yet been run.
+
+## Project status
+
+**Milestone reached: Data Acquisition & Eligibility.**
+
+Completed work includes taxonomy inventory, fixed-universe construction,
+listing/provider metadata, 59 per-stock Sina price files, source diagnostics,
+and annual walk-forward eligibility diagnostics. The final clean panel, pair
+selection, OLS, ADF, signals, transaction-cost analysis, and backtests have not
+started.
+
+## Repository map
+
+```text
+configs/                       Baseline configuration
+data/
+  raw/                         Immutable local inputs; ignored by Git
+    metadata/taxonomy/         Company and industry snapshots
+    prices/sina/               Uniform per-stock Sina/qfq files
+    legacy_exports/            Preserved non-core source exports and logs
+  intermediate/
+    universe/                  Universe, metadata, availability, eligibility
+    validation/                Future validation artifacts
+    panels/                    Future aligned intermediate panels
+  processed/
+    panels/                    Future final clean panels
+    core/                      Future core-analysis datasets
+    extension/                 Future extension-only datasets
+docs/                          Research protocol, data notes, decisions, results
+src/
+  data/                        Production data-acquisition code
+  core/                        Core spread-research code
+  extension/                   Separately scoped extensions
+tests/                         Tests organized by source responsibility
+notebooks/                     Inspection and analysis only
+prototypes/                    Preserved single-stock AKShare workflow
+outputs/                       Generated diagnostics, tables, and figures
+```
+
+Start with:
+
+- [`docs/01_research_design.md`](docs/01_research_design.md)
+- [`docs/02_data.md`](docs/02_data.md)
+- [`docs/03_methodology.md`](docs/03_methodology.md)
+- [`docs/research_decisions.md`](docs/research_decisions.md)
+
+## Reproducibility
+
+Python 3.11 or newer is required. Use the repository-specific virtual
+environment rather than a global Python installation:
 
 ```bash
 python -m venv .venv
-python -m pip install -e ".[dev]"
 ```
 
-Run the test suite with:
+Activate it, then install only declared project and test dependencies:
 
 ```bash
-pytest
+python -m pip install -e ".[dev]"
+python -m pytest
 ```
 
-## Data policy
+The production downloader is `src/data/download_prices.py`. Raw prices are
+cached per ticker and are deliberately excluded from Git. Reproduction of the
+current local datasets also requires provider access and the source/provenance
+conditions documented in [`docs/02_data.md`](docs/02_data.md).
 
-Raw market data and generated datasets are intentionally excluded from Git.
-Only `.gitkeep` placeholders are tracked inside `data/` and `outputs/`. Do not
-force-add proprietary, licensed, or large generated data files.
+## Data and research policy
+
+- Never force-add raw market data or generated datasets.
+- Do not mix providers inside a saved research dataset.
+- Do not forward-fill missing prices without a separately approved protocol.
+- Keep notebooks for inspection and analysis; reusable logic belongs in `src/`.
+- Keep core and extension models separate.
+- Do not report 2026 YTD as comparable to a complete 12-month OOS window.

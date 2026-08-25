@@ -1,8 +1,9 @@
-"""Download and validate daily China A-share prices from AKShare.
+"""Download and validate daily China A-share prices from Sina via AKShare.
 
-The default ``qfq`` adjustment is a prototype convention. AKShare's adjusted
-history is not treated here as point-in-time data and must not be used as such
-without a separate bias and methodology review.
+Sina and ``qfq`` are explicit prototype conventions. The resulting histories
+are not asserted to be production-quality, survivorship-free, or point-in-time
+adjusted. Provider availability is separate from economic-universe membership
+and from future walk-forward eligibility.
 """
 
 from __future__ import annotations
@@ -19,35 +20,27 @@ import pandas as pd
 
 LOGGER = logging.getLogger(__name__)
 
+PROVIDER = "sina"
+ADJUSTMENT = "qfq"
+SINA_OPEN_END_DATE = "21000118"
+DEFAULT_OUTPUT_DIR = Path("data/raw/prices/sina")
+
+REQUIRED_PRICE_COLUMNS = [
+    "date", "ticker", "open", "high", "low", "close", "volume", "amount",
+    "provider", "adjustment",
+]
 OUTPUT_COLUMNS = [
-    "date",
-    "ticker",
-    "open",
-    "high",
-    "low",
-    "close",
-    "volume",
-    "amount",
-    "adjust",
+    "date", "ticker", "open", "high", "low", "close", "volume", "amount",
+    "outstanding_share", "turnover", "provider", "adjustment",
 ]
 
-_TICKER_PATTERN = re.compile(r"^(?P<code>\d{6})\.(?P<exchange>SZ|SH|BJ)$")
+_TICKER_PATTERN = re.compile(r"^(?P<code>\d{6})\.(?P<exchange>SZ|SH)$")
 _COLUMN_ALIASES = {
-    "日期": "date",
-    "date": "date",
-    "股票代码": "source_code",
-    "开盘": "open",
-    "open": "open",
-    "最高": "high",
-    "high": "high",
-    "最低": "low",
-    "low": "low",
-    "收盘": "close",
-    "close": "close",
-    "成交量": "volume",
-    "volume": "volume",
-    "成交额": "amount",
-    "amount": "amount",
+    "日期": "date", "date": "date", "开盘": "open", "open": "open",
+    "最高": "high", "high": "high", "最低": "low", "low": "low",
+    "收盘": "close", "close": "close", "成交量": "volume", "volume": "volume",
+    "成交额": "amount", "amount": "amount",
+    "outstanding_share": "outstanding_share", "turnover": "turnover",
 }
 
 
@@ -59,17 +52,18 @@ class PriceDataValidationError(ValueError):
         super().__init__("; ".join(issues))
 
 
-def ticker_to_akshare_symbol(ticker: str) -> str:
-    """Convert an exchange-qualified ticker to AKShare's six-digit symbol."""
+def ticker_to_akshare_symbol(ticker: str, *, provider: str = PROVIDER) -> str:
+    """Convert ``000001.SZ``/``600519.SH`` to Sina's prefixed symbol."""
 
+    if provider != PROVIDER:
+        raise ValueError(f"Unsupported provider {provider!r}; only 'sina' is allowed")
     normalized = str(ticker).strip().upper()
     match = _TICKER_PATTERN.fullmatch(normalized)
     if match is None:
         raise ValueError(
-            f"Invalid A-share ticker {ticker!r}; expected formats such as "
-            "'000001.SZ' or '600519.SH'."
+            f"Invalid A-share ticker {ticker!r}; expected '000001.SZ' or '600519.SH'."
         )
-    return match.group("code")
+    return f"{match.group('exchange').lower()}{match.group('code')}"
 
 
 def _normalize_date(value: Any, field_name: str) -> pd.Timestamp:
@@ -90,30 +84,59 @@ def normalize_price_frame(
     raw: pd.DataFrame,
     *,
     ticker: str,
-    adjust: str,
+    provider: str = PROVIDER,
+    adjustment: str = ADJUSTMENT,
 ) -> pd.DataFrame:
-    """Standardize an AKShare ``stock_zh_a_hist`` response."""
+    """Standardize a Sina response without filling, dropping, or merging rows."""
 
+    if provider != PROVIDER:
+        raise ValueError(f"Unsupported provider {provider!r}; only 'sina' is allowed")
+    if adjustment != ADJUSTMENT:
+        raise ValueError(
+            f"Unsupported adjustment {adjustment!r}; prototype convention is 'qfq'"
+        )
     if raw is None or raw.empty:
-        raise PriceDataValidationError(["AKShare returned no rows"])
+        raise PriceDataValidationError(["AKShare Sina returned no rows"])
 
-    renamed = raw.rename(
-        columns={column: _COLUMN_ALIASES.get(str(column), str(column)) for column in raw.columns}
+    source = raw.copy()
+    if "date" not in source.columns and "日期" not in source.columns:
+        source = source.reset_index()
+        first_column = source.columns[0]
+        if str(first_column) in {"index", "日期"}:
+            source.rename(columns={first_column: "date"}, inplace=True)
+    renamed = source.rename(
+        columns={
+            column: _COLUMN_ALIASES.get(str(column), str(column))
+            for column in source.columns
+        }
     )
     required_source = ["date", "open", "high", "low", "close", "volume", "amount"]
-    missing_columns = [column for column in required_source if column not in renamed.columns]
+    missing_columns = [
+        column for column in required_source if column not in renamed.columns
+    ]
     if missing_columns:
         raise PriceDataValidationError(
-            [f"AKShare response is missing required columns: {missing_columns}"]
+            [f"AKShare Sina response is missing required columns: {missing_columns}"]
         )
 
-    result = renamed[required_source].copy()
-    result.insert(1, "ticker", ticker)
-    result["adjust"] = adjust
-    result["date"] = pd.to_datetime(result["date"], errors="coerce")
-    for column in ["open", "high", "low", "close", "volume", "amount"]:
-        result[column] = pd.to_numeric(result[column], errors="coerce")
-    result = result[OUTPUT_COLUMNS].sort_values("date").reset_index(drop=True)
+    renamed.insert(1, "ticker", ticker)
+    renamed["provider"] = provider
+    renamed["adjustment"] = adjustment
+    renamed["date"] = pd.to_datetime(renamed["date"], errors="coerce")
+    numeric_columns = [
+        column
+        for column in [
+            "open", "high", "low", "close", "volume", "amount",
+            "outstanding_share", "turnover",
+        ]
+        if column in renamed.columns
+    ]
+    for column in numeric_columns:
+        renamed[column] = pd.to_numeric(renamed[column], errors="coerce")
+
+    known = [column for column in OUTPUT_COLUMNS if column in renamed.columns]
+    extras = [column for column in renamed.columns if column not in known]
+    result = renamed[known + extras].sort_values("date").reset_index(drop=True)
     validate_price_data(result)
     return result
 
@@ -122,33 +145,35 @@ def validate_price_data(frame: pd.DataFrame) -> None:
     """Raise with all detected violations; never fill or drop observations."""
 
     issues: list[str] = []
-    missing_columns = [column for column in OUTPUT_COLUMNS if column not in frame.columns]
+    missing_columns = [
+        column for column in REQUIRED_PRICE_COLUMNS if column not in frame.columns
+    ]
     if missing_columns:
-        issues.append(f"missing output columns: {missing_columns}")
-        raise PriceDataValidationError(issues)
+        raise PriceDataValidationError([f"missing output columns: {missing_columns}"])
 
     invalid_dates = int(frame["date"].isna().sum())
     if invalid_dates:
         issues.append(f"{invalid_dates} missing or invalid dates")
-
     duplicate_dates = int(frame["date"].duplicated(keep=False).sum())
     if duplicate_dates:
         issues.append(f"{duplicate_dates} rows have duplicate dates")
 
-    missing_close = int(frame["close"].isna().sum())
-    if missing_close:
-        issues.append(f"{missing_close} rows have missing close prices")
-
     price_columns = ["open", "high", "low", "close"]
+    for column in price_columns:
+        missing = int(frame[column].isna().sum())
+        if missing:
+            issues.append(f"{missing} rows have missing {column} prices")
     non_positive = int((frame[price_columns] <= 0).any(axis=1).sum())
     if non_positive:
         issues.append(f"{non_positive} rows have non-positive prices")
-
     for column in ["volume", "amount"]:
         missing = int(frame[column].isna().sum())
         if missing:
             issues.append(f"{missing} rows have missing {column}")
-
+    if not frame["provider"].eq(PROVIDER).all():
+        issues.append("provider metadata is not uniformly 'sina'")
+    if not frame["adjustment"].eq(ADJUSTMENT).all():
+        issues.append("adjustment metadata is not uniformly 'qfq'")
     if issues:
         raise PriceDataValidationError(issues)
 
@@ -157,18 +182,24 @@ def _status(
     ticker: str,
     *,
     success: bool,
+    cached: bool = False,
     rows: int = 0,
     start_date: str | None = None,
     end_date: str | None = None,
     error: str | None = None,
+    elapsed_seconds: float = 0.0,
 ) -> dict[str, Any]:
     return {
         "ticker": ticker,
+        "provider": PROVIDER,
+        "adjustment": ADJUSTMENT,
         "success": success,
+        "cached": cached,
         "rows": rows,
         "start_date": start_date,
         "end_date": end_date,
         "error": error,
+        "elapsed_seconds": round(elapsed_seconds, 3),
     }
 
 
@@ -177,8 +208,8 @@ def _existing_file_status(
     *,
     ticker: str,
     requested_start: pd.Timestamp,
-    requested_end: pd.Timestamp,
-    adjust: str,
+    requested_end: pd.Timestamp | None,
+    elapsed_seconds: float,
 ) -> dict[str, Any] | None:
     if not path.exists():
         return None
@@ -186,52 +217,59 @@ def _existing_file_status(
         existing = pd.read_parquet(path)
         validate_price_data(existing)
         dates = pd.to_datetime(existing["date"], errors="coerce")
-        same_adjustment = "adjust" in existing and bool(
-            existing["adjust"].eq(adjust).all()
-        )
-        covers_range = bool(
-            not dates.empty
-            and dates.min() <= requested_start
-            and dates.max() >= requested_end
-        )
-        if same_adjustment and covers_range:
-            LOGGER.info("Skipping %s; existing file covers requested range", ticker)
+        covers_start = bool(not dates.empty and dates.min() <= requested_start)
+        covers_end = bool(requested_end is None or dates.max() >= requested_end)
+        if covers_start and covers_end:
+            LOGGER.info("Skipping %s; valid Sina/qfq cache is reusable", ticker)
             return _status(
                 ticker,
                 success=True,
+                cached=True,
                 rows=len(existing),
                 start_date=dates.min().date().isoformat(),
                 end_date=dates.max().date().isoformat(),
-                error=None,
+                elapsed_seconds=elapsed_seconds,
             )
-    except Exception as exc:  # A corrupt/incompatible cache should trigger refresh.
+    except Exception as exc:
         LOGGER.warning("Could not reuse existing file %s: %s", path, exc)
     return None
 
 
 def download_stock_daily(
     ticker: str,
-    start_date: Any,
-    end_date: Any,
-    adjust: str = "qfq",
-    output_dir: str | Path = "data/raw/prices",
+    start_date: Any = "2015-01-01",
+    end_date: Any | None = None,
     *,
+    provider: str = PROVIDER,
+    adjustment: str = ADJUSTMENT,
+    output_dir: str | Path = DEFAULT_OUTPUT_DIR,
     force: bool = False,
     max_retries: int = 3,
-    backoff_seconds: float = 2.0,
+    backoff_seconds: float = 5.0,
 ) -> dict[str, Any]:
-    """Download, validate, and persist one stock's daily price history.
+    """Download, validate, and atomically persist one Sina daily history.
 
-    ``qfq`` is only a prototype convention. The returned series must not be
-    described as point-in-time adjusted without additional methodology work.
+    ``end_date=None`` requests Sina's open-ended maximum and retains every
+    observation returned through the endpoint's latest available trading date.
+    A valid existing Parquet is a cache hit for open-ended requests; use
+    ``force=True`` when intentionally refreshing it later.
     """
 
+    started = time.perf_counter()
     normalized_ticker = str(ticker).strip().upper()
     try:
-        symbol = ticker_to_akshare_symbol(normalized_ticker)
+        if provider != PROVIDER:
+            raise ValueError(
+                "provider must be explicitly 'sina'; no fallback is allowed"
+            )
+        if adjustment != ADJUSTMENT:
+            raise ValueError("adjustment must be 'qfq' for the prototype")
+        symbol = ticker_to_akshare_symbol(normalized_ticker, provider=provider)
         requested_start = _normalize_date(start_date, "start_date")
-        requested_end = _normalize_date(end_date, "end_date")
-        if requested_start > requested_end:
+        requested_end = (
+            None if end_date is None else _normalize_date(end_date, "end_date")
+        )
+        if requested_end is not None and requested_start > requested_end:
             raise ValueError("start_date must be on or before end_date")
         if max_retries < 1:
             raise ValueError("max_retries must be at least 1")
@@ -245,7 +283,7 @@ def download_stock_daily(
                 ticker=normalized_ticker,
                 requested_start=requested_start,
                 requested_end=requested_end,
-                adjust=adjust,
+                elapsed_seconds=time.perf_counter() - started,
             )
             if cached is not None:
                 return cached
@@ -254,32 +292,32 @@ def download_stock_daily(
         last_error: Exception | None = None
         for attempt in range(1, max_retries + 1):
             try:
-                raw = ak.stock_zh_a_hist(
+                raw = ak.stock_zh_a_daily(
                     symbol=symbol,
-                    period="daily",
                     start_date=_akshare_date(requested_start),
-                    end_date=_akshare_date(requested_end),
-                    adjust=adjust,
+                    end_date=(
+                        SINA_OPEN_END_DATE
+                        if requested_end is None
+                        else _akshare_date(requested_end)
+                    ),
+                    adjust=adjustment,
                 )
                 break
             except Exception as exc:
                 last_error = exc
                 LOGGER.warning(
-                    "AKShare download failed for %s (attempt %s/%s): %s",
-                    normalized_ticker,
-                    attempt,
-                    max_retries,
-                    exc,
+                    "Sina download failed for %s (attempt %s/%s): %s",
+                    normalized_ticker, attempt, max_retries, exc,
                 )
                 if attempt < max_retries:
                     time.sleep(backoff_seconds * (2 ** (attempt - 1)))
         if raw is None:
-            raise RuntimeError(f"AKShare failed after {max_retries} attempts: {last_error}")
+            raise RuntimeError(
+                f"Sina failed after {max_retries} attempts: {last_error}"
+            )
 
         result = normalize_price_frame(
-            raw,
-            ticker=normalized_ticker,
-            adjust=adjust,
+            raw, ticker=normalized_ticker, provider=provider, adjustment=adjustment,
         )
         destination.parent.mkdir(parents=True, exist_ok=True)
         temporary = destination.with_suffix(".tmp.parquet")
@@ -293,25 +331,39 @@ def download_stock_daily(
             rows=len(result),
             start_date=dates.min().date().isoformat(),
             end_date=dates.max().date().isoformat(),
-            error=None,
+            elapsed_seconds=time.perf_counter() - started,
         )
     except Exception as exc:
         LOGGER.exception("Daily-price download failed for %s", normalized_ticker)
-        return _status(normalized_ticker, success=False, error=str(exc))
+        return _status(
+            normalized_ticker,
+            success=False,
+            error=str(exc),
+            elapsed_seconds=time.perf_counter() - started,
+        )
 
 
 def download_stock_daily_batch(
     tickers: Iterable[str],
-    start_date: Any,
-    end_date: Any,
+    start_date: Any = "2015-01-01",
+    end_date: Any | None = None,
+    *,
+    delay_seconds: float = 5.0,
     **kwargs: Any,
 ) -> list[dict[str, Any]]:
-    """Download multiple tickers, logging failures and continuing the batch."""
+    """Download tickers sequentially, pacing requests and continuing failures."""
 
+    if delay_seconds < 0:
+        raise ValueError("delay_seconds cannot be negative")
+    ticker_list = list(tickers)
     statuses = []
-    for ticker in tickers:
-        status = download_stock_daily(ticker, start_date, end_date, **kwargs)
+    for position, ticker in enumerate(ticker_list):
+        status = download_stock_daily(
+            ticker, start_date=start_date, end_date=end_date, **kwargs,
+        )
         statuses.append(status)
         if not status["success"]:
             LOGGER.error("Batch item failed: %s: %s", ticker, status["error"])
+        if position < len(ticker_list) - 1:
+            time.sleep(delay_seconds)
     return statuses

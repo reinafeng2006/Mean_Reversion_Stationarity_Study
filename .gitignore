@@ -29,17 +29,30 @@ Thumbs.db
 data/raw/**
 data/intermediate/**
 data/processed/**
-!data/raw/.gitkeep
-!data/intermediate/.gitkeep
-!data/processed/.gitkeep
+!data/raw/**/
+!data/intermediate/**/
+!data/processed/**/
+!data/raw/**/.gitkeep
+!data/intermediate/**/.gitkeep
+!data/processed/**/.gitkeep
+!data/raw/README.md
+!data/intermediate/README.md
+!data/processed/README.md
 
 # Generated research artifacts
 outputs/tables/**
 outputs/figures/**
 outputs/diagnostics/**
-!outputs/tables/.gitkeep
-!outputs/figures/.gitkeep
-!outputs/diagnostics/.gitkeep
+!outputs/tables/**/
+!outputs/figures/**/
+!outputs/diagnostics/**/
+!outputs/tables/**/.gitkeep
+!outputs/figures/**/.gitkeep
+!outputs/diagnostics/**/.gitkeep
+
+# Preserved prototype inputs and generated figures
+prototypes/data/**
+prototypes/output/**
 
 # Common large data formats anywhere in the repository
 *.parquet
