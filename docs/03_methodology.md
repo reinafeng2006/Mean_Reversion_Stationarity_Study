@@ -1572,6 +1572,132 @@ cannot use information from the execution observation: confirmation dated `t`
 uses data only through `t-1`, and execution occurs at the next common
 observation. These rules resolve all remaining Stage VI-C reporting ambiguity.
 
+## Methodology Stage VII: robustness and sensitivity analysis
+
+Stage VII is frozen as one-factor-at-a-time sensitivity analysis, not model
+selection or parameter optimization. The authoritative baseline remains Top
+`K=5`, raw Engle-Granger `p<0.05`, 36-month formation, 12-month OOS, the
+formation-fixed OLS spread, rolling normalization `L=60`, entry at
+`abs(Z)>=2`, exit at `abs(Z)<0.5`, next-common-observation execution,
+5/10/20-bps costs, and 95% coverage. No robustness result may replace it.
+
+The conclusion-level targets are: **R1**, OOS stationarity persistence is weak;
+**R2**, rolling normalization absorbs substantial local instability; **R3**,
+baseline trading retains some economic usefulness despite weak persistence;
+**R4**, relationship/beta drift is descriptively associated with worse OOS
+performance; **R5**, dynamic-beta adaptation does not improve the baseline
+economically; and **R6**, persistence deterioration has online early-warning
+information while permanent deactivation does not improve economically. For
+each applicable family, classify each target as preserved, weakened, reversed,
+or not comparable using rules frozen before results are viewed.
+
+### Prespecified robustness families
+
+- **A — Top-K screening:** evaluate `K in {3,5,10}`, retaining 5 as baseline.
+  Rebuild directed rankings, the undirected candidate union, and required
+  downstream samples; report sample-size changes and never select K.
+- **B — cointegration selection:** compare baseline raw `p<0.05` with
+  within-formation-window BH FDR at `q=0.05`, applied across Stage I candidate
+  raw Engle-Granger p-values. Separately evaluate raw
+  `alpha_EG in {0.01,0.05,0.10}`. Preserve all raw p-values and report selected
+  counts, OOS survival, and relevant Stage IV outcomes.
+- **C — rolling normalization:** evaluate `L in {20,40,60,120}`, retaining 60
+  as baseline and holding all other Stage IV rules fixed. Report valid-Z
+  coverage, extreme-Z frequency, trades, gross return, 10-bps net return,
+  gross Sharpe, and turnover.
+- **D — entry/exit surface:** evaluate every cell of
+  `z_entry in {1.5,2.0,2.5}` by `z_exit in {0.0,0.5}`. The baseline cell is
+  2.0/0.5. Present the full surface without identifying an optimal cell.
+- **E — transaction costs:** use only the frozen 5, 10, and 20 bps scenarios,
+  reusing Stage IV artifacts where possible and adding no new levels.
+- **F — data coverage:** evaluate `{0.90,0.95,0.98}`, retaining 0.95 as
+  baseline. Rebuild eligibility against the independent calendar and required
+  downstream samples without changing listing rules, the economic universe,
+  observed-only prices, or the no-fill policy.
+
+Change exactly one family relative to baseline. The only joint variation is
+the explicitly frozen 3-by-2 entry/exit surface. Cross-products such as
+`K × alpha × L × entry × exit × coverage` are prohibited. Complete 2018-2025
+windows determine primary conclusions; report 2026 YTD separately.
+
+For each specification eventually report its identity, sample size, Stage II
+survival and rolling-Z absorption where applicable, Stage IV gross return,
+10-bps net return, gross Sharpe, turnover, and applicable R1-R6 statuses. Treat
+smooth behavior and broad plateaus as robustness and isolated peaks or sign
+reversals as sensitivity; neither permits baseline replacement. Do not attach
+conventional significance claims to every cell. BH in Family B addresses the
+formation-screen multiple-testing problem only.
+
+Future artifacts must be isolated under
+`data/processed/core/robustness/`, `outputs/tables/core/robustness/`, and
+`outputs/figures/core/robustness/`, with separate diagnostics and a module such
+as `src/core/robustness.py`. Never overwrite Stage I-VI-C artifacts.
+
+### Frozen Stage VII implementation conventions
+
+For Family D, `z_exit=0.0` means a directional zero-crossing exit rather than
+the impossible condition `abs(Z)<0`. Exit a long-spread state when `Z_t>=0`
+and a short-spread state when `Z_t<=0`. For positive exit thresholds retain
+the ordinary symmetric rule `abs(Z_t)<z_exit`, so 0.5 is unchanged. Preserve
+next-common-observation execution and the prohibition on direct reversal.
+
+Use perturbation-point-specific minimum downstream recomputation:
+
+| Family | Recompute | Applicable targets |
+|---|---|---|
+| A — Top K | Stage I construction/selection, II, III, IV, V-A | R1, R2, R3, R4 |
+| B — cointegration selection | Reuse candidate statistics; change selection, then recompute II, III, IV, V-A | R1, R2, R3, R4 |
+| C — rolling lookback | Stage IV normalization, signals, paths, and accounting only | R2, R3 |
+| D — entry/exit surface | Stage IV signal/state/trading paths and accounting only; retain L=60 normalization | R3 |
+| E — costs | Reuse gross paths, signals, states, weights, and turnover; recalculate cost-dependent outcomes only | R3 |
+| F — coverage | Eligibility, then I, II, III, IV, V-A | R1, R2, R3, R4 |
+
+Family B must reuse existing valid Stage I candidate correlations, OLS, and
+cointegration statistics rather than recomputing them. Families A and F stop
+after V-A. No family reruns Stage V-B, VI-A, VI-B, or VI-C. R5 and R6 are
+therefore recorded exactly as “not re-estimated under Stage VII perturbations;
+retained as frozen secondary experimental findings.” They cannot be labelled
+preserved or reversed from analyses that were not run.
+
+Do not recalibrate `lambda_star`, dynamic-beta state-noise parameters, Stage
+VI-C thresholds, warning streaks, detector rules, or any adaptive quantity.
+Stage VII stops at the family-specific depth above.
+
+The observational unit is the valid pair-window with equal weight. Primary
+pooled summaries report the median and valid pair-window count; the mean is
+supplementary. Temporal summaries report year-by-year medians and valid counts.
+Do not reweight by pair, stock, trades, year, liquidity, or OOS observations.
+When K or coverage changes composition, report the new sample directly rather
+than neutralizing it. Keep 2026 YTD separate.
+
+For Family B, run standard BH at `q=0.05` independently within each formation
+window over exactly the candidate pairs with a valid Engle-Granger test and a
+finite raw p-value. Failed or non-finite tests remain in audit records, are
+excluded from the ranking denominator, receive no artificial p-value, are
+never selected, and are counted separately. Preserve all original raw p-values
+and never pool BH across windows.
+
+For each applicable R1-R4 target, inspect the complete prespecified alternative
+set and use these qualitative categories without arbitrary percentage cutoffs:
+
+- **Preserved:** the substantive direction is broadly consistent across the
+  alternatives without a systematic materially opposite pattern.
+- **Weakened:** the original direction remains visible overall but moves
+  materially toward neutrality or is supported by only part of the set.
+- **Reversed:** alternatives show a systematic substantive conclusion opposite
+  to baseline.
+- **Not comparable:** the target was not recomputed/applicable or the changed
+  structure prevents a valid direct comparison.
+
+Classification cannot select a specification. Production must expose the full
+mechanical evidence, and qualitative interpretation must trace to the complete
+table rather than one cell. For Families C and D, report every prespecified
+cell, sample size, relevant metric, and direction relative to baseline without
+ranking or naming a winner. An isolated strong cell is sensitivity evidence.
+
+These conventions resolve all identified Stage VII implementation ambiguity.
+No Stage VII calculation has been executed or inspected.
+
 ## Later stages not yet frozen or implemented
 
 Stage IV now produces signals, positions, pair-window PnL, absorption

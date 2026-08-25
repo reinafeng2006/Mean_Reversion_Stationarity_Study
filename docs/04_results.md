@@ -1,5 +1,15 @@
 # Results
 
+## Stage VII robustness results
+
+The one-factor-at-a-time robustness analysis broadly preserves the core conclusions. Across K=3/5/10 and coverage thresholds 90%/95%/98%, complete-year OOS survival remains approximately 18–19%, rolling extreme-Z frequency remains near 14% versus fixed frequencies above 32%, median gross and 10-bps net returns remain positive, and beta-drift correlations with performance remain negative.
+
+Within-window BH/FDR is the main magnitude sensitivity. It reduces the complete-year sample to 44 pair-windows and raises survival to 36.4%, still a minority. R1 is therefore weakened, not reversed. Raw Engle-Granger alpha .01/.05/.10 yields survival 23.0%/18.4%/16.2% and preserves the other conclusions.
+
+Rolling lookbacks 20/40/60/120 and all six entry/exit cells retain positive median gross and 10-bps net returns. Cost sensitivity is smooth: median net return falls from 3.90% at 5 bps to 2.82% at 20 bps while remaining positive. No isolated sign-reversing specification appears.
+
+Accordingly, R1 is broadly preserved but weakened under FDR; R2, R3, and R4 are preserved wherever applicable. R5 and R6 were not re-estimated and remain frozen secondary findings. These results do not replace or optimize the baseline.
+
 ## Preliminary Stage VI-C results
 
 All 369 Stage I-selected pair-windows produced valid formation-only Type-7 95th-percentile thresholds. The persistence rule executed deactivation in 234 windows overall and 214 complete-year windows; one final-observation confirmation was non-executable. It removed 12,526 active M0 observations, prevented 550 later entries, added 222 forced-close turnover units, and avoided 807 subsequent M0 turnover units.

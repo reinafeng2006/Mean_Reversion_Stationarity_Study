@@ -116,6 +116,25 @@ it does not imply universal methodological optimality.
 | 2026-08-25 | Separate entries suppressed at execution from later prevented M0 entries. | Fixed Stage VI-C entry audit | Count frozen-M0 entry executions strictly after deactivation separately; use a Boolean when deactivation priority suppresses an M0 entry on the execution observation. |
 | 2026-08-25 | Preserve forced-close turnover separately from subsequent M0 turnover avoided. | Fixed Stage VI-C turnover audit | Forced close uses the frozen Stage IV weight-change convention at execution; avoided turnover sums M0 turnover strictly afterward. Do not net them in primary diagnostics. |
 | 2026-08-25 | Define secondary net turnover only from complete pair-window totals. | Fixed Stage VI-C accounting convention | `net_turnover_change=total_turnover_M2-total_turnover_M0`; all counterfactual diagnostics are zero when no executable deactivation occurs. |
+| 2026-08-25 | Freeze Stage VII as one-factor-at-a-time robustness analysis rather than model selection. | Fixed Stage VII purpose | Test R1-R6 under prespecified perturbations; optimization, best-cell reporting, baseline replacement, and new models are prohibited. |
+| 2026-08-25 | Preserve the complete Stage I-VI-C baseline in Stage VII. | Fixed Stage VII baseline rule | K=5, EG p<0.05, 36/12-month windows, fixed spread, L=60, entry 2, exit 0.5, 5/10/20 bps, and 95% coverage remain authoritative. |
+| 2026-08-25 | Freeze Family A Top-K values `{3,5,10}`. | Fixed Stage VII grid | Rebuild candidate samples consistently and report size changes without selecting K. |
+| 2026-08-25 | Freeze Family B within-window BH q=0.05 and raw alpha `{0.01,0.05,0.10}`. | Fixed Stage VII grid | Preserve raw Engle-Granger p-values; FDR is a robustness screen only. |
+| 2026-08-25 | Freeze Family C lookbacks `{20,40,60,120}`. | Fixed Stage VII grid | Hold all other Stage IV rules fixed and do not select L. |
+| 2026-08-25 | Freeze Family D entry `{1.5,2.0,2.5}` by exit `{0.0,0.5}`. | Fixed Stage VII surface | Report all six cells; zero-exit semantics must be resolved before execution. |
+| 2026-08-25 | Freeze Family E costs at `{5,10,20}` bps. | Fixed Stage VII grid | Reuse existing artifacts and add no cost levels. |
+| 2026-08-25 | Freeze Family F coverage `{0.90,0.95,0.98}`. | Fixed Stage VII grid | Keep calendar, listing, economic universe, and no-fill rules unchanged. |
+| 2026-08-25 | Prohibit combinatorial Stage VII grids and baseline replacement. | Fixed Stage VII isolation rule | Change one family at a time; only the entry/exit surface varies linked signal parameters. |
+| 2026-08-25 | Keep 2018-2025 primary and 2026 YTD separate in Stage VII. | Fixed Stage VII temporal rule | YTD cannot enter primary robustness conclusions. |
+| 2026-08-25 | Isolate future Stage VII artifacts from frozen baseline outputs. | Fixed Stage VII architecture rule | Use robustness subdirectories and never overwrite Stage I-VI-C artifacts. |
+| 2026-08-25 | Define Family D zero exit as directional zero crossing. | Fixed Stage VII exit convention | Long exits at `Z>=0`, short exits at `Z<=0`; positive exits retain `abs(Z)<z_exit`, next-observation execution, and no direct reversal. |
+| 2026-08-25 | Freeze perturbation-specific minimum downstream recomputation. | Fixed Stage VII execution boundary | A/F rerun through V-A; B reuses Stage I candidate statistics then reruns II-V-A; C/D rerun only required Stage IV components; E recalculates cost outcomes only. |
+| 2026-08-25 | Map Stage VII targets by family. | Fixed Stage VII applicability rule | A/B/F assess R1-R4; C assesses R2-R3; D/E assess R3. Unaffected targets are not redundantly recomputed. |
+| 2026-08-25 | Keep R5 and R6 as frozen secondary findings outside Stage VII reruns. | Fixed Stage VII scope boundary | Report “not re-estimated under Stage VII perturbations; retained as frozen secondary experimental findings.” Do not classify them preserved or reversed. |
+| 2026-08-25 | Prohibit recalibration of every adaptive quantity in Stage VII. | Fixed Stage VII anti-optimization rule | Do not recalibrate lambda, state noise, VI-C thresholds/streaks, detector rules, or other adaptive quantities. |
+| 2026-08-25 | Use equal valid-pair-window weighting and median-first summaries. | Fixed Stage VII aggregation rule | Report median and valid count primarily, mean secondarily, and yearly median/count; do not reweight changed samples or pool YTD. |
+| 2026-08-25 | Define the Family B BH universe as valid finite tests within each formation window. | Fixed Stage VII FDR rule | Failed/non-finite tests remain audited but leave the denominator, get no artificial p-value, are never selected, and are counted separately; no cross-window pooling. |
+| 2026-08-25 | Freeze qualitative Stage VII conclusion categories without numeric change cutoffs. | Fixed Stage VII interpretation rule | Use preserved, weakened, reversed, or not comparable from the complete prespecified set; never rank cells or optimize from classifications. |
 
 ## Current baseline choices requiring robustness checks
 
