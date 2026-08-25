@@ -911,6 +911,667 @@ EWMA, half-life filters, adaptive AR filters, multiple Kalman variants,
 nonlinear DLMs, machine learning, and extension price-state models remain out
 of scope until the controlled M0-versus-M1 experiment is understood.
 
+## Methodology Stage VI-A: ex-ante relationship quality and OOS persistence
+
+Stage VI-A is a frozen prospective diagnostic stage. Stages II through V-B
+showed that formation relationships often fail OOS, that realized relationship
+drift is associated with weaker strategy behavior, and that continuously
+adapting beta under the frozen M1 design did not improve robustness. Stage VI-A
+therefore changes the question from adapting a deteriorating relationship to
+identifying formation relationships that appear fragile before OOS begins.
+
+It asks: among pairs passing the frozen Stage I formation stationarity screen,
+which characteristics known by the end of formation are associated with
+persistence during the following trading window? Stage VI-A does not create a
+strategy, pair filter, threshold, or new selection rule.
+
+### Sample and outcome
+
+Use only frozen Stage I-selected pair-windows. The primary sample is the 331
+complete annual OOS pair-windows from 2018 through 2025. The 38 pair-windows in
+2026 YTD remain a separate incomplete descriptive sample and may not define
+quartiles, transformations, model specification, or FDR conclusions.
+
+The primary binary outcome is the exact frozen Stage II result:
+
+```text
+survive_OOS = 1 if stationary_oos_baseline = True
+              0 otherwise
+```
+
+Stage II defines `stationary_oos_baseline` as an OOS ADF p-value below 0.05 on
+the spread constructed with frozen formation coefficients. OOS ADF p-value and
+OOS AR phi may be secondary continuous outcomes. Every outcome is ex post and
+must never enter predictor construction.
+
+### Frozen formation-only predictors
+
+The initial predictor set contains exactly the following 13 interpretable
+variables. Preserve continuous quantities without optimized cutoffs or
+automatic transformations.
+
+1. `engle_granger_pvalue_IS`;
+2. `engle_granger_stat_IS`;
+3. `residual_adf_pvalue_IS`;
+4. `residual_adf_stat_IS`;
+5. `phi_IS` from `S_t = c + phi_IS S_(t-1) + error_t`;
+6. `half_life_IS`, subject to the existing valid-half-life convention;
+7. `abs_beta_IS = abs(beta_IS)`;
+8. `beta_IS_standard_error`;
+9. `beta_relative_se = beta_IS_standard_error / max(abs(beta_IS), 1e-12)`;
+10. `return_correlation_IS`;
+11. `mutual_top_k`, true only when `y_selected_x` and `x_selected_y` are both
+    true in the Stage I directed Top-K construction;
+12. `formation_residual_std = sqrt(OLS residual_variance_IS)`, where the frozen
+    Stage I residual variance is `SSE / (n_price_overlap - 2)`; and
+13. `formation_ols_r_squared = 1 - SSE / SST_Y`, from the formation OLS with an
+    intercept.
+
+The numerical guard `1e-12` prevents division by zero in relative beta
+uncertainty and is not a fitted threshold. Invalid half-lives remain missing
+with their validity flag; they are not capped or filled. Undefined R-squared,
+standard-error, rank, or denominator cases must be flagged rather than silently
+imputed.
+
+Do not add squared terms, blanket logarithms, interactions, polynomial
+expansions, technical indicators, momentum, regimes, fundamentals, or learned
+features. `abs_beta_drift`, other Stage III OOS drift variables, and all Stage
+IV/V-B outcomes are explicitly prohibited as predictors.
+
+### Predictor provenance and information-boundary audit
+
+Implementation must produce the following auditable mapping before analysis:
+
+| Predictor | Frozen source or reconstruction input | Permitted source dates | Formation-only proof |
+|---|---|---|---|
+| Engle-Granger p-value/statistic | Stage I stationarity artifact | Pair's 36-month formation window | Stage I tests use overlapping formation log prices only. |
+| Residual ADF p-value/statistic | Stage I stationarity artifact | Formation window | Residual and ADF are constructed before the OOS window. |
+| `phi_IS`, valid `half_life_IS` | Existing Stage III formation diagnostics or identical reconstruction | Formation window | Stage III reconstructs the spread with `alpha_IS`/`beta_IS` using formation prices only. |
+| `abs_beta_IS` | Stage I coefficient | Formation window | Frozen formation OLS estimate. |
+| Beta standard error and relative SE | Reconstruct from the formation OLS design, residual variance, and coefficient covariance | Formation window | Uses `R_IS (D'D)^(-1)` from overlapping formation prices only. |
+| Return correlation | Stage I pair-selection artifact | Formation window | Pairwise observed formation returns only; no fill. |
+| Mutual Top-K | Stage I `y_selected_x` and `x_selected_y` flags | Formation window | Both directed rankings are completed before OOS begins. |
+| Residual standard deviation | Stage I OLS residual variance | Formation window | `sqrt(SSE/(n-2))` from formation residuals. |
+| OLS R-squared | Reconstruct from formation Y and Stage I OLS residuals | Formation window | Uses formation response variation and SSE only. |
+
+The implementation must retain predictor source artifact, formation start/end,
+reconstruction status, and a formation-only audit flag for every predictor.
+Forbidden sources include all trading-window observations and all Stage II OOS,
+Stage III OOS drift, Stage IV performance, Stage V-A, and Stage V-B results.
+
+### Survivor comparison and univariate diagnostics
+
+For every predictor, compare survivors and non-survivors using count, mean,
+standard deviation, P25, median, and P75. Treat differences as descriptive and
+non-causal.
+
+For continuous predictors, report point-biserial correlation and a univariate
+logistic regression after standardizing the predictor on the pooled complete-
+year sample. For the binary `mutual_top_k` indicator, retain its 0/1 scale and
+fit the analogous univariate logistic model without continuous
+standardization. Report coefficient, odds ratio, heteroskedasticity-robust
+`HC1` standard error, two-sided 95% confidence interval, raw p-value, and valid
+sample size. Preserve numerical failures and separation diagnostics. P-values
+must not mechanically rank economic importance.
+
+Optionally report orientation-adjusted univariate ROC AUC as a discrimination
+diagnostic, with direction established from the fitted univariate coefficient.
+Do not optimize or report a classification cutoff.
+
+### Quartile ordering and annual consistency
+
+Assign deterministic pooled 2018-2025 quartiles separately for each continuous
+predictor by sorting `(predictor_value, trading_window, ticker_y, ticker_x)` and
+placing valid observations into four near-equal rank groups. Exact ties are
+therefore resolved by the unique pair-window identifier. Quartile boundaries
+are descriptive and may not become trading thresholds. Report Q1-Q4 survival
+rates and assess approximate ordering. `mutual_top_k` is reported directly by
+its two categories rather than forced into quartiles.
+
+For every complete OOS year from 2018 through 2025, prioritize survivor minus
+non-survivor median differences, association direction, and broad ordered-group
+survival rates where cell sizes permit. Small annual survivor counts prohibit
+strong interpretation of unstable annual logistic coefficients. The objective
+is directional consistency, not annual threshold selection.
+
+### Multiple testing and secondary multivariate diagnostic
+
+Preserve raw univariate p-values and apply Benjamini-Hochberg FDR once across
+the 13 prespecified primary univariate survival tests. Report adjusted p-values
+and rejection indicators at `q = 0.05` as robustness diagnostics. FDR does not
+change historical Stage I selection and cannot replace economic interpretation.
+
+The primary multivariate diagnostic is one pre-frozen logistic regression:
+
+```text
+logit(P(survive_OOS = 1)) = alpha
+  + gamma_1 * z(engle_granger_stat_IS)
+  + gamma_2 * z(phi_IS)
+  + gamma_3 * z(beta_relative_se)
+  + gamma_4 * z(return_correlation_IS)
+  + gamma_5 * mutual_top_k
+  + gamma_6 * z(formation_residual_std)
+  + gamma_7 * z(formation_ols_r_squared)
+```
+
+The gamma coefficients are unrestricted in sign. Standardize the six
+continuous predictors using means and sample standard deviations calculated
+from their valid observations in the pooled complete-year 2018-2025 analysis
+sample. Keep `mutual_top_k` binary on its 0/1 scale and do not standardize it.
+
+This formula deliberately uses the Engle-Granger statistic without its
+p-value, `phi_IS` without mechanically derived half-life, and relative beta
+standard error without raw beta standard error. It also represents pair
+co-movement, reciprocal Top-K selection, absolute residual scale, and relative
+OLS fit as distinct formation-quality dimensions.
+
+The following frozen predictors remain fully included in survivor/non-survivor,
+univariate, quartile or categorical, FDR, and yearly analyses but are excluded
+only from the primary multivariate formula:
+
+- `engle_granger_pvalue_IS`;
+- `residual_adf_pvalue_IS`;
+- `residual_adf_stat_IS`;
+- `half_life_IS`;
+- `abs_beta_IS`; and
+- `beta_IS_standard_error`.
+
+Exclusion from this joint model does not remove a predictor from Stage VI-A.
+
+Before fitting, perform a predictor-only collinearity audit using no survival or
+other OOS outcome. Report Pearson and Spearman cross-correlations among the
+seven design variables and inspect the standardized design matrix including
+the intercept. The formula remains fixed when correlations are merely moderate.
+Stop before fitting and report the problem without automatically removing a
+variable if any of the following occurs:
+
+- the intercept-plus-predictor matrix has rank below eight;
+- its numerical condition number exceeds `1e12`; or
+- any absolute pairwise Pearson correlation among the seven predictors exceeds
+  `0.95`.
+
+These are numerical identification guards, not empirically optimized cutoffs.
+Do not use VIF, stepwise selection, p-values, survival outcomes, ROC AUC,
+accuracy, model fit, or trading results to revise the formula. No LASSO, tree
+model, boosting, neural network, or tuning is permitted. Report standardized
+coefficients and odds ratios; the model is a secondary explanatory diagnostic,
+not a causal model, production classifier, feature-selection procedure, or
+trading filter. Primary Stage VI-A evidence remains the survivor distributions,
+univariate associations, quartile ordering, annual directional consistency,
+and BH/FDR robustness.
+
+### Separation from earlier and later stages
+
+Stage II supplies the outcome definition only. Stage V-A related realized OOS
+instability to realized OOS strategy deterioration; none of its OOS drift
+variables may become a Stage VI-A predictor. Stage V-B tested continuous
+relationship adaptation and supplies neither predictors nor outcomes here.
+
+Even if a formation predictor appears strong, Stage VI-A cannot create rules
+such as stricter p-value or half-life cutoffs. Any later filter would require a
+separately frozen controlled experiment. The valid possibility that simple
+formation information has little ability to distinguish future survivors must
+remain open.
+
+## Methodology Stage VI-B: online relationship breakdown detection
+
+Stage VI-B is frozen as a detection study, not a trading intervention. Stage II
+found limited OOS stationarity survival, Stage V-A identified realized beta
+drift as the strongest residual descriptive correlate of weaker rolling-Z
+performance, Stage V-B found that continuous dynamic-beta adaptation did not
+improve robustness and increased turnover, and Stage VI-A found mixed and
+unstable formation-only persistence information. Stage VI-B therefore changes
+the question from predicting failure at formation to detecting deterioration
+causally after OOS observation begins.
+
+The primary question is whether simple, interpretable diagnostics available in
+real time distinguish relatively healthy from fragile periods early enough to
+make a later deactivation experiment plausible without excessive false alarms.
+Stage VI-B itself defines no deactivation, trading filter, classifier, or
+breakdown threshold. A finding that no useful early-warning signal exists is a
+valid result.
+
+### Sample and frozen monitored relationship
+
+Monitor every Stage I-selected pair-window; Stage II survival does not decide
+which relationships enter observation. Complete OOS years 2018-2025 form the
+primary sample. Compute 2026 YTD paths where data permit, but report them
+separately and exclude them from primary pooled distributions, thresholds, and
+conclusions.
+
+The monitored relationship remains the frozen Stage I residual spread:
+
+```text
+S_t = Y_t - alpha_IS - beta_IS * X_t
+```
+
+Neither `beta_OOS`, a Kalman beta, nor any rolling or dynamically refitted beta
+may replace this spread. Rolling coefficient estimates are monitoring
+diagnostics only. This preserves the distinction between Stage V-B adaptation
+and Stage VI-B detection.
+
+### Causal information boundary and timing
+
+At OOS date `t`, diagnostic construction may use formation information and OOS
+observations dated no later than `t-1`. It may not use the current observation
+or any later observation. The baseline diagnostic lookback is exactly `W = 60`
+common pair observations, matching the Stage IV normalization horizon and
+approximately three trading months without introducing a newly optimized
+baseline horizon.
+
+For every channel, the diagnostic associated with date `t` uses the strictly
+lagged common observations `t-60` through `t-1`. Therefore the first valid
+diagnostic date requires 60 prior common observations. Dates are indexed by
+the realized common observed-price sequence for the pair; no filling or
+synthetic observations are introduced. Later robustness may consider
+`W in {40, 60, 120}`, but no alternative window is part of the primary design
+and none is tested at this documentation stage.
+
+Full-window OOS ADF results, final Stage II survival, Stage III full-window
+drift, future Stage IV performance, future observations, Kalman smoothing, and
+any ex-post classification are forbidden inputs to a diagnostic path.
+
+### Frozen channel A: level displacement
+
+Use formation spread moments `mu_IS` and `sigma_IS`. On the lagged 60-observation
+window, define:
+
+```text
+mu_roll_t = mean(S_(t-60), ..., S_(t-1))
+D_mu_t = abs(mu_roll_t - mu_IS) / sigma_IS
+```
+
+`D_mu_t` measures displacement of the original spread's local equilibrium
+relative to its formation scale. It is not the Stage IV rolling Z-score: Stage
+IV normalizes a trading signal, whereas Stage VI-B monitors deterioration of
+the frozen relationship.
+
+### Frozen channel B: persistence deterioration
+
+On the same lagged spread window, estimate the intercept-inclusive AR(1):
+
+```text
+S_tau = c_t + phi_roll_t * S_(tau-1) + error_tau
+D_phi_t = phi_roll_t - phi_IS
+abs_phi_change_t = abs(phi_roll_t - phi_IS)
+```
+
+Preserve `phi_roll_t`, `D_phi_t`, `abs_phi_change_t`, and an indicator for
+`abs(phi_roll_t) >= 1`. `D_phi_t` is the primary signed persistence diagnostic.
+Half-life is not a primary detector because it is unstable near a unit root;
+it may later be retained only as a supplementary diagnostic where valid.
+
+### Frozen channel C: relationship-coefficient deviation
+
+On the same lagged 60-observation window, estimate the diagnostic-only OLS:
+
+```text
+Y_tau = alpha_roll_t + beta_roll_t * X_tau + error_tau
+beta_deviation_t = abs(beta_roll_t - beta_IS)
+beta_deviation_se_t = abs(beta_roll_t - beta_IS) / SE(beta_IS)
+```
+
+The Stage VI-A formation reconstruction supplies `SE(beta_IS)` without OOS
+information. `beta_deviation_se_t` is the primary relationship-deviation
+measure because it scales coefficient change by formation estimation
+uncertainty; preserve the unscaled deviation as a supplementary measure.
+`beta_roll_t` must never redefine the monitored spread, hedge weights, signals,
+or returns.
+
+### Continuous-path evaluation without thresholds
+
+Preserve the full causal time path of every diagnostic for every pair-window.
+Initial analysis studies continuous values only and does not define statements
+such as `D_mu > x`, `phi > y`, or beta deviation above a cutoff as a breakdown
+event. Do not use ROC-optimal cutoffs, Youden criteria, grid searches, PnL,
+Sharpe, drawdown, transaction costs, or final survival to optimize a threshold.
+
+Pair-window summaries should retain the median, P75, P90, maximum, the fraction
+of valid dates above the pooled complete-year diagnostic median, and a simple
+fixed trend measure once its exact deterministic convention is frozen before
+implementation. These summaries do not themselves constitute a detection
+rule.
+
+After paths are fully constructed, frozen ex-post outcomes may be joined for
+evaluation only: Stage II survival, final OOS ADF p-value and phi, Stage III
+realized beta drift, and Stage IV baseline performance. They may be used for
+survivor/non-survivor medians and quantiles or descriptive Pearson/Spearman
+associations, but never to construct or revise a path.
+
+### Early-warning and temporal analysis
+
+Split each complete OOS pair-window ex post by the ordered common-observation
+sequence into first and second halves and, where feasible, four chronological
+observation-count quarters. Compare period summaries and survivor versus
+non-survivor differences without revising any historical diagnostic value.
+
+For trajectory visualization only, map complete OOS paths onto deterministic
+relative-progress bins from 0% to 100% and report median paths for eventual
+survivors and non-survivors. Binning or interpolation occurs only after the
+causal paths exist and cannot feed back into calculation. Report primary
+directions and median differences separately for every year from 2018 through
+2025; small survivor counts prohibit overinterpretation of unstable annual
+inference.
+
+The descriptive questions are whether beta deviation, persistence change, or
+level displacement separates eventual survivors from non-survivors; whether
+separation appears early; whether changes are gradual or abrupt; and whether
+directions are consistent across years. Initial analysis permits simple
+distribution summaries, descriptive correlations with continuous OOS
+persistence outcomes, and pre-specified simple effect sizes. It prohibits ML,
+hidden Markov models, change-point algorithms, survival models, optimized
+classifiers, threshold searches, and sequential-test tuning.
+
+### Separation from Stages IV, V-B, VI-A, and future VI-C
+
+Stage IV continues to use rolling location/scale normalization for its baseline
+trading mechanism and is not modified. Stage V-B asked whether the relationship
+should adapt continuously; Stage VI-B instead treats rolling relationship
+estimates as warnings about whether the original relationship remains
+trustworthy. The Kalman strategy is not reused as a detector. Stage VI-A's
+formation-only evidence neither selects monitored pairs nor sets online
+thresholds.
+
+Only if VI-B later reveals strong, early, and year-consistent information may a
+separate Stage VI-C protocol freeze and test a simple deactivation rule. Such a
+rule must be specified without OOS performance optimization. No Stage VI-C rule
+is authorized here.
+
+### Frozen numerical validity and temporal-summary conventions
+
+Use the fixed numerical guard `EPS = 1e-12`. This is an invalidity threshold,
+not a replacement denominator. If `sigma_IS` is non-finite or
+`sigma_IS <= EPS`, `D_mu_t` is invalid for the entire pair-window and the
+implementation must preserve `invalid_sigma_IS = True`. If `SE(beta_IS)` is
+non-finite or `SE(beta_IS) <= EPS`, `beta_deviation_se_t` is invalid for the
+entire pair-window and the implementation must preserve
+`invalid_beta_se = True`. Do not replace either denominator with `EPS`, and do
+not winsorize, impute, or otherwise repair it.
+
+Every diagnostic dated `t` requires exactly the 60 prior common observations
+`t-60` through `t-1`, with every required input finite. Never shorten the
+window, fill missing inputs, carry a previous diagnostic forward, or include
+observation `t`.
+
+For the diagnostic rolling OLS
+
+```text
+Y_tau = alpha_roll_t + beta_roll_t * X_tau + error_tau
+```
+
+require exactly 60 finite paired `Y` and `X` observations, a full-rank
+intercept-inclusive design, `variance(X) > EPS`, and finite fitted
+coefficients. If any condition fails, the rolling beta diagnostics dated `t`
+are invalid and an explicit rolling-OLS invalid/failure flag and reason must be
+preserved. Do not substitute another regression.
+
+For the rolling AR(1), the same 60 finite frozen-spread observations produce
+exactly 59 lagged transitions in
+
+```text
+S_tau = c_t + phi_roll_t * S_(tau-1) + error_tau.
+```
+
+Require a full-rank intercept-inclusive AR design,
+`variance(lagged S) > EPS`, and a finite phi estimate. If any condition fails,
+the rolling persistence diagnostics dated `t` are invalid and an explicit
+rolling-AR invalid/failure flag and reason must be preserved. Do not substitute
+another AR specification.
+
+For each diagnostic separately, order its `n` valid observations
+chronologically. If `n > 1`, assign rank `k = 1,...,n` and normalized position
+
+```text
+u_k = (k - 1) / (n - 1).
+```
+
+Estimate the pair-window descriptive trend with an intercept:
+
+```text
+D_k = a + b * u_k + error_k.
+```
+
+Persist `b` as the diagnostic trend slope; it approximates fitted change from
+the beginning to the end of the valid diagnostic period. If fewer than two
+valid observations exist, the slope is invalid. It is a summary only, not a
+detector or threshold variable.
+
+Use exactly ten normalized OOS-progress bins for aggregation and visualization.
+For `n > 1`, assign each valid diagnostic observation using:
+
+```text
+progress_bin = min(10, floor(10 * u_k) + 1).
+```
+
+Thus bin 1 covers `[0.0, 0.1)`, bins 2 through 9 use the analogous left-closed,
+right-open intervals, and bin 10 covers `[0.9, 1.0]`. An observation exactly
+on an interior 10% boundary enters the higher bin; the first observation is in
+bin 1 and the final observation is in bin 10. If `n = 1`, assign the sole valid
+observation to bin 1 because no within-window progress can be estimated. Do not
+interpolate values. Bins are ex-post summaries of already causal paths and may
+not enter diagnostic construction.
+
+For halves and quarters, use chronological rank among each diagnostic's valid
+observations rather than calendar months:
+
+```text
+half_k = floor(2 * (k - 1) / n) + 1
+quarter_k = floor(4 * (k - 1) / n) + 1
+```
+
+Cap `half_k` at 2 and `quarter_k` at 4 only for numerical protection. This
+allocates observations as evenly as possible and is an ex-post temporal
+summary; no future diagnostic value affects its original calculation.
+
+Persist rolling half-life as a supplementary diagnostic only. For a valid
+`phi_roll_t`, define
+
+```text
+half_life_roll_t = -ln(2) / ln(phi_roll_t)
+```
+
+only when `0 < phi_roll_t < 1`. Otherwise store it as missing and preserve
+`invalid_half_life = True`. Rolling half-life is not a fourth channel and may
+not define a threshold or detector state.
+
+These rules fully resolve the known Stage VI-B pre-implementation numerical
+and temporal ambiguities. `beta_roll_t`, `phi_roll_t`, and every other rolling
+diagnostic remain monitoring variables only. They may not modify `alpha_IS`,
+`beta_IS`, the frozen spread, Stage IV rolling Z, weights, signals, positions,
+or PnL.
+
+## Methodology Stage VI-C: persistence-based causal deactivation
+
+Stage VI-C is frozen as one controlled mechanism experiment motivated by Stage
+VI-B: only rolling persistence deterioration showed strong, early, and
+year-consistent monitoring information. Level displacement and scaled beta
+deviation remain excluded. The primary question is whether a simple,
+formation-calibrated persistence warning improves the robustness of the frozen
+Stage IV rolling-Z strategy by ending exposure after evidence that mean
+reversion has deteriorated.
+
+### Controlled baseline and detection variable
+
+`M0` is exactly the frozen Stage IV strategy. Stage I pair selection,
+`alpha_IS`, `beta_IS`, rolling-Z lookback `L=60`, entry at `abs(Z)>=2`, exit at
+`abs(Z)<0.5`, next-common-observation execution, fixed-beta unit-gross weights,
+turnover accounting, and 5/10/20-bps cost scenarios remain unchanged.
+
+`M2` differs from `M0` only through the deactivation rule below. Its sole
+detection variable is the exact Stage VI-B causal diagnostic:
+
+```text
+D_phi_t = phi_roll_t - phi_IS,
+```
+
+where the diagnostic dated `t` uses exactly common observations `t-60` through
+`t-1` and excludes observation `t`. Neither `D_mu`, beta deviation, Stage II
+survival, Stage III drift, Stage IV performance, nor any Stage V result may
+enter the decision.
+
+### Formation-only pair-specific threshold
+
+For each pair-window, reconstruct the frozen Stage I spread throughout its
+36-month formation period. On every eligible formation pseudo-diagnostic date
+`f`, apply the same Stage VI-B validity rules and estimate `phi_roll_form_f`
+from exactly the 60 prior common formation observations `f-60` through `f-1`.
+Using the pair-window's frozen full-formation `phi_IS`, define:
+
+```text
+D_phi_form_f = phi_roll_form_f - phi_IS.
+```
+
+The pair-specific threshold is the empirical 95th percentile of all valid
+`D_phi_form_f` values:
+
+```text
+T_phi = Q_0.95({D_phi_form_f}).
+```
+
+Use the deterministic linear (Hyndman-Fan Type 7) empirical-quantile
+convention. After sorting `n` valid values ascending, set
+`h=(n-1)*0.95`, `j=floor(h)`, and `g=h-j`, with zero-based order statistics;
+then `T_phi=(1-g)*x[j]+g*x[j+1]`. If `j=n-1`, use `x[j]`. No OOS observation,
+label, or outcome enters threshold construction, and the percentile is not
+optimized.
+
+Require at least 120 valid formation pseudo-diagnostics. With fewer than 120,
+the Stage VI-C detector is unavailable for that pair-window. Retain the case in
+the M0 analysis but exclude it from the primary matched M0-versus-M2
+comparison. Do not use a pooled substitute, shorten the 60-observation window,
+or repair invalid formation diagnostics.
+
+### Warning, confirmation, and execution
+
+For each valid OOS diagnostic date:
+
+```text
+warning_t = (D_phi_t > T_phi).
+```
+
+The comparison is strictly greater-than; equality is not a warning. Invalid
+diagnostic dates have no warning value and are omitted from the ordered valid-
+diagnostic sequence rather than treated as true.
+
+Breakdown is confirmed on valid diagnostic date `t` only when the current and
+two immediately preceding valid diagnostic observations all have
+`warning=True`. Thus confirmation requires exactly three consecutive warnings
+in the valid common-observation diagnostic sequence. The streak length is not
+optimized.
+
+The diagnostic dated `t` contains information only through `t-1`. Confirmation
+at `t` schedules permanent deactivation for the next common pair observation
+after `t`; no same-observation execution is permitted. Preserve the first
+warning date, confirmation date, scheduled deactivation date, and actual
+execution date.
+
+At the deactivation execution observation, deactivation takes priority over an
+ordinary entry or exit instruction. If M2 is flat, it remains flat and all
+future entries are prohibited. If a position is open, transition its complete
+executed leg weights to zero, recognize the resulting turnover at that
+observation, and charge the frozen transaction-cost scenarios. Do not wait for
+the ordinary Z-score exit. After execution the pair remains inactive through
+the OOS-window boundary: no cooldown, reactivation, or second opportunity is
+allowed.
+
+Before the deactivation execution observation, M2 signals, positions, weights,
+returns, turnover, and costs must reconcile exactly to M0. This equality is a
+required implementation test. Rolling beta and every other Stage VI-B channel
+remain irrelevant to M2 weights and spread construction.
+
+### Matched evaluation and mechanism diagnostics
+
+The primary matched comparison uses detector-available complete-year
+pair-windows from 2018 through 2025 and reports `M2-M0` for gross cumulative
+return, net cumulative return at 5/10/20 bps, gross Sharpe, 10-bps net Sharpe,
+turnover, consistently defined maximum drawdown, and completed trades. Apply
+the identical frozen rule to 2026 YTD but report it separately.
+
+Before interpreting PnL, report formation-threshold availability, any-warning
+and deactivation rates, first-warning and confirmation timing, normalized OOS
+progress at execution, quarter of execution, whether the forced action occurs
+flat or in-position, prevented later M0 entries, exposure removed, forced-exit
+turnover added, and subsequent turnover avoided. Only after detector paths and
+decisions are complete may Stage II survival be joined to compare ex-post
+deactivation rates.
+
+Report complete-year results both pooled and separately for 2018-2025,
+including annual median M2-minus-M0 gross return, 10-bps net return, gross
+Sharpe, turnover, and the fraction improved. Do not infer success from pooled
+results alone.
+
+The primary specification is exactly `W=60`, pair-specific formation Type-7
+95th percentile, three consecutive valid warnings, next-observation execution,
+and permanent within-window deactivation. Do not test 90%, 97.5%, 99%, other
+streak lengths, other lookbacks, reactivation, channel combinations, ML, or any
+performance-optimized alternative. Stage VI-C is not implemented or executed
+at this documentation stage.
+
+### Frozen Stage VI-C reporting and counterfactual-accounting conventions
+
+If the three-warning condition is first confirmed on the final common OOS
+observation and no next common observation exists within the same window,
+record `breakdown_confirmed=True`, the final common date as
+`confirmation_date`, `deactivation_executable=False`, and a missing
+`deactivation_date`. Do not execute on the confirmation date and do not carry
+execution into the next OOS window. The case counts as a confirmed breakdown
+but not an executed deactivation; absent an earlier executed deactivation, its
+M2 economic path remains identical to M0 through the boundary. Report these
+confirmed-but-unexecutable cases separately.
+
+For an executed deactivation on common observation `d`, define exposure removed
+counterfactually from frozen M0:
+
+```text
+exposure_removed = sum_(t=d through OOS end) abs(position_M0_t)
+post_deactivation_observation_count = count_(t=d through OOS end) common observations
+exposure_removed_fraction = exposure_removed / post_deactivation_observation_count
+```
+
+The frozen Stage IV state satisfies `abs(position_M0_t) in {0,1}`. Thus
+`exposure_removed` counts active M0 pair-observations avoided by M2 from the
+execution observation onward. Use M0, not realized M2 exposure. The fraction is
+defined only for a positive denominator. Without executed deactivation, store
+both exposure measures as zero.
+
+Define `prevented_m0_entries_after_deactivation` as the count of frozen-M0
+entry executions strictly after `d` that are absent because M2 remains
+inactive. Exclude `d`. If M0 would initiate an entry on `d` but deactivation
+priority suppresses it in M2, preserve the separate Boolean
+`entry_suppressed_at_deactivation=True`; otherwise store false. Never combine
+this flag with the subsequent-entry count.
+
+At `d`, if M2 is open immediately before execution, calculate
+`forced_close_turnover` as the frozen Stage IV absolute normalized-leg-weight
+change required to move the complete M2 position to zero. Charge the usual
+transaction costs. If M2 is already flat, forced-close turnover is zero. This
+quantity is added turnover and must not be labelled avoided turnover.
+
+Define future baseline turnover mechanically avoided by permanent inactivity:
+
+```text
+subsequent_m0_turnover_avoided = sum_(t strictly after d) turnover_M0_t.
+```
+
+Exclude turnover on `d`; M2 turnover is zero strictly after `d`. Preserve
+forced-close turnover and subsequent M0 turnover avoided separately and do not
+net them in primary diagnostics. If a secondary net effect is shown, define it
+only as `net_turnover_change = total_turnover_M2 - total_turnover_M0` using
+complete pair-window accounting.
+
+For every pair-window without executed deactivation—including a final-date
+confirmation with no executable next observation—store zero forced-close
+turnover, zero subsequent M0 turnover avoided, zero subsequent prevented M0
+entries, false entry suppression at deactivation, zero exposure removed, and
+zero exposure-removed fraction.
+
+At every executable deactivation observation, deactivation has priority over
+ordinary Stage IV entry and exit logic. An open pair is forced flat, a flat pair
+remains flat, and the pair is permanently inactive afterward. The decision
+cannot use information from the execution observation: confirmation dated `t`
+uses data only through `t-1`, and execution occurs at the next common
+observation. These rules resolve all remaining Stage VI-C reporting ambiguity.
+
 ## Later stages not yet frozen or implemented
 
 Stage IV now produces signals, positions, pair-window PnL, absorption

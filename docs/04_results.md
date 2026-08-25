@@ -1,5 +1,31 @@
 # Results
 
+## Preliminary Stage VI-C results
+
+All 369 Stage I-selected pair-windows produced valid formation-only Type-7 95th-percentile thresholds. The persistence rule executed deactivation in 234 windows overall and 214 complete-year windows; one final-observation confirmation was non-executable. It removed 12,526 active M0 observations, prevented 550 later entries, added 222 forced-close turnover units, and avoided 807 subsequent M0 turnover units.
+
+The rule targeted eventual non-survivors more often: complete-year deactivation rates were 70.7% for non-survivors and 37.7% for survivors. Nevertheless, the economic comparison was adverse. In the full matched complete-year sample, mean M2-minus-M0 gross return was -0.0172 and mean 10-bps net-return difference was -0.0154. Among executed deactivations, median differences were -0.0379 gross return, -0.0349 net return, and -0.521 gross Sharpe. Frozen M0 earned a median +0.0393 gross return after the dates when M2 deactivated, showing that the detector often removed profitable exposure.
+
+Annual median differences were zero or negative, and no year had a majority of pair-windows improve. Stage VI-C is therefore classified as **deterioration**: the causal mechanism is active and persistence-targeted, but its permanent-stop translation weakens economic outcomes. No alternative parameter or model was tested.
+
+## Preliminary Stage VI-B results
+
+Stage VI-B constructed 63,680 strictly causal diagnostic rows for all 369 Stage I-selected pair-windows: 331 complete 2018–2025 cases and 38 separate 2026 YTD cases. Every row used exactly 60 prior common observations, excluded its current observation, and passed the source-date audit. No primary-channel rolling estimate or formation denominator was invalid; supplementary half-life was unavailable on 1,859 dates under its frozen convention.
+
+Rolling persistence change provided the clearest early-warning evidence. Survivor-minus-non-survivor median `D_phi` differences were negative in Q1 (-0.048), Q2 (-0.027), the first half (-0.017), every normalized-time bin, and all eight complete years. Median `D_phi` also had Spearman correlations of 0.526 with final OOS phi and 0.299 with final OOS ADF p-value.
+
+Level displacement separated early, but survivors had greater displacement: Q1, Q2, and first-half differences were +0.716, +0.646, and +0.732. This was not a coherent failure-warning direction and was positive in five of eight years. Formation-SE-scaled beta deviation changed direction across quarters, halves, trajectory bins, and years and was almost unrelated to final OOS ADF p-value.
+
+The channel classifications are **mixed / unstable** for level displacement, **strong early-warning information** for persistence deterioration, and **mixed / unstable** for scaled beta deviation. Overall Stage VI-B evidence is **moderate early-warning information** because one channel is strong and consistent while the other two are not. No threshold, deactivation rule, trading filter, or Stage VI-C procedure is implied.
+
+## Preliminary Stage VI-A results
+
+Stage VI-A reconstructed the frozen 13 formation-only predictors for all 369 Stage I-selected pair-windows. The primary sample contains 331 complete-year observations from 2018–2025, including 61 frozen Stage II OOS stationarity survivors; 38 cases from 2026 YTD, including one survivor, remain separate. Reconstructed alpha, beta, and OLS residual variance agreed with the frozen Stage I values for every pair-window.
+
+The seven-variable collinearity audit passed (maximum absolute pairwise correlation 0.624, rank 8 with intercept, condition number 4.41), so the prespecified multivariate logit was fitted unchanged. In univariate diagnostics, formation residual standard deviation, absolute beta, beta standard error, and formation OLS R-squared had the strongest raw negative associations with survival. No one of the 13 univariate tests survived BH/FDR at 5% (minimum adjusted q=0.103).
+
+Quartile ordering was most apparent for formation residual standard deviation, whose survival rate declined from 34.9% in Q1 to roughly 12% in Q3–Q4, but the ordering was not strictly monotonic. Year-by-year directions were generally unstable. In the frozen multivariate model, formation OLS R-squared retained a negative association (OR 0.635, p=0.0099); the in-sample descriptive AUC was 0.659. Because FDR robustness and annual consistency are weak and the R-squared direction is not a simple relationship-quality result, the joint evidence is classified as **mixed / unstable ex-ante information**. This does not define a pair filter, trading threshold, or Stage VI-B procedure.
+
 ## Preliminary Stage IV results
 
 The frozen rolling-Z baseline was executed for all 369 Stage I-selected
