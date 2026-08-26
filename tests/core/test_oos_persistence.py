@@ -122,9 +122,7 @@ def test_run_stage_ii_classifies_2026_ytd_and_uses_only_selected_pairs() -> None
     spread = generator.normal(scale=0.2, size=len(dates))
     features = pd.concat(
         [
-            pd.DataFrame(
-                {"date": dates, "ticker": "A", "log_price": 1.0 + x + spread}
-            ),
+            pd.DataFrame({"date": dates, "ticker": "A", "log_price": 1.0 + x + spread}),
             pd.DataFrame({"date": dates, "ticker": "B", "log_price": x}),
         ],
         ignore_index=True,

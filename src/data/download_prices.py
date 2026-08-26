@@ -26,21 +26,50 @@ SINA_OPEN_END_DATE = "21000118"
 DEFAULT_OUTPUT_DIR = Path("data/raw/prices/sina")
 
 REQUIRED_PRICE_COLUMNS = [
-    "date", "ticker", "open", "high", "low", "close", "volume", "amount",
-    "provider", "adjustment",
+    "date",
+    "ticker",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount",
+    "provider",
+    "adjustment",
 ]
 OUTPUT_COLUMNS = [
-    "date", "ticker", "open", "high", "low", "close", "volume", "amount",
-    "outstanding_share", "turnover", "provider", "adjustment",
+    "date",
+    "ticker",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "amount",
+    "outstanding_share",
+    "turnover",
+    "provider",
+    "adjustment",
 ]
 
 _TICKER_PATTERN = re.compile(r"^(?P<code>\d{6})\.(?P<exchange>SZ|SH)$")
 _COLUMN_ALIASES = {
-    "日期": "date", "date": "date", "开盘": "open", "open": "open",
-    "最高": "high", "high": "high", "最低": "low", "low": "low",
-    "收盘": "close", "close": "close", "成交量": "volume", "volume": "volume",
-    "成交额": "amount", "amount": "amount",
-    "outstanding_share": "outstanding_share", "turnover": "turnover",
+    "日期": "date",
+    "date": "date",
+    "开盘": "open",
+    "open": "open",
+    "最高": "high",
+    "high": "high",
+    "最低": "low",
+    "low": "low",
+    "收盘": "close",
+    "close": "close",
+    "成交量": "volume",
+    "volume": "volume",
+    "成交额": "amount",
+    "amount": "amount",
+    "outstanding_share": "outstanding_share",
+    "turnover": "turnover",
 }
 
 
@@ -126,8 +155,14 @@ def normalize_price_frame(
     numeric_columns = [
         column
         for column in [
-            "open", "high", "low", "close", "volume", "amount",
-            "outstanding_share", "turnover",
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume",
+            "amount",
+            "outstanding_share",
+            "turnover",
         ]
         if column in renamed.columns
     ]
@@ -230,7 +265,7 @@ def _existing_file_status(
                 end_date=dates.max().date().isoformat(),
                 elapsed_seconds=elapsed_seconds,
             )
-    except Exception as exc:
+    except (OSError, ValueError, TypeError, KeyError) as exc:
         LOGGER.warning("Could not reuse existing file %s: %s", path, exc)
     return None
 
@@ -303,11 +338,16 @@ def download_stock_daily(
                     adjust=adjustment,
                 )
                 break
-            except Exception as exc:
+            # AKShare/provider failures cross HTTP, parsing, and dataframe layers;
+            # retry and record the ticker-level failure instead of aborting the batch.
+            except Exception as exc:  # noqa: BLE001
                 last_error = exc
                 LOGGER.warning(
                     "Sina download failed for %s (attempt %s/%s): %s",
-                    normalized_ticker, attempt, max_retries, exc,
+                    normalized_ticker,
+                    attempt,
+                    max_retries,
+                    exc,
                 )
                 if attempt < max_retries:
                     time.sleep(backoff_seconds * (2 ** (attempt - 1)))
@@ -317,7 +357,10 @@ def download_stock_daily(
             )
 
         result = normalize_price_frame(
-            raw, ticker=normalized_ticker, provider=provider, adjustment=adjustment,
+            raw,
+            ticker=normalized_ticker,
+            provider=provider,
+            adjustment=adjustment,
         )
         destination.parent.mkdir(parents=True, exist_ok=True)
         temporary = destination.with_suffix(".tmp.parquet")
@@ -359,7 +402,10 @@ def download_stock_daily_batch(
     statuses = []
     for position, ticker in enumerate(ticker_list):
         status = download_stock_daily(
-            ticker, start_date=start_date, end_date=end_date, **kwargs,
+            ticker,
+            start_date=start_date,
+            end_date=end_date,
+            **kwargs,
         )
         statuses.append(status)
         if not status["success"]:

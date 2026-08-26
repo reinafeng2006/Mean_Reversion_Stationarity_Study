@@ -19,9 +19,7 @@ def test_ols_spread_construction_with_intercept() -> None:
     y = 1.5 + 2.25 * x
     aligned = pd.DataFrame({"A": y, "B": x})
 
-    alpha, beta, residuals, residual_variance = fit_residual_spread(
-        aligned, "A", "B"
-    )
+    alpha, beta, residuals, residual_variance = fit_residual_spread(aligned, "A", "B")
 
     assert np.isclose(alpha, 1.5)
     assert np.isclose(beta, 2.25)

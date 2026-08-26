@@ -1,227 +1,82 @@
-# Results
+# 4. Results
 
-## Stage VII robustness results
+This section reports the frozen empirical results through Stage VII at commit `a0084e1b3022ce6e28af90ad6b54b6bd017718e7`. Unless stated otherwise, results refer to complete 12-month OOS trading windows from 2018–2025. The incomplete 2026 YTD window is reported separately.
 
-The one-factor-at-a-time robustness analysis broadly preserves the core conclusions. Across K=3/5/10 and coverage thresholds 90%/95%/98%, complete-year OOS survival remains approximately 18–19%, rolling extreme-Z frequency remains near 14% versus fixed frequencies above 32%, median gross and 10-bps net returns remain positive, and beta-drift correlations with performance remain negative.
+## 4.1 Formation-stage pair identification
 
-Within-window BH/FDR is the main magnitude sensitivity. It reduces the complete-year sample to 44 pair-windows and raises survival to 36.4%, still a minority. R1 is therefore weakened, not reversed. Raw Engle-Granger alpha .01/.05/.10 yields survival 23.0%/18.4%/16.2% and preserves the other conclusions.
+The 95% formation-coverage rule produced 415 eligible stock-windows across the annual walk-forward design. With directed Top K=5 return-correlation screening converted to an undirected union, Stage I evaluated 1,777 candidate pair-windows. The formation-period Engle–Granger rule (`p < 0.05`) selected 369 pair-windows: 331 with complete OOS years and 38 assigned to 2026 YTD. Annual candidate and selected counts are reported in Table 1. All screening and stationarity testing used formation data only.
 
-Rolling lookbacks 20/40/60/120 and all six entry/exit cells retain positive median gross and 10-bps net returns. Cost sensitivity is smooth: median net return falls from 3.90% at 5 bps to 2.82% at 20 bps while remaining positive. No isolated sign-reversing specification appears.
+## 4.2 Out-of-sample persistence
 
-Accordingly, R1 is broadly preserved but weakened under FDR; R2, R3, and R4 are preserved wherever applicable. R5 and R6 were not re-estimated and remain frozen secondary findings. These results do not replace or optimize the baseline.
+Among the 331 complete-year Stage I-selected pair-windows, 61 satisfied the prespecified OOS residual-ADF criterion and 270 did not, giving stationarity survival of 18.43%. Annual survival ranged from 4.35% in 2018 to 31.58% in 2020. Across the complete-year sample, the median OOS ADF p-value was 0.2852, median OOS AR(1) persistence was 0.9676, and median mathematically valid half-life was 21.00 common observations.
 
-## Preliminary Stage VI-C results
+The separate 2026 YTD sample contained 38 pair-windows, of which one satisfied the OOS stationarity criterion. Because this window is incomplete, it is not pooled with the 2018–2025 estimates.
 
-All 369 Stage I-selected pair-windows produced valid formation-only Type-7 95th-percentile thresholds. The persistence rule executed deactivation in 234 windows overall and 214 complete-year windows; one final-observation confirmation was non-executable. It removed 12,526 active M0 observations, prevented 550 later entries, added 222 forced-close turnover units, and avoided 807 subsequent M0 turnover units.
+## 4.3 Decomposition of instability
 
-The rule targeted eventual non-survivors more often: complete-year deactivation rates were 70.7% for non-survivors and 37.7% for survivors. Nevertheless, the economic comparison was adverse. In the full matched complete-year sample, mean M2-minus-M0 gross return was -0.0172 and mean 10-bps net-return difference was -0.0154. Among executed deactivations, median differences were -0.0379 gross return, -0.0349 net return, and -0.521 gross Sharpe. Frozen M0 earned a median +0.0393 gross return after the dates when M2 deactivated, showing that the detector often removed profitable exposure.
+Stage III decomposed OOS spread change into standardized level drift, log-volatility drift, AR(1) phi drift, and beta drift. Complete-year non-survivors had median absolute standardized level drift of 1.1428, absolute log-volatility drift of 0.4036, absolute phi drift of 0.0153, and absolute beta drift of 0.4629. Corresponding survivor medians were 1.8140, 0.3031, 0.0285, and 0.2142.
 
-Annual median differences were zero or negative, and no year had a majority of pair-windows improve. Stage VI-C is therefore classified as **deterioration**: the causal mechanism is active and persistence-targeted, but its permanent-stop translation weakens economic outcomes. No alternative parameter or model was tested.
+Thus, non-survivors showed higher median volatility and beta drift, whereas survivors showed higher median level and phi drift. These are descriptive comparisons and do not assign causal effects.
 
-## Preliminary Stage VI-B results
+## 4.4 Rolling normalization and baseline economic behavior
 
-Stage VI-B constructed 63,680 strictly causal diagnostic rows for all 369 Stage I-selected pair-windows: 331 complete 2018–2025 cases and 38 separate 2026 YTD cases. Every row used exactly 60 prior common observations, excluded its current observation, and passed the source-date audit. No primary-channel rolling estimate or formation denominator was invalid; supplementary half-life was unavailable on 1,859 dates under its frozen convention.
+The fixed formation normalization produced an absolute-Z extreme frequency of 35.33%, compared with 14.14% under the frozen rolling normalization. Stage IV generated 1,301 entries and 1,173 completed trades across all 369 pair-windows; 128 positions remained open at an OOS boundary.
 
-Rolling persistence change provided the clearest early-warning evidence. Survivor-minus-non-survivor median `D_phi` differences were negative in Q1 (-0.048), Q2 (-0.027), the first half (-0.017), every normalized-time bin, and all eight complete years. Median `D_phi` also had Spearman correlations of 0.526 with final OOS phi and 0.299 with final OOS ADF p-value.
+For the 331 complete-year pair-windows, median gross cumulative return was 4.23%, median 10-bps net cumulative return was 3.53%, and median gross Sharpe was 0.363. Median net returns declined monotonically with costs, from 3.90% at 5 bps to 2.82% at 20 bps. Annual median gross returns were positive in every complete year; the 10-bps annual median was negative only in 2022.
 
-Level displacement separated early, but survivors had greater displacement: Q1, Q2, and first-half differences were +0.716, +0.646, and +0.732. This was not a coherent failure-warning direction and was positive in five of eight years. Formation-SE-scaled beta deviation changed direction across quarters, halves, trajectory bins, and years and was almost unrelated to final OOS ADF p-value.
+OOS stationarity survivors had median gross return of 11.69% and gross Sharpe of 0.665, compared with 2.25% and 0.231 for non-survivors. Survival was measured ex post and was not used to generate signals or filter trading. Statistical persistence and economic performance therefore remain distinct empirical outcomes.
 
-The channel classifications are **mixed / unstable** for level displacement, **strong early-warning information** for persistence deterioration, and **mixed / unstable** for scaled beta deviation. Overall Stage VI-B evidence is **moderate early-warning information** because one channel is strong and consistent while the other two are not. No threshold, deactivation rule, trading filter, or Stage VI-C procedure is implied.
+## 4.5 Residual instability attribution
 
-## Preliminary Stage VI-A results
+Stage V-A found that absolute beta drift had the strongest and most consistent descriptive negative association with the primary economic outcomes. Its complete-year Spearman correlations were -0.344 with gross cumulative return, -0.392 with gross Sharpe, and -0.345 with 10-bps net cumulative return. Q4-minus-Q1 median contrasts were -0.143, -1.003, and -0.146, respectively, and all 24 year-by-outcome beta-drift correlations were negative.
 
-Stage VI-A reconstructed the frozen 13 formation-only predictors for all 369 Stage I-selected pair-windows. The primary sample contains 331 complete-year observations from 2018–2025, including 61 frozen Stage II OOS stationarity survivors; 38 cases from 2026 YTD, including one survivor, remain separate. Reconstructed alpha, beta, and OLS residual variance agreed with the frozen Stage I values for every pair-window.
+Absolute level drift had weaker negative pooled associations (Spearman -0.173 to -0.236), and absolute log-volatility drift ranged from -0.091 to -0.144. Absolute phi drift was near zero in pooled rank correlations (-0.026 to 0.003). Under the frozen descriptive rule, the evidence was classified as **relationship-drift dominant**. This classification describes association, not causation.
 
-The seven-variable collinearity audit passed (maximum absolute pairwise correlation 0.624, rank 8 with intercept, condition number 4.41), so the prespecified multivariate logit was fitted unchanged. In univariate diagnostics, formation residual standard deviation, absolute beta, beta standard error, and formation OLS R-squared had the strongest raw negative associations with survival. No one of the 13 univariate tests survived BH/FDR at 5% (minimum adjusted q=0.103).
+## 4.6 Dynamic-beta experiment
 
-Quartile ordering was most apparent for formation residual standard deviation, whose survival rate declined from 34.9% in Q1 to roughly 12% in Q3–Q4, but the ordering was not strictly monotonic. Year-by-year directions were generally unstable. In the frozen multivariate model, formation OLS R-squared retained a negative association (OR 0.635, p=0.0099); the in-sample descriptive AUC was 0.659. Because FDR robustness and annual consistency are weak and the R-squared direction is not a simple relationship-quality result, the joint evidence is classified as **mixed / unstable ex-ante information**. This does not define a pair filter, trading threshold, or Stage VI-B procedure.
+The Stage V-B adaptation strength was calibrated using formation data only. Median pair-window one-step-ahead predictive log-likelihood increased from 0.9274 at `lambda=0` to 0.9979 at `lambda=0.01`; the deterministic rule therefore selected one global `lambda_star=0.01` before OOS execution.
 
-## Preliminary Stage IV results
+For complete-year pair-windows, M1 reduced median spread standard deviation from 0.1012 to 0.0946 and median AR phi from 0.9676 to 0.9647, but its ADF pass share was 16.9%, below M0's 18.4%. Median gross return was 3.02% under M1 versus 4.23% under M0; the median M1-minus-M0 gross-return difference was -0.99 percentage points. Median gross-Sharpe difference was -0.051, only 42.9% of pair-windows improved in gross return, and median turnover increased by 0.086 unit-gross notional.
 
-The frozen rolling-Z baseline was executed for all 369 Stage I-selected
-pair-windows. The primary complete-year sample contains 331 pair-windows from
-2018-2025; 38 pair-windows from 2026 YTD are reported separately. Every
-pair-window had at least one valid rolling Z-score. The implementation recorded
-1,301 entries, 1,173 completed trades, and 128 positions still open at an OOS
-boundary. No invalid formation sigma, execution-timing, unit-gross weight, or
-row-level PnL reconciliation failure was detected.
+Gross-return differences were negative in all four beta-drift quartiles. The median turnover increase rose from 0.041 in Q1 to 0.257 in Q4. Under the prespecified evidence categories, Stage V-B was classified as **deterioration**. M1 was a controlled secondary experiment and did not replace the M0 baseline.
 
-Across complete-year pair-windows, median gross cumulative return was positive,
-and transaction costs reduced the distribution monotonically as designed.
-Ex-post OOS stationarity survivors had higher median gross cumulative return
-(0.1169) and gross Sharpe (0.6646) than non-survivors (0.0225 and 0.2309,
-respectively). This comparison is descriptive: survival status was not used in
-signal generation or as a tradability filter.
+## 4.7 Ex-ante persistence prediction
 
-Annual median gross cumulative returns were positive in each complete year,
-ranging from 0.0044 in 2022 to 0.0865 in 2019. At 10 bps, the annual median was
-negative in 2022 (-0.0065) and positive in the other complete years. The
-separately labelled 2026 YTD sample had median gross cumulative return of
--0.0305 and median gross Sharpe of -0.3089. It is incomplete/pseudo-live and is
-not pooled with the full-year sample.
+Stage VI-A reconstructed 13 formation-only predictors for all 369 selected pair-windows. In the 331 complete-year observations, no univariate association survived BH/FDR at 5% (minimum adjusted `q=0.103`). The frozen seven-variable logit passed its formation-only collinearity audit and was fitted without modification.
 
-These are preliminary pair-window distributional results. No aggregate fund
-portfolio, capital-allocation rule, causal claim, or adaptive-model choice is
-implied.
+Within that model, formation OLS R-squared had an odds ratio of 0.635 (`p=0.0099`); formation residual standard deviation had an odds ratio of 0.579 (`p=0.0628`). The other five prespecified coefficients were not individually significant at 5%. The model's in-sample descriptive AUC was 0.659. This is not an out-of-sample validated classifier. Considering the univariate, quartile, annual, FDR, and multivariate evidence together, Stage VI-A was classified as **mixed / unstable ex-ante information**.
 
-## Preliminary Stage V-A results
+## 4.8 Online breakdown diagnostics
 
-Stage V-A joined the frozen Stage III and Stage IV artifacts exactly for all
-369 pair-windows, with 331 complete-year observations and 38 separately
-labelled 2026 YTD observations. There were no duplicate or unmatched
-pair-window identifiers and no frozen input value was recomputed.
+Stage VI-B evaluated three strictly causal rolling channels: level displacement (`D_mu`), persistence change (`D_phi`), and formation-SE-scaled beta deviation. Rolling persistence change supplied the clearest early-warning pattern. Survivor-minus-non-survivor median `D_phi` differences were negative in Q1, Q2, the first half, every normalized-time bin, and all eight complete years. Pair-window median `D_phi` correlated 0.526 with final OOS phi and 0.299 with final OOS ADF p-value.
 
-In the complete-year sample, absolute beta drift had the strongest and most
-consistent negative association with the three primary performance outcomes.
-Its Spearman correlations were -0.344 with gross cumulative return, -0.392
-with gross Sharpe, and -0.345 with 10-bps net cumulative return. The Q4-minus-
-Q1 differences were -0.143, -1.003, and -0.146 respectively. Beta-drift
-Spearman correlations were negative in all 24 year/outcome combinations from
-2018-2025. Its stationarity survival rate declined from 34.9% in Q1 to 9.8% in
-Q4, while the median rolling-Z extreme frequency increased from 0.126 to
-0.153.
+Level displacement separated early in the opposite direction to a coherent failure-warning interpretation, while scaled beta deviation changed direction across time partitions and years. The channel classifications were **mixed / unstable** for level displacement, **strong early-warning information** for persistence deterioration, and **mixed / unstable** for scaled beta deviation. Overall Stage VI-B evidence was **moderate early-warning information**. No threshold was selected at this stage.
 
-Absolute level drift retained modest negative pooled relationships: Spearman
-correlations ranged from -0.173 to -0.236 across the primary outcomes.
-Absolute log-volatility drift was weaker, from -0.091 to -0.144. Absolute phi
-drift had near-zero pooled Spearman correlations, from -0.026 to 0.003, despite
-negative Q4-minus-Q1 median contrasts. These patterns are consistent with, but
-do not prove, partial rolling-normalization absorption of level and volatility
-instability. They do not support treating phi drift as the dominant residual
-channel in this sample.
+## 4.9 Persistence-based deactivation experiment
 
-The instability channels are not independent. The largest cross-channel
-Spearman association was 0.458 between absolute volatility drift and absolute
-phi drift; level and beta drift had a correlation of 0.272. Other pairwise
-cross-correlations were small.
+Stage VI-C applied the frozen formation-only persistence threshold and confirmation rule. Among complete-year pair-windows, 287 produced at least one warning, 215 met the confirmation condition, and 214 executed deactivation, an executed rate of 64.65%. The rule removed 12,012 active observations, added 203 forced-close turnover units, avoided 765 subsequent M0 turnover units, and prevented 513 later M0 entries.
 
-Under the prespecified transparent classification rule, the complete-year
-evidence is labelled **relationship-drift dominant**. This is a descriptive,
-non-causal classification and does not select or authorize a dynamic-beta
-model. The 2026 YTD sample contains only 38 pair-windows and one Stage II
-survivor and is not pooled with complete years.
+Deactivation was more frequent among eventual non-survivors (70.7%) than survivors (37.7%), but the economic comparison deteriorated. Across the matched complete-year sample, mean M2-minus-M0 gross return was -1.72 percentage points and mean 10-bps net-return difference was -1.54 percentage points. Among executed deactivations, median gross-return difference was -3.79 percentage points and median gross-Sharpe difference was -0.521. Frozen M0 earned a median +3.93% gross return after the dates on which M2 deactivated.
 
-## Preliminary Stage V-B results
+Stage VI-C was classified as **deterioration**. The detector's targeting and early-warning information are therefore reported separately from the trading usefulness of the prespecified permanent-deactivation rule.
 
-The frozen two-phase Stage V-B experiment calibrated adaptation strength using
-formation data only, persisted that selection, and then applied one global M1
-procedure to all 369 Stage I-selected pair-windows. All 369 pair-windows were
-valid for every candidate lambda. Median pair-window mean predictive log-
-likelihood increased from 0.9274 at lambda 0 to 0.9979 at lambda 0.01, so the
-prespecified rule selected `lambda_star = 0.01`. No OOS outcome entered this
-selection.
+## 4.10 Robustness and sensitivity
 
-Filtering completed for all 369 pair-windows and 85,820 common-date state rows
-without a mechanism failure, duplicate pair-window, or materially negative
-filtered-covariance eigenvalue. The M1 strategy generated 1,319 entries and
-1,180 completed trades; 139 positions remained explicitly open at an OOS
-boundary.
+Stage VII varied only the prespecified robustness dimensions. Top-K alternatives produced complete-year survival of 17.74% (`K=3`), 18.43% (`K=5`), and 18.83% (`K=10`). BH/FDR selection produced 44 complete-year pair-windows with 36.4% survival, weakening but not reversing R1. Raw Engle–Granger alpha values of 0.01, 0.05, and 0.10 produced survival rates of 23.02%, 18.43%, and 16.22%, respectively.
 
-### Statistical mechanism comparison
+Rolling lookback, entry/exit surface, transaction-cost, and coverage-threshold checks preserved the applicable baseline classifications. Across coverage thresholds of 90%, 95%, and 98%, survival ranged from 18.18% to 18.99%, median gross return from 3.99% to 4.15%, and beta-drift/gross-return Spearman from -0.331 to -0.347. Transaction-cost sensitivity was monotonic and did not create an isolated sign reversal.
 
-For the 331 complete-year pair-windows, the median dynamic-spread ADF p-value
-was 0.2285 under M1 versus 0.2852 for the frozen M0 spread. Median AR phi was
-0.9647 versus 0.9676, and median spread standard deviation was 0.0946 versus
-0.1012. However, the share with ADF p-value below 0.05 was 16.9% for M1 versus
-the existing 18.4% M0 survival rate. These mixed diagnostics suggest modest
-changes in the intended statistical mechanism, not a clear uniform stability
-improvement.
+| Robustness finding | Classification |
+|---|---|
+| R1: low OOS stationarity survival | Broadly preserved; weakened under BH/FDR |
+| R2: rolling normalization reduces extreme-Z incidence | Preserved where applicable |
+| R3: baseline median economic outcomes remain positive | Preserved where applicable |
+| R4: beta drift retains a negative performance association | Preserved where applicable |
+| R5: dynamic-beta experiment | Not re-estimated; frozen Stage V-B finding |
+| R6: persistence deactivation experiment | Not re-estimated; frozen Stage VI-C finding |
 
-### Economic comparison
+The robustness specifications were diagnostic rather than optimization exercises and did not replace the baseline.
 
-Across complete-year pair-windows, median M1-minus-M0 gross cumulative return
-was -0.0099 and median gross-Sharpe difference was -0.0512. Median net-return
-differences were -0.0100 at 5 bps, -0.0099 at 10 bps, and -0.0098 at 20 bps;
-the median 10-bps net-Sharpe difference was -0.0481. Only 42.9% of pair-windows
-improved in gross or 10-bps net cumulative return. Median turnover increased by
-0.0859 unit-gross notional, reflecting the required dynamic rehedging.
+## 4.11 Empirical findings summary
 
-The gross-return difference was negative in beta-drift quartiles Q1 through Q4
-and was not more favorable in Q4: median Q1 and Q4 differences were -0.0048 and
--0.0099. Median turnover increases were 0.0407 in Q1 and 0.2569 in Q4. Thus the
-targeted high-beta-drift heterogeneity prediction was not supported by the
-initial economic comparison.
-
-Annual median gross-return differences were positive only in 2023 and 2025 and
-negative in the other six complete years. The separately reported 2026 YTD
-median gross-return difference was -0.0098 and its median 10-bps net-return
-difference was -0.0097.
-
-Under the frozen interpretation categories, the initial evidence is classified
-as **deterioration**: M1 shows some favorable statistical-mechanism medians but
-does not improve the broader stationarity pass rate and weakens median gross and
-net economic outcomes while increasing turnover. This is a preliminary
-controlled-experiment result, not a final conclusion or authorization for a
-next-stage model.
-
-The results below are preliminary descriptive diagnostics. They are not final
-research conclusions and do not select a trading or adaptive model.
-
-## Preliminary Methodology Stage III results
-
-### Sample and calculation quality
-
-Stage III contains 369 selected pair-windows already evaluated in Stage II.
-The primary complete-year sample contains 331 pair-windows from 2018–2025:
-61 OOS stationarity survivors and 270 non-survivors under the frozen raw
-ADF-p-value rule. The separate incomplete 2026 YTD sample contains 38
-pair-windows.
-
-All formation spreads were reconstructed successfully with their stored Stage
-I coefficients. There were no invalid IS standard deviations, IS AR(1)
-estimates, primary drift metrics, or relative-beta denominators. One Stage II
-OOS half-life remained invalid under the existing mathematical validity rule.
-
-### Complete-year survivor and non-survivor medians
-
-| Primary drift metric | Non-survivors | Survivors |
-|---|---:|---:|
-| Absolute standardized level drift | 1.1428 | 1.8140 |
-| Absolute log volatility ratio | 0.4036 | 0.3031 |
-| Absolute AR(1) phi drift | 0.0153 | 0.0285 |
-| Absolute beta drift | 0.4629 | 0.2142 |
-
-Descriptively, complete-year non-survivors have a higher median absolute beta
-drift and absolute log-volatility drift, while survivors have higher median
-absolute standardized level drift and absolute phi drift. These comparisons do
-not control for year, repeated pairs, or other dependencies and are not causal
-claims.
-
-### Year-by-year median instability
-
-| OOS year | All-pair level drift | All-pair log-volatility drift | All-pair phi drift | All-pair beta drift |
-|---|---:|---:|---:|---:|
-| 2018 | 1.417 | 0.296 | 0.0149 | 0.341 |
-| 2019 | 0.927 | 0.341 | 0.0179 | 0.341 |
-| 2020 | 0.950 | 0.232 | 0.0250 | 0.625 |
-| 2021 | 0.905 | 0.504 | 0.0212 | 0.374 |
-| 2022 | 1.861 | 0.380 | 0.0185 | 0.370 |
-| 2023 | 0.566 | 0.703 | 0.0226 | 0.340 |
-| 2024 | 1.786 | 0.274 | 0.0093 | 0.566 |
-| 2025 | 1.210 | 0.467 | 0.0181 | 0.311 |
-
-These are medians across all Stage III pair-windows in each complete OOS year,
-regardless of binary survival status.
-
-### Continuous persistence relationships
-
-The strongest absolute descriptive relationship in the prespecified
-correlation table is between absolute phi drift and OOS AR(1) phi
-(Pearson `-0.476`; Spearman `-0.048`). The next strongest rank relationship is
-between absolute beta drift and OOS AR(1) phi (Pearson `0.344`; Spearman
-`0.367`). Absolute beta drift also has positive descriptive correlations with
-OOS ADF p-value (Pearson `0.212`; Spearman `0.261`).
-
-These correlations are descriptive and non-causal. They are not used to pick
-thresholds, predictive models, or adaptive methods.
-
-### Separate 2026 YTD diagnostics
-
-The incomplete 2026 YTD sample contains one survivor and 37 non-survivors. The
-single survivor's four primary drift values are not a stable group estimate.
-Median values are reported separately in the Stage III diagnostic report and
-are not pooled with complete years.
-
-Detailed distributions, year-by-survival summaries, continuous correlations,
-and limitations are preserved in
-`outputs/diagnostics/instability_decomposition_report.md`.
+The frozen analysis selected 331 complete-year pair-windows, of which 61 (18.43%) satisfied the prespecified OOS stationarity criterion. Rolling normalization reduced extreme standardized-spread observations relative to fixed formation normalization, while baseline median gross and cost-adjusted returns were positive. Beta drift showed the strongest and most consistent descriptive negative association with OOS strategy performance. The prespecified dynamic-beta and persistence-deactivation experiments both deteriorated economic outcomes relative to M0. Formation-only predictors supplied mixed ex-ante information, while the online persistence channel supplied consistent early-warning information without, by itself, defining a profitable intervention. Stage VII preserved R2–R4 and broadly preserved R1, with the BH/FDR specification raising survival to 36.4%.

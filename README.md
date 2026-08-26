@@ -26,25 +26,28 @@ they are evaluated in the following out-of-sample trading year?
 - Complete annual OOS windows run through 2025. The 2026 YTD window is separate
   incomplete/pseudo-live evidence.
 
-The planned core pair baseline uses formation-period return-correlation
+The frozen core pair baseline uses formation-period return-correlation
 screening, Top `K = 5`, a log-price OLS residual spread, an ADF screen at
-`p < 0.05`, and a rolling residual-spread Z-score. These analyses have **not**
-yet been run.
+`p < 0.05`, and a rolling residual-spread Z-score. The empirical pipeline is
+complete through the frozen Stage VII robustness analysis.
 
 ## Project status
 
-**Milestone reached: Data Acquisition & Eligibility.**
+**Core empirical research: complete through Stage VII.**
 
-Completed work includes taxonomy inventory, fixed-universe construction,
-listing/provider metadata, 59 per-stock Sina price files, source diagnostics,
-and annual walk-forward eligibility diagnostics. The final clean panel, pair
-selection, OLS, ADF, signals, transaction-cost analysis, and backtests have not
-started.
+- Research design: complete.
+- Data layer: complete for the frozen study.
+- Methodology: complete and frozen.
+- Results: consolidated.
+- Discussion: drafted.
+- Conclusion: pending.
+- Nonlinear Price-State Estimation extension: design documented; implementation
+  not started.
 
 ## Repository map
 
 ```text
-configs/                       Baseline configuration
+configs/                       Project paths and data settings; frozen methods are documented
 data/
   raw/                         Immutable local inputs; ignored by Git
     metadata/taxonomy/         Company and industry snapshots
@@ -52,12 +55,12 @@ data/
     legacy_exports/            Preserved non-core source exports and logs
   intermediate/
     universe/                  Universe, metadata, availability, eligibility
-    validation/                Future validation artifacts
-    panels/                    Future aligned intermediate panels
+    validation/                Validation artifacts
+    panels/                    Aligned intermediate panels
   processed/
-    panels/                    Future final clean panels
-    core/                      Future core-analysis datasets
-    extension/                 Future extension-only datasets
+    panels/                    Final clean and feature panels
+    core/                      Frozen core-analysis datasets
+    extension/                 Extension-only datasets when implemented
 docs/                          Research protocol, data notes, decisions, results
 src/
   data/                        Production data-acquisition code
@@ -69,12 +72,25 @@ prototypes/                    Preserved single-stock AKShare workflow
 outputs/                       Generated diagnostics, tables, and figures
 ```
 
+The frozen publication-facing outputs are version-controlled under
+
+- `outputs/tables/core/final_report/` (nine final tables); and
+- `outputs/figures/core/final_report/` (six final figures).
+
+Other generated diagnostics, tables, figures, and numerical data artifacts
+remain ignored by Git.
+
 Start with:
 
 - [`docs/01_research_design.md`](docs/01_research_design.md)
 - [`docs/02_data.md`](docs/02_data.md)
 - [`docs/03_methodology.md`](docs/03_methodology.md)
+- [`docs/04_results.md`](docs/04_results.md)
+- [`docs/05_discussion.md`](docs/05_discussion.md)
+- [`docs/06_conclusion.md`](docs/06_conclusion.md)
 - [`docs/research_decisions.md`](docs/research_decisions.md)
+- [`docs/extension_price_state.md`](docs/extension_price_state.md) — separate,
+  unimplemented extension design
 
 ## Reproducibility
 

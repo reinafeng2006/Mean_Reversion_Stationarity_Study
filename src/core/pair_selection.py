@@ -152,9 +152,7 @@ def deduplicate_directed_selections(
             entry["x_neighbor_rank"] = row.neighbor_rank
     candidates = pd.DataFrame(flags.values())
     candidates = candidates.merge(
-        all_pairs[
-            ["ticker_y", "ticker_x", "return_correlation", "n_return_overlap"]
-        ],
+        all_pairs[["ticker_y", "ticker_x", "return_correlation", "n_return_overlap"]],
         on=["ticker_y", "ticker_x"],
         how="left",
         validate="one_to_one",
@@ -169,8 +167,8 @@ def deduplicate_directed_selections(
         "y_neighbor_rank",
         "x_neighbor_rank",
     ]
-    return candidates[columns].sort_values(["ticker_y", "ticker_x"]).reset_index(
-        drop=True
+    return (
+        candidates[columns].sort_values(["ticker_y", "ticker_x"]).reset_index(drop=True)
     )
 
 

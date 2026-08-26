@@ -41,12 +41,16 @@ snapshot limitations.
 2. Verify listing metadata and provider availability. **Complete.**
 3. Acquire and validate per-stock raw prices. **Complete for 59 Sina-available stocks.**
 4. Evaluate walk-forward formation eligibility without deleting economic-universe members. **Complete.**
-5. Build a final clean price panel under approved alignment rules. **Not started.**
-6. Screen candidate pairs using formation-period return correlation. **Not started.**
-7. Estimate formation-period log-price OLS spreads and apply the ADF screen. **Not started.**
-8. Evaluate rolling-Z-score trading rules and stability out of sample. **Not started.**
-9. Run transaction-cost and parameter robustness analyses. **Not started.**
-10. Evaluate separately specified adaptive extensions only after the core baseline. **Not started.**
+5. Build the clean master price and daily-feature panels. **Complete.**
+6. Perform formation-stage pair selection and OOS persistence evaluation. **Complete.**
+7. Decompose instability and evaluate the rolling-Z baseline strategy. **Complete.**
+8. Attribute residual instability and execute the controlled dynamic-beta experiment. **Complete.**
+9. Evaluate formation-only persistence information, online deterioration diagnostics,
+   and the persistence-based deactivation experiment. **Complete.**
+10. Run the frozen transaction-cost and parameter robustness analysis. **Complete through Stage VII.**
+
+The separate Nonlinear Price-State Estimation extension remains design-only and
+unimplemented. It is not part of the completed core spread research.
 
 See `research_decisions.md` for decision status and `03_methodology.md` for the
-prospective baseline procedure.
+frozen empirical procedure.

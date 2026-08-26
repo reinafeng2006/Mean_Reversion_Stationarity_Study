@@ -10,19 +10,11 @@ import numpy as np
 import pandas as pd
 from statsmodels.tsa.stattools import adfuller
 
-DEFAULT_STAGE_I = Path(
-    "data/intermediate/core/pair_stationarity_by_window.parquet"
-)
+DEFAULT_STAGE_I = Path("data/intermediate/core/pair_stationarity_by_window.parquet")
 DEFAULT_FEATURES = Path("data/processed/panels/pharma_daily_features.parquet")
-DEFAULT_ELIGIBILITY = Path(
-    "data/intermediate/universe/eligibility_by_window.parquet"
-)
-DEFAULT_OUTPUT = Path(
-    "data/intermediate/core/oos_stationarity_persistence.parquet"
-)
-DEFAULT_REPORT = Path(
-    "outputs/diagnostics/oos_stationarity_persistence_report.md"
-)
+DEFAULT_ELIGIBILITY = Path("data/intermediate/universe/eligibility_by_window.parquet")
+DEFAULT_OUTPUT = Path("data/intermediate/core/oos_stationarity_persistence.parquet")
+DEFAULT_REPORT = Path("outputs/diagnostics/oos_stationarity_persistence_report.md")
 BASELINE_PVALUE = 0.05
 BETA_DENOMINATOR_TOLERANCE = 1e-12
 
@@ -190,9 +182,7 @@ def analyze_oos_pair(
         failures.append(f"AR1 {_failure_message(exc)}")
 
     try:
-        alpha_oos, beta_oos = fit_oos_relationship(
-            aligned_prices, ticker_y, ticker_x
-        )
+        alpha_oos, beta_oos = fit_oos_relationship(aligned_prices, ticker_y, ticker_x)
         delta_alpha = alpha_oos - alpha_is
         delta_beta = beta_oos - beta_is
         relative_beta_change = (
@@ -304,9 +294,11 @@ def run_stage_ii(
                 **diagnostics,
             }
         )
-    result = pd.DataFrame(rows).sort_values(
-        ["trading_window", "ticker_y", "ticker_x"]
-    ).reset_index(drop=True)
+    result = (
+        pd.DataFrame(rows)
+        .sort_values(["trading_window", "ticker_y", "ticker_x"])
+        .reset_index(drop=True)
+    )
     result["oos_adf_lag"] = result["oos_adf_lag"].astype("Int64")
     return result
 
@@ -352,7 +344,7 @@ def render_report(result: pd.DataFrame) -> str:
         "",
         "Only Stage I pairs with `selected_stationary_baseline=True` are evaluated. The primary OOS spread uses the stored formation coefficients exactly: `Y - alpha_IS - beta_IS * X`. OOS coefficients are separately re-estimated for drift diagnostics and never enter the primary spread.",
         "",
-        "Prices are pairwise aligned on observed OOS dates without filling or synthetic rows. OOS ADF uses `regression=\"c\"` and `autolag=\"AIC\"`; raw p-value below 0.05 defines baseline survival. AR(1), half-life, and coefficient drift are diagnostic only.",
+        'Prices are pairwise aligned on observed OOS dates without filling or synthetic rows. OOS ADF uses `regression="c"` and `autolag="AIC"`; raw p-value below 0.05 defines baseline survival. AR(1), half-life, and coefficient drift are diagnostic only.',
         "",
         "Spread standard deviation and variance use sample denominators (`ddof=1`). AR residual standard deviation uses `SSE/(n-2)`. Half-life is reported only for finite `0 < abs(phi) < 1`. Relative beta change is omitted when `abs(beta_IS) <= 1e-12`.",
         "",

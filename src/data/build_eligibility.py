@@ -13,9 +13,7 @@ import pandas as pd
 DEFAULT_UNIVERSE = Path(
     "data/intermediate/universe/pharma_chemical_preparations_availability.parquet"
 )
-DEFAULT_CALENDAR = Path(
-    "data/processed/panels/a_share_trading_calendar.parquet"
-)
+DEFAULT_CALENDAR = Path("data/processed/panels/a_share_trading_calendar.parquet")
 DEFAULT_PRICE_DIR = Path("data/raw/prices/sina")
 DEFAULT_OLD_ELIGIBILITY = Path(
     "data/intermediate/universe/eligibility_by_window.parquet"
@@ -75,7 +73,9 @@ def trading_dates_from_calendar(calendar: pd.DataFrame) -> pd.DatetimeIndex:
 
     required = {"date", "is_trading_day", "source"}
     if not required.issubset(calendar.columns):
-        raise ValueError(f"Calendar is missing columns: {sorted(required - set(calendar))}")
+        raise ValueError(
+            f"Calendar is missing columns: {sorted(required - set(calendar))}"
+        )
     frame = calendar.copy()
     frame["date"] = pd.to_datetime(frame["date"], errors="raise").dt.normalize()
     if frame["date"].duplicated().any() or not frame["date"].is_monotonic_increasing:
@@ -159,9 +159,7 @@ def recompute_eligibility(
                 raise ValueError(f"No expected dates for {window.label}")
             observed = pd.DataFrame()
             if price is not None:
-                observed = price[
-                    price["date"].isin(expected)
-                ]
+                observed = price[price["date"].isin(expected)]
             observed_days = int(observed["date"].nunique()) if not observed.empty else 0
             coverage = observed_days / len(expected)
             first_price = price["date"].min() if price is not None else pd.NaT
@@ -196,9 +194,15 @@ def recompute_eligibility(
                     "observed_price_days": observed_days,
                     "coverage_ratio": coverage,
                     "missing_price_days": int(len(expected) - observed_days),
-                    "zero_volume_days": int((observed["volume"] == 0).sum()) if not observed.empty else 0,
-                    "median_daily_amount": observed["amount"].median() if not observed.empty else np.nan,
-                    "mean_daily_amount": observed["amount"].mean() if not observed.empty else np.nan,
+                    "zero_volume_days": int((observed["volume"] == 0).sum())
+                    if not observed.empty
+                    else 0,
+                    "median_daily_amount": observed["amount"].median()
+                    if not observed.empty
+                    else np.nan,
+                    "mean_daily_amount": observed["amount"].mean()
+                    if not observed.empty
+                    else np.nan,
                     "first_available_price_date": first_price,
                     "last_available_price_date": last_price,
                     "sina_available": available,
@@ -221,8 +225,12 @@ def compare_eligibility(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
 
     records = []
     for label in new["window_label"].drop_duplicates():
-        old_part = old[old["window_label"].astype(str) == str(label)].set_index("ticker")
-        new_part = new[new["window_label"].astype(str) == str(label)].set_index("ticker")
+        old_part = old[old["window_label"].astype(str) == str(label)].set_index(
+            "ticker"
+        )
+        new_part = new[new["window_label"].astype(str) == str(label)].set_index(
+            "ticker"
+        )
         if set(old_part.index) != set(new_part.index):
             raise ValueError(f"Ticker grid differs for window {label}")
         changed = sorted(
@@ -278,11 +286,13 @@ def render_report(
     for label in eligibility["window_label"].drop_duplicates():
         part = eligibility[eligibility["window_label"] == label]
         available = part[part["sina_available"]]
-        late = int((available["exclusion_reason"] == "late_or_unverified_listing").sum())
+        late = int(
+            (available["exclusion_reason"] == "late_or_unverified_listing").sum()
+        )
         insufficient = int(
-            available["exclusion_reason"].isin(
-                ["incomplete_formation_span", "coverage_below_0.95"]
-            ).sum()
+            available["exclusion_reason"]
+            .isin(["incomplete_formation_span", "coverage_below_0.95"])
+            .sum()
         )
         first = part.iloc[0]
         lines.append(
@@ -380,7 +390,9 @@ def render_report(
             int((part.coverage_ratio >= 0.99).sum()),
         ]
         borderline += counts[1]
-        lines.append(f"| {label} | {counts[0]} | {counts[1]} | {counts[2]} | {counts[3]} |")
+        lines.append(
+            f"| {label} | {counts[0]} | {counts[1]} | {counts[2]} | {counts[3]} |"
+        )
     lines.extend(
         [
             "",
@@ -451,7 +463,10 @@ def main() -> None:
                 "windows": int(result["window_label"].nunique()),
                 "eligible_by_window": result.groupby("window_label", sort=False)[
                     "eligible_basic"
-                ].sum().astype(int).to_dict(),
+                ]
+                .sum()
+                .astype(int)
+                .to_dict(),
                 "changed_tickers": comparison.set_index("window_label")[
                     "changed_tickers"
                 ].to_dict(),

@@ -17,9 +17,7 @@ import akshare as ak
 import pandas as pd
 
 DEFAULT_START_DATE = "2015-01-01"
-DEFAULT_OUTPUT_PATH = Path(
-    "data/processed/panels/a_share_trading_calendar.parquet"
-)
+DEFAULT_OUTPUT_PATH = Path("data/processed/panels/a_share_trading_calendar.parquet")
 DEFAULT_REPORT_PATH = Path("outputs/diagnostics/trading_calendar_report.md")
 CALENDAR_SOURCE = (
     "akshare.tool_trade_date_hist_sina; "
@@ -93,7 +91,9 @@ def compare_source_dates(
     latest = min(sse_research.max(), szse_research.max())
     sse_set = set(sse_research[sse_research <= latest])
     szse_set = set(szse_research[szse_research <= latest])
-    primary_set = set(primary_dates[(primary_dates >= start) & (primary_dates <= latest)])
+    primary_set = set(
+        primary_dates[(primary_dates >= start) & (primary_dates <= latest)]
+    )
 
     return CalendarComparison(
         start_date=start,
@@ -195,8 +195,8 @@ def render_report(
         f"- AKShare version: `{akshare_version}`.",
         "- Primary interface: `ak.tool_trade_date_hist_sina()`.",
         "- Primary upstream endpoint: Sina Finance `https://finance.sina.com.cn/realstock/company/klc_td_sh.txt`.",
-        "- SSE comparison interface: `ak.stock_zh_index_daily(symbol=\"sh000001\")` for the SSE Composite index date history.",
-        "- SZSE comparison interface: `ak.stock_zh_index_daily(symbol=\"sz399001\")` for the SZSE Component index date history.",
+        '- SSE comparison interface: `ak.stock_zh_index_daily(symbol="sh000001")` for the SSE Composite index date history.',
+        '- SZSE comparison interface: `ak.stock_zh_index_daily(symbol="sz399001")` for the SZSE Component index date history.',
         "- Official institutional checks: SSE and SZSE trading rules define regular trading days as Monday through Friday except statutory holidays and exchange-announced closures. Annual exchange closure notices remain the authoritative rule documents.",
         "- No individual-stock price file is read or used to define expected market days.",
         "",
@@ -234,7 +234,11 @@ def render_report(
     ]
     latest_year = comparison.latest_market_date.year
     for row in annual.itertuples(index=False):
-        status = "YTD through latest market date" if row.year == latest_year else "Complete year"
+        status = (
+            "YTD through latest market date"
+            if row.year == latest_year
+            else "Complete year"
+        )
         lines.append(
             f"| {row.year} | {row.trading_days} | {row.first_trading_date:%Y-%m-%d} | "
             f"{row.last_trading_date:%Y-%m-%d} | {status} |"

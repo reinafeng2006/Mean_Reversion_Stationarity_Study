@@ -1,7 +1,7 @@
 # Methodology
 
-This document specifies the prospective baseline. Pair analysis has not yet
-been run, and nothing here is a result.
+This document records the frozen methodology implemented through Stage VII.
+Empirical findings are reported separately in `04_results.md`.
 
 ## Walk-forward design
 
@@ -52,7 +52,7 @@ union of all directed selections. Canonically deduplicate `(i, j)` and `(j, i)`
 so that each unordered relationship is tested once.
 
 The baseline imposes no minimum correlation threshold. `K = 5` is a baseline
-choice and must later be varied in robustness analysis. Neighbor ranking uses
+choice that was varied in the completed Stage VII robustness analysis. Neighbor ranking uses
 the deterministic ordering `(-correlation, neighbor_ticker)`: sort Pearson
 correlation descending, then break exact ties by neighbor ticker
 lexicographically ascending. Random or discretionary tie breaking is
@@ -108,8 +108,8 @@ not replace the Engle-Granger baseline screen.
 ### Multiple testing
 
 The baseline uses raw Engle-Granger `p < 0.05` without a multiple-testing
-filter. Preserve every raw p-value so that Benjamini-Hochberg false-discovery-
-rate correction can be evaluated later as a robustness analysis. Do not apply
+filter. Preserve every raw p-value; Benjamini-Hochberg false-discovery-rate
+correction was evaluated separately in Stage VII. Do not apply
 FDR filtering to baseline selection.
 
 ### Candidate-pair output contract
@@ -468,8 +468,8 @@ Z_t = (S_t - mu_roll_(t-1)) / sigma_roll_(t-1)
 The current `S_t` must not enter its own rolling mean or standard deviation,
 and no future observation may enter any rolling statistic. Missing pair dates
 are not synthesized or filled. `L = 60` is a baseline choice rather than an
-optimized value. Later robustness may consider `L` in `{20, 40, 60, 120}`, but
-that sensitivity analysis is outside the baseline implementation.
+optimized value. Stage VII evaluated `L` in `{20, 40, 60, 120}` outside the
+baseline implementation.
 
 ### Fixed-normalization diagnostic
 
@@ -545,7 +545,7 @@ define traded notional as the sum of absolute normalized leg-weight changes:
 turnover_t = abs(delta_w_Y,t) + abs(delta_w_X,t)
 ```
 
-Evaluate net returns later at 5, 10, and 20 basis points per unit of traded
+Evaluate net returns at 5, 10, and 20 basis points per unit of traded
 notional:
 
 ```text
@@ -573,7 +573,7 @@ average holding-period calculations.
 
 ### Absorption diagnostics
 
-The later Stage IV implementation must compare fixed and rolling normalization
+The Stage IV implementation compares fixed and rolling normalization
 descriptively using at least:
 
 - fixed and rolling Z-score distributions;
@@ -669,7 +669,7 @@ automatically select Stage V-B.
 
 ## Methodology Stage V-B: dynamic hedge-ratio adaptation
 
-Stage V-B is a frozen prospective controlled experiment. It is motivated by
+Stage V-B is a frozen controlled experiment that has been implemented and executed. It is motivated by
 the Stage V-A descriptive finding that long-run relationship or beta drift was
 the most consistently adverse residual instability channel after the Stage IV
 rolling-Z baseline. That association is not causal evidence and does not
@@ -913,7 +913,7 @@ of scope until the controlled M0-versus-M1 experiment is understood.
 
 ## Methodology Stage VI-A: ex-ante relationship quality and OOS persistence
 
-Stage VI-A is a frozen prospective diagnostic stage. Stages II through V-B
+Stage VI-A is a frozen diagnostic stage that has been implemented and executed. Stages II through V-B
 showed that formation relationships often fail OOS, that realized relationship
 drift is associated with weaker strategy behavior, and that continuously
 adapting beta under the frozen M1 design did not improve robustness. Stage VI-A
@@ -1262,7 +1262,7 @@ persistence outcomes, and pre-specified simple effect sizes. It prohibits ML,
 hidden Markov models, change-point algorithms, survival models, optimized
 classifiers, threshold searches, and sequential-test tuning.
 
-### Separation from Stages IV, V-B, VI-A, and future VI-C
+### Separation from Stages IV, V-B, VI-A, and VI-C
 
 Stage IV continues to use rolling location/scale normalization for its baseline
 trading mechanism and is not modified. Stage V-B asked whether the relationship
@@ -1272,10 +1272,9 @@ trustworthy. The Kalman strategy is not reused as a detector. Stage VI-A's
 formation-only evidence neither selects monitored pairs nor sets online
 thresholds.
 
-Only if VI-B later reveals strong, early, and year-consistent information may a
-separate Stage VI-C protocol freeze and test a simple deactivation rule. Such a
-rule must be specified without OOS performance optimization. No Stage VI-C rule
-is authorized here.
+After VI-B revealed strong, early, and year-consistent persistence-channel
+information, the separate Stage VI-C protocol froze and tested one simple
+deactivation rule without OOS performance optimization.
 
 ### Frozen numerical validity and temporal-summary conventions
 
@@ -1504,8 +1503,8 @@ The primary specification is exactly `W=60`, pair-specific formation Type-7
 95th percentile, three consecutive valid warnings, next-observation execution,
 and permanent within-window deactivation. Do not test 90%, 97.5%, 99%, other
 streak lengths, other lookbacks, reactivation, channel combinations, ML, or any
-performance-optimized alternative. Stage VI-C is not implemented or executed
-at this documentation stage.
+performance-optimized alternative. Stage VI-C was implemented and executed
+under this frozen specification.
 
 ### Frozen Stage VI-C reporting and counterfactual-accounting conventions
 
@@ -1620,7 +1619,7 @@ the explicitly frozen 3-by-2 entry/exit surface. Cross-products such as
 `K × alpha × L × entry × exit × coverage` are prohibited. Complete 2018-2025
 windows determine primary conclusions; report 2026 YTD separately.
 
-For each specification eventually report its identity, sample size, Stage II
+For each specification report its identity, sample size, Stage II
 survival and rolling-Z absorption where applicable, Stage IV gross return,
 10-bps net return, gross Sharpe, turnover, and applicable R1-R6 statuses. Treat
 smooth behavior and broad plateaus as robustness and isolated peaks or sign
@@ -1628,7 +1627,7 @@ reversals as sensitivity; neither permits baseline replacement. Do not attach
 conventional significance claims to every cell. BH in Family B addresses the
 formation-screen multiple-testing problem only.
 
-Future artifacts must be isolated under
+Stage VII artifacts are isolated under
 `data/processed/core/robustness/`, `outputs/tables/core/robustness/`, and
 `outputs/figures/core/robustness/`, with separate diagnostics and a module such
 as `src/core/robustness.py`. Never overwrite Stage I-VI-C artifacts.
@@ -1696,19 +1695,16 @@ cell, sample size, relevant metric, and direction relative to baseline without
 ranking or naming a winner. An isolated strong cell is sensitivity evidence.
 
 These conventions resolve all identified Stage VII implementation ambiguity.
-No Stage VII calculation has been executed or inspected.
+Stage VII has been implemented and executed under this frozen protocol.
 
-## Later stages not yet frozen or implemented
+## Post-Stage VII scope boundary
 
-Stage IV now produces signals, positions, pair-window PnL, absorption
-diagnostics, and an auditable trade ledger under the frozen baseline. EWMA,
-Kalman/DLM, adaptive AR filters,
-half-life filters, and nonlinear extensions remain outside the baseline. Any
-Stage V adaptive design must follow the completed Stage IV diagnostics rather
-than being chosen ex ante from backtest performance. Neither `K = 5`,
-`p = 0.05`, `L = 60`, nor the entry/exit thresholds should be represented as
-universally optimal; they are frozen baseline values subject to later,
-predeclared robustness tests.
+The empirical core is complete through Stage VII. Adaptive core experiments
+implemented in Stages V-B and VI-C remain secondary controlled comparisons and
+do not replace Stage IV. Nonlinear extensions remain outside the core baseline.
+Neither `K = 5`, `p = 0.05`, `L = 60`, nor the entry/exit thresholds should be
+represented as universally optimal; they are frozen baseline values evaluated
+under the completed predeclared robustness analysis.
 
 ## Transaction-cost robustness
 
@@ -1719,7 +1715,7 @@ models remain outside the baseline.
 
 ## Stability diagnostics
 
-Planned diagnostics should distinguish at least:
+The implemented diagnostics distinguish:
 
 - formation-screen pass rates and out-of-sample persistence;
 - repeated selection of the same pairs across adjacent windows;

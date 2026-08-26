@@ -29,5 +29,6 @@ reproducibility:
   persist_intermediate_data: true
   record_environment: true
 
-# Pair selection, trading signals, portfolio construction, and backtesting are
-# intentionally out of scope for the initial project scaffold.
+# Core empirical analysis is complete through the frozen Stage VII design.
+# Methodological parameters and results are documented in docs/03_methodology.md
+# and docs/04_results.md; this file retains project-level path and data settings.

@@ -14,12 +14,8 @@ from statsmodels.tsa.stattools import adfuller, coint
 from core.pair_selection import TOP_K, PairSelectionResult, select_candidate_pairs
 
 DEFAULT_FEATURES = Path("data/processed/panels/pharma_daily_features.parquet")
-DEFAULT_ELIGIBILITY = Path(
-    "data/intermediate/universe/eligibility_by_window.parquet"
-)
-DEFAULT_OUTPUT = Path(
-    "data/intermediate/core/pair_stationarity_by_window.parquet"
-)
+DEFAULT_ELIGIBILITY = Path("data/intermediate/universe/eligibility_by_window.parquet")
+DEFAULT_OUTPUT = Path("data/intermediate/core/pair_stationarity_by_window.parquet")
 DEFAULT_REPORT = Path("outputs/diagnostics/pair_stationarity_report.md")
 BASELINE_PVALUE = 0.05
 UNUSUAL_ABS_BETA = 10.0
@@ -356,13 +352,14 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     args = parser.parse_args()
-    stage = build_and_save(
-        args.features, args.eligibility, args.output, args.report
-    )
+    stage = build_and_save(args.features, args.eligibility, args.output, args.report)
     summary = stage.candidates.groupby("trading_window", sort=False).agg(
         candidates=("ticker_y", "size"),
         selected=("selected_stationary_baseline", "sum"),
-        failures=("stationarity_status", lambda values: int((values == "failed").sum())),
+        failures=(
+            "stationarity_status",
+            lambda values: int((values == "failed").sum()),
+        ),
     )
     print(json.dumps(summary.to_dict(orient="index"), indent=2))
 

@@ -123,7 +123,12 @@ def test_candidate_selection_is_deterministic() -> None:
         ],
         ignore_index=True,
     )
-    arguments = (features, ["A", "B", "C"], pd.Timestamp("2020-01-01"), pd.Timestamp("2020-12-31"))
+    arguments = (
+        features,
+        ["A", "B", "C"],
+        pd.Timestamp("2020-01-01"),
+        pd.Timestamp("2020-12-31"),
+    )
 
     first = select_candidate_pairs(*arguments, top_k=1)
     second = select_candidate_pairs(*arguments, top_k=1)

@@ -33,9 +33,7 @@ def build_daily_features(clean_panel: pd.DataFrame) -> pd.DataFrame:
 
     features = clean_panel.sort_values(["ticker", "date"]).reset_index(drop=True).copy()
     features["log_price"] = np.log(features["close"])
-    features["log_return"] = features.groupby("ticker", sort=False)[
-        "log_price"
-    ].diff()
+    features["log_return"] = features.groupby("ticker", sort=False)["log_price"].diff()
     return features
 
 
@@ -128,7 +126,20 @@ def render_clean_panel_report(
         "| Statistic | Value |",
         "|---|---:|",
     ]
-    labels = ["count", "mean", "std", "min", "1%", "5%", "25%", "50%", "75%", "95%", "99%", "max"]
+    labels = [
+        "count",
+        "mean",
+        "std",
+        "min",
+        "1%",
+        "5%",
+        "25%",
+        "50%",
+        "75%",
+        "95%",
+        "99%",
+        "max",
+    ]
     for label in labels:
         value = returns[label]
         rendered = f"{value:,.0f}" if label == "count" else f"{value:.8f}"

@@ -12,9 +12,7 @@ import pandas as pd
 from core.oos_persistence import calculate_half_life, estimate_ar1
 from core.stationarity import align_log_prices
 
-DEFAULT_STAGE_II = Path(
-    "data/intermediate/core/oos_stationarity_persistence.parquet"
-)
+DEFAULT_STAGE_II = Path("data/intermediate/core/oos_stationarity_persistence.parquet")
 DEFAULT_FEATURES = Path("data/processed/panels/pharma_daily_features.parquet")
 DEFAULT_OUTPUT = Path("data/intermediate/core/instability_decomposition.parquet")
 DEFAULT_REPORT = Path("outputs/diagnostics/instability_decomposition_report.md")
@@ -121,9 +119,7 @@ def calculate_drift_metrics(
 ) -> dict[str, object]:
     """Calculate four instability channels with explicit numerical guards."""
 
-    invalid_sigma = bool(
-        not np.isfinite(sigma_is) or sigma_is <= sigma_guard
-    )
+    invalid_sigma = bool(not np.isfinite(sigma_is) or sigma_is <= sigma_guard)
     level_raw = mu_oos - mu_is
     level_std = level_raw / sigma_is if not invalid_sigma else np.nan
     volatility_ratio = (
@@ -139,9 +135,7 @@ def calculate_drift_metrics(
     phi_drift = phi_oos - phi_is
     beta_drift = beta_oos - beta_is
     relative_beta_valid = bool(
-        np.isfinite(beta_is)
-        and np.isfinite(beta_oos)
-        and abs(beta_is) > beta_guard
+        np.isfinite(beta_is) and np.isfinite(beta_oos) and abs(beta_is) > beta_guard
     )
     relative_beta_drift = (
         abs(beta_drift) / abs(beta_is) if relative_beta_valid else np.nan
@@ -240,18 +234,18 @@ def run_stage_iii(features: pd.DataFrame, stage_ii: pd.DataFrame) -> pd.DataFram
                 "oos_half_life_valid": pair.oos_half_life_valid,
                 "beta_OOS": pair.beta_OOS,
                 **drift,
-                "invalid_half_life_IS": not bool(
-                    is_dynamics["half_life_IS_valid"]
-                ),
+                "invalid_half_life_IS": not bool(is_dynamics["half_life_IS_valid"]),
                 "invalid_half_life_OOS": not bool(pair.oos_half_life_valid),
                 "non_finite_primary_drift": non_finite_drift,
                 "stage_iii_calculation_failure": bool(failures),
                 "stage_iii_failure_message": "; ".join(failures) if failures else None,
             }
         )
-    return pd.DataFrame(rows).sort_values(
-        ["trading_window", "ticker_y", "ticker_x"]
-    ).reset_index(drop=True)
+    return (
+        pd.DataFrame(rows)
+        .sort_values(["trading_window", "ticker_y", "ticker_x"])
+        .reset_index(drop=True)
+    )
 
 
 def survivor_descriptives(result: pd.DataFrame) -> pd.DataFrame:
@@ -312,9 +306,11 @@ def continuous_correlations(result: pd.DataFrame) -> pd.DataFrame:
     records = []
     for drift_metric in PRIMARY_DRIFT_METRICS:
         for persistence_metric in CONTINUOUS_PERSISTENCE_METRICS:
-            aligned = complete[[drift_metric, persistence_metric]].replace(
-                [np.inf, -np.inf], np.nan
-            ).dropna()
+            aligned = (
+                complete[[drift_metric, persistence_metric]]
+                .replace([np.inf, -np.inf], np.nan)
+                .dropna()
+            )
             records.append(
                 {
                     "drift_metric": drift_metric,
@@ -499,7 +495,9 @@ def create_figures(result: pd.DataFrame, figure_dir: Path) -> list[Path]:
     figure.savefig(distribution_path, dpi=180)
     plt.close(figure)
 
-    annual = complete.groupby("trading_window", sort=False)[PRIMARY_DRIFT_METRICS].median()
+    annual = complete.groupby("trading_window", sort=False)[
+        PRIMARY_DRIFT_METRICS
+    ].median()
     figure, axes = plt.subplots(2, 2, figsize=(11, 8), constrained_layout=True)
     for axis, metric in zip(axes.flat, PRIMARY_DRIFT_METRICS, strict=True):
         axis.plot(annual.index.astype(str), annual[metric], marker="o")

@@ -136,7 +136,7 @@ it does not imply universal methodological optimality.
 | 2026-08-25 | Define the Family B BH universe as valid finite tests within each formation window. | Fixed Stage VII FDR rule | Failed/non-finite tests remain audited but leave the denominator, get no artificial p-value, are never selected, and are counted separately; no cross-window pooling. |
 | 2026-08-25 | Freeze qualitative Stage VII conclusion categories without numeric change cutoffs. | Fixed Stage VII interpretation rule | Use preserved, weakened, reversed, or not comparable from the complete prespecified set; never rank cells or optimize from classifications. |
 
-## Current baseline choices requiring robustness checks
+## Frozen baseline choices evaluated in Stage VII
 
 - Formation-period return-correlation screening.
 - Top `K = 5` candidate-pair baseline.
@@ -151,23 +151,15 @@ it does not imply universal methodological optimality.
 - Formation coverage threshold of 95%.
 - Sina/AKShare `qfq` provider and adjustment convention.
 
-These choices specify the intended baseline but should not be described as
-empirically validated before the core analysis and sensitivity checks.
+These choices specify the frozen baseline. The prespecified Stage VII
+sensitivity checks are complete and do not replace or optimize that baseline.
 
 ## Parameters and decisions still open
 
 - Additional holding constraints, capital allocation across simultaneous pairs,
   and portfolio aggregation rules beyond the pair-level unit-gross convention.
 - Slippage assumptions beyond the frozen turnover-based 5/10/20 bps scenarios.
-- Any later Benjamini-Hochberg application to the historical Stage I selection
-  robustness exercise; Stage VI-A's 13-test FDR family is already fixed.
 - Any later inferential test for instability-channel differences.
-- Numerical tolerances and failure-handling thresholds for singular or
-  ill-conditioned formation covariance cases; these must be specified before
-  implementation and may not silently substitute an identity covariance.
-- Minimum valid early-formation and late-formation observation counts required
-  for a Stage V-B calibration case; this must be specified before execution and
-  reported as a data-quality rule rather than tuned from OOS results.
 - Any instability threshold, predictive model, or ex-ante adaptive-model
   assignment rule; none is approved.
 - Final production-quality and point-in-time data-source strategy.

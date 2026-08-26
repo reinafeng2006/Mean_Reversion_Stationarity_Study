@@ -48,8 +48,13 @@ def test_output_schema_and_sina_call(monkeypatch, tmp_path) -> None:
     client = Mock(return_value=_sina_frame())
     monkeypatch.setattr(download_prices.ak, "stock_zh_a_daily", client)
     status = download_prices.download_stock_daily(
-        "000001.SZ", "2024-01-02", "2024-01-03",
-        provider="sina", adjustment="qfq", output_dir=tmp_path, backoff_seconds=0,
+        "000001.SZ",
+        "2024-01-02",
+        "2024-01-03",
+        provider="sina",
+        adjustment="qfq",
+        output_dir=tmp_path,
+        backoff_seconds=0,
     )
     assert status["success"] is True
     assert status["provider"] == "sina"
@@ -62,7 +67,10 @@ def test_output_schema_and_sina_call(monkeypatch, tmp_path) -> None:
     assert saved["provider"].eq("sina").all()
     assert saved["adjustment"].eq("qfq").all()
     client.assert_called_once_with(
-        symbol="sz000001", start_date="20240102", end_date="20240103", adjust="qfq",
+        symbol="sz000001",
+        start_date="20240102",
+        end_date="20240103",
+        adjust="qfq",
     )
 
 
@@ -70,24 +78,33 @@ def test_open_ended_request_uses_sina_maximum(monkeypatch, tmp_path) -> None:
     client = Mock(return_value=_sina_frame())
     monkeypatch.setattr(download_prices.ak, "stock_zh_a_daily", client)
     status = download_prices.download_stock_daily(
-        "600519.SH", start_date="2015-01-01", end_date=None,
-        output_dir=tmp_path, backoff_seconds=0,
+        "600519.SH",
+        start_date="2015-01-01",
+        end_date=None,
+        output_dir=tmp_path,
+        backoff_seconds=0,
     )
     assert status["success"] is True
     client.assert_called_once_with(
-        symbol="sh600519", start_date="20150101",
-        end_date=download_prices.SINA_OPEN_END_DATE, adjust="qfq",
+        symbol="sh600519",
+        start_date="20150101",
+        end_date=download_prices.SINA_OPEN_END_DATE,
+        adjust="qfq",
     )
 
 
 def test_duplicate_dates_are_rejected(monkeypatch, tmp_path) -> None:
     monkeypatch.setattr(
-        download_prices.ak, "stock_zh_a_daily",
+        download_prices.ak,
+        "stock_zh_a_daily",
         Mock(return_value=_sina_frame(("2024-01-02", "2024-01-02"))),
     )
     status = download_prices.download_stock_daily(
-        "000001.SZ", "2024-01-02", "2024-01-03",
-        output_dir=tmp_path, backoff_seconds=0,
+        "000001.SZ",
+        "2024-01-02",
+        "2024-01-03",
+        output_dir=tmp_path,
+        backoff_seconds=0,
     )
     assert status["success"] is False
     assert "duplicate dates" in status["error"]
@@ -100,7 +117,10 @@ def test_existing_open_ended_file_skips_download(monkeypatch, tmp_path) -> None:
     client = Mock(side_effect=AssertionError("AKShare should not be called"))
     monkeypatch.setattr(download_prices.ak, "stock_zh_a_daily", client)
     status = download_prices.download_stock_daily(
-        "000001.SZ", "2024-01-02", end_date=None, output_dir=tmp_path,
+        "000001.SZ",
+        "2024-01-02",
+        end_date=None,
+        output_dir=tmp_path,
     )
     assert status["success"] is True
     assert status["cached"] is True
@@ -118,8 +138,12 @@ def test_retry_uses_exponential_backoff(monkeypatch, tmp_path) -> None:
     monkeypatch.setattr(download_prices.ak, "stock_zh_a_daily", client)
     monkeypatch.setattr(download_prices.time, "sleep", sleeper)
     status = download_prices.download_stock_daily(
-        "000001.SZ", "2024-01-02", "2024-01-03", output_dir=tmp_path,
-        max_retries=3, backoff_seconds=2,
+        "000001.SZ",
+        "2024-01-02",
+        "2024-01-03",
+        output_dir=tmp_path,
+        max_retries=3,
+        backoff_seconds=2,
     )
     assert status["success"] is True
     assert client.call_count == 3
@@ -137,7 +161,8 @@ def test_batch_is_sequential_and_delayed(monkeypatch) -> None:
     monkeypatch.setattr(download_prices, "download_stock_daily", downloader)
     monkeypatch.setattr(download_prices.time, "sleep", sleeper)
     statuses = download_prices.download_stock_daily_batch(
-        ["000001.SZ", "600519.SH"], delay_seconds=3,
+        ["000001.SZ", "600519.SH"],
+        delay_seconds=3,
     )
     assert len(statuses) == 2
     assert downloader.call_args_list == [

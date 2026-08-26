@@ -50,6 +50,10 @@ outputs/diagnostics/**
 !outputs/figures/**/.gitkeep
 !outputs/diagnostics/**/.gitkeep
 
+# Frozen publication-facing outputs only
+!outputs/tables/core/final_report/**
+!outputs/figures/core/final_report/**
+
 # Preserved prototype inputs and generated figures
 prototypes/data/**
 prototypes/output/**

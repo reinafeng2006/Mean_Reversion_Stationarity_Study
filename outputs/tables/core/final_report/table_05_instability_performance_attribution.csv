@@ -1,0 +1,13 @@
+instability_metric,performance_outcome,n,pearson,spearman
+abs_level_drift_std,gross_cumulative_return,331,-0.1910857914,-0.1739757713
+abs_level_drift_std,gross_sharpe,331,-0.2368444811,-0.2362527837
+abs_level_drift_std,net_10bps_cumulative_return,331,-0.191907474,-0.1732765724
+abs_log_volatility_ratio,gross_cumulative_return,331,-0.172310115,-0.1421852199
+abs_log_volatility_ratio,gross_sharpe,331,-0.0622152708,-0.0907578681
+abs_log_volatility_ratio,net_10bps_cumulative_return,331,-0.1752952976,-0.1440707074
+abs_phi_drift,gross_cumulative_return,331,0.0551739604,-0.0263438814
+abs_phi_drift,gross_sharpe,331,0.1008636662,0.0027355784
+abs_phi_drift,net_10bps_cumulative_return,331,0.0550003213,-0.0261469939
+abs_beta_drift,gross_cumulative_return,331,-0.4181624351,-0.3443797712
+abs_beta_drift,gross_sharpe,331,-0.4169094881,-0.3924732713
+abs_beta_drift,net_10bps_cumulative_return,331,-0.4192621331,-0.3453195369

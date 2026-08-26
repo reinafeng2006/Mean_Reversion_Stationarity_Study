@@ -67,7 +67,9 @@ def build_clean_panel(
     if path_tickers != set(available):
         missing = sorted(set(available) - path_tickers)
         extra = sorted(path_tickers - set(available))
-        raise ValueError(f"Price-file coverage mismatch; missing={missing}, extra={extra}")
+        raise ValueError(
+            f"Price-file coverage mismatch; missing={missing}, extra={extra}"
+        )
 
     frames = []
     for path in paths:
