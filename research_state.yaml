@@ -1,14 +1,14 @@
 schema_version: 1
-updated_at: "2026-08-27T17:30:00+08:00"
+updated_at: "2026-08-27T20:00:00+08:00"
 
 facts:
   project: a_share_cross_industry_mean_reversion_stability
   branch: cross-industry-extension
-  head_commit: 61ac310c54ebbb02aa3492a7b63e3c2d8af9f4cc
+  head_commit: eaeda783bed420f9a6f17ef2343f4b771afcc650
   core_freeze_commit: 8f5915e
   pre_empirical_freeze_commit: 61ac310
-  current_milestone: stage_viii_a_external_development_replication
-  milestone_status: complete
+  current_milestone: stage_viii_development_sample_synthesis
+  milestone_status: complete_uncommitted
   completed_components:
     - pharma_stage_i_vii_core_frozen
     - literature_evidence_synthesis_checkpoint_01
@@ -23,9 +23,12 @@ facts:
     - held_out_assignment_access_control
     - pre_outcome_milestone_committed
     - stage_viii_a_external_development_replication
+    - stage_viii_b_descriptive_protocol
+    - stage_viii_b_descriptive_heterogeneity
+    - stage_viii_c_eq2_loio_protocol
+    - stage_viii_c_eq2_loio_development
+    - stage_viii_development_sample_synthesis
   pending_components:
-    - stage_viii_b_heterogeneity_analysis
-    - stage_viii_c_loio_development
     - final_held_out_validation_authorization
   blocked_decisions: []
   verified_counts:
@@ -71,67 +74,111 @@ facts:
       annual_unit: industry_year_pair_windows
       industry_reducer: median_across_valid_years
       undefined_value_substitution: prohibited
+    stage_viii_b:
+      scope: external_development_only
+      analysis_type: strictly_descriptive
+      primary_unit: industry_year
+      industry_reducer: median_across_valid_years
+      headline_weighting: equal_industry
+      descriptor_outcome_association: pairwise_complete_spearman_without_inference
+      formation_only_descriptors:
+        - eligible_stock_count
+        - possible_unordered_pair_count
+        - stage_i_candidate_pair_count
+        - stage_i_selected_pair_count
+        - selected_pair_share
+        - median_formation_return_correlation
+        - median_formation_engle_granger_pvalue
+        - median_phi_is
+        - median_valid_formation_half_life
+      prohibited:
+        - inferential_tests_or_significance_claims
+        - regression_or_model_selection
+        - new_predictors_or_transformations
+        - thresholds_or_composite_scores
+        - data_driven_subgroups_or_clusters
+        - best_predictor_selection
+        - ranking_based_sample_changes
+        - held_out_outcome_access
+    stage_viii_c:
+      scope: external_development_only
+      unit: valid_complete_industry_year
+      predictor: phi_is
+      target: phi_oos
+      model: intercept_ols
+      validation: leave_one_industry_out
+      fold_boundary: entire_industry
+      primary_baseline: training_fold_mean_phi_oos
+      primary_loss: industry_mae
+      delta_mae: mae_baseline_minus_mae_model
+      headline_weighting: equal_industry
+      acceptance:
+        - median_industry_delta_mae_gt_zero
+        - positive_industries_outnumber_negative_industries
+      identity_baseline: supplementary_only
+      half_life: secondary_descriptive_translation_only
+      held_out_access: prohibited
   milestone_contract:
     objective: >-
-      Replicate the frozen M0 stability pipeline independently across the 18
-      external development C3 industries and classify EQ3, EQ4, and EQ5 under
-      the pre-outcome rules.
+      Test whether formation phi_IS contains generalizable information about
+      phi_OOS using one frozen strict leave-one-industry-out OLS experiment
+      across the 18 external development industries.
     allowed_inputs:
       - frozen_18_industry_development_assignment
       - technical_universe_and_listing_metadata
       - independent_a_share_trading_calendar
-      - sina_qfq_observed_prices_for_development_members
-      - frozen_core_stage_i_to_v_a_interfaces
+      - frozen_stage_viii_b_industry_year_phi_is_and_phi_oos
     protected_inputs:
       - seven_held_out_external_industry_outcomes
     allowed_methods:
-      - frozen_stage_i_pair_selection_and_stationarity
-      - frozen_stage_ii_oos_persistence
-      - frozen_stage_iii_instability
-      - frozen_stage_iv_m0_strategy
-      - frozen_stage_v_a_beta_drift_association
-      - frozen_industry_year_and_industry_reducers
-      - frozen_directional_replication_classification
+      - intercept_ols_phi_oos_on_phi_is
+      - strict_leave_one_industry_out_validation
+      - training_fold_mean_baseline
+      - equal_industry_delta_mae_acceptance_rule
+      - prespecified_secondary_diagnostics
     forbidden_methods:
-      - parameter_or_threshold_search
-      - cross_industry_pair_construction
+      - additional_predictors_or_feature_selection
+      - nonlinear_models_transformations_or_hyperparameter_tuning
+      - half_life_as_competing_target
+      - survival_or_performance_prediction
+      - row_wise_cross_validation
+      - global_development_mean_baseline
       - held_out_outcome_access
-      - methodology_or_sample_revision_from_observed_results
-      - pooled_pair_window_headline_weighting
+      - adaptive_trading_models
     required_outputs:
-      - development_clean_price_and_feature_panels
-      - per_industry_stage_i_to_stage_iv_checkpoints
-      - pair_window_performance_and_trade_ledger
-      - industry_year_primary_metrics
-      - equal_year_industry_metrics
-      - eq3_eq4_eq5_and_overall_classification
-      - sample_leakage_provenance_and_reproducibility_audits
-      - stage_viii_a_tables_figures_and_report
+      - loio_industry_year_predictions
+      - loio_industry_mae_comparison
+      - fold_coefficients
+      - overall_validation_summary
+      - prediction_diagnostics_and_figures
+      - acceptance_classification
+      - sample_and_leakage_audit
     validation_requirements:
       - exact_18_industry_scope_and_zero_held_out
-      - provider_and_adjustment_uniformity
-      - sample_reconciliation_by_industry_year
-      - temporal_and_parameter_provenance_audit
-      - deterministic_checkpoint_reuse
+      - exact_single_predictor_and_target_boundary
+      - exact_18_fold_industry_separation
+      - training_only_coefficients_and_baseline
+      - equal_industry_mae_reconciliation
+      - no_held_out_access
+      - deterministic_artifact_reconciliation
       - full_pytest_and_production_ruff
     stop_conditions:
       - protected_held_out_access_requested
       - frozen_protocol_conflict
-      - material_data_provenance_failure
+      - fold_or_sample_reconciliation_failure
       - material_unreconciled_contradiction
-      - new_research_hypothesis_or_method_choice
+      - any_new_model_predictor_target_or_acceptance_choice
     completion_definition: >-
-      All 18 development industries are processed under unchanged M0 rules;
-      required artifacts, classifications, reports, and audits reconcile;
-      tests and Ruff pass; documentation and state are synchronized; no
-      held-out outcome was inspected; and the stopping rule is evaluated.
+      All 18 LOIO folds and required artifacts reconcile; the frozen acceptance
+      rule is applied; tests and Ruff pass; no held-out outcome is inspected;
+      and the pass/fail stopping rule is followed without model adaptation.
   protected_data:
     pharma:
       role: discovery_reference
       outcome_status: inspected_and_frozen
     external_development:
       count: 18
-      outcome_status: inspected_stage_viii_a_uncommitted
+      outcome_status: inspected_through_stage_viii_c_uncommitted
       access_condition: pre_outcome_protocol_fully_frozen
     held_out_external:
       count: 7
@@ -163,9 +210,18 @@ facts:
     stage_viii_a_classification: outputs/diagnostics/cross_industry/stage_viii_a_classification.json
     stage_viii_a_audit: outputs/diagnostics/cross_industry/stage_viii_a_audit.json
     stage_viii_a_report: outputs/diagnostics/cross_industry/stage_viii_a_report.md
+    stage_viii_b_report: outputs/diagnostics/cross_industry/stage_viii_b_report.md
+    stage_viii_b_audit: outputs/diagnostics/cross_industry/stage_viii_b_audit.json
+    stage_viii_b_gate: outputs/diagnostics/cross_industry/stage_viii_b_stage_viii_c_gate.json
+    stage_viii_c_report: outputs/diagnostics/cross_industry/stage_viii_c_report.md
+    stage_viii_c_summary: outputs/diagnostics/cross_industry/stage_viii_c_validation_summary.json
+    stage_viii_c_audit: outputs/diagnostics/cross_industry/stage_viii_c_audit.json
+    stage_viii_development_results: docs/extension_cross_industry_results.md
+    stage_viii_development_discussion: docs/extension_cross_industry_discussion.md
+    literature_checkpoint_02: docs/literature_evidence_synthesis_checkpoint_02.md
   last_validation:
     date: "2026-08-27"
-    pytest: 117_passed
+    pytest: 126_passed
     production_ruff_lint: clean
     production_ruff_format: clean
     governance_consistency: passed
@@ -176,13 +232,31 @@ facts:
     held_out_stage_viii_outcomes_inspected: false
     stage_viii_a_reconciliation: passed
     stage_viii_a_artifact_hash_reconciliation: 134_of_134_identical
+    stage_viii_b_artifact_hash_reconciliation: 19_of_19_identical
+    stage_viii_b_industry_year_rows: 144
+    stage_viii_b_development_industries: 18
+    stage_viii_b_inferential_tests: 0
+    stage_viii_b_regressions: 0
+    stage_viii_b_data_driven_subgroups: 0
+    stage_viii_c_artifact_hash_reconciliation: 15_of_15_identical
+    stage_viii_c_loio_folds: 18
+    stage_viii_c_valid_industry_years: 144
+    stage_viii_c_acceptance_rule_passed: false
+    stage_viii_c_classification: no_generalizable_predictive_information_under_frozen_rule
+    stage_viii_c_median_delta_mae: -0.00015640607331296463
+    stage_viii_c_positive_negative_zero_industries: 8_10_0
+    stage_viii_c_oof_spearman_supporting: 0.27392090667952734
+    stage_viii_c_held_out_industries_inspected: 0
+    stage_viii_synthesis_evidence_chain_reconciled: true
+    stage_viii_b_positive_net_industries_reporting_correction: 13_of_18
+    literature_assessments_changed: false
     python_environment: python_3_11_9_project_venv
-  last_commit: 61ac310c54ebbb02aa3492a7b63e3c2d8af9f4cc
+  last_commit: eaeda783bed420f9a6f17ef2343f4b771afcc650
   literature_checkpoint: docs/literature_evidence_synthesis_checkpoint_01.md
 
 plan:
-  next_action: define_stage_viii_b_heterogeneity_protocol
-  next_action_authority: YELLOW
+  next_action: stop_stage_viii_development_work_under_accepted_failure_rule
+  next_action_authority: GREEN_COMPLETED_STOPPING_RULE
   governance_adoption:
     status: committed
     commit: 61ac310c54ebbb02aa3492a7b63e3c2d8af9f4cc

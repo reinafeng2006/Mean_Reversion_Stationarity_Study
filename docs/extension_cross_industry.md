@@ -439,7 +439,107 @@ descriptive unless an inferential protocol is frozen in advance. It must not
 turn observed industry differences into taxonomy, parameter, or sample
 selection rules for VIII-A.
 
+### Frozen descriptive-only protocol (2026-08-27)
+
+Stage VIII-B is restricted to the 18 external development industries and the
+complete 2018–2025 industry-years already processed in Stage VIII-A. The seven
+held-out industries remain sealed. Aggregation remains
+`pair-window -> industry-year -> industry`, with the median across valid years,
+explicit valid-year counts, equal year weight within industry, and equal
+industry weight in headline summaries. Raw C1/C2/C3 identities are preserved.
+
+The prespecified formation-only descriptor set is limited to quantities already
+documented by the technical audit or frozen formation pipeline:
+
+1. eligible-stock count;
+2. possible unordered-pair count;
+3. Stage-I candidate-pair count;
+4. Stage-I selected-pair count;
+5. selected-pair share of Stage-I candidates;
+6. median formation return correlation among selected pairs;
+7. median formation Engle-Granger p-value among selected pairs;
+8. median formation `phi_IS`; and
+9. median valid formation half-life.
+
+No additional predictor, transformation, interaction, threshold, composite
+score, or data-driven subgroup may be introduced. Stage VIII-B describes:
+
+- **EQ2:** formation and OOS phi and valid half-life distributions;
+- **EQ3:** OOS stationarity-survival distributions;
+- **EQ4:** fixed/rolling extreme-Z frequencies and their absorption difference,
+  M0 gross and 10-bps net outcomes, Sharpe, turnover, and exposure; and
+- **EQ5:** level, volatility, phi, and beta drift plus the frozen annual
+  beta-drift/net-10-bps-return Spearman association.
+
+Every metric is first calculated within industry-year and then reduced by the
+frozen equal-year median. Missing annual values remain missing with valid-year
+counts; no imputation or all-eight-year completeness requirement is added.
+Cross-industry summaries give each industry one observation. Descriptor–outcome
+tables may report pairwise-complete Spearman rho, its direction, and sample
+count, plus transparent scatter plots. They must not report inferential tests,
+p-values, confidence claims, regressions, model selection, a best predictor, or
+causal language. Rank ordering is descriptive only and cannot define a sample,
+subgroup, exclusion, future predictor set, or intervention.
+
+Stage VIII-B answers only: how EQ2–EQ5 vary; whether the prespecified
+formation-only descriptors show broad descriptive relationships with EQ3–EQ5;
+and whether any structure warrants a separately authorized Stage VIII-C design.
+At completion, stop before Stage VIII-C. If no clear and interpretable structure
+is supportable without outcome-driven feature selection, record that Stage
+VIII-C is not currently justified. If such structure is observed, identify the
+exact candidate relationship and its evidence gap in a YELLOW decision memo;
+never build the model automatically.
+
 ## Stage VIII-C: formation-only generalizable stability modeling
+
+### Frozen EQ2 LOIO protocol (2026-08-27)
+
+Stage VIII-C is limited to one development-only hypothesis: formation
+`phi_IS` contains out-of-industry predictive information about subsequent
+`phi_OOS`. The unit is one valid complete 2018–2025 industry-year from the 18
+development industries. Exact Stage II/III/VIII-B phi definitions are reused;
+missing values are not imputed. The seven held-out industries remain sealed.
+
+The sole primary model is an intercept OLS fitted within each leave-one-industry-
+out fold:
+
+```text
+phi_OOS = alpha + beta * phi_IS + epsilon
+```
+
+Every fold holds out all valid years of one industry and fits alpha/beta using
+only valid industry-years from the other 17 industries. No row-wise split,
+standardization, transformation, clipping, polynomial, fixed effect,
+regularization, extra predictor, or hyperparameter is permitted.
+
+The primary benchmark is the training-fold mean `phi_OOS`, applied unchanged to
+every year of the omitted industry. The identity prediction
+`phi_OOS_hat = phi_IS` is supplementary only. The primary industry-level loss is
+MAE, with:
+
+```text
+Delta_MAE_i = MAE_baseline_i - MAE_model_i
+```
+
+Headline aggregation gives each industry equal weight and reports all 18
+`Delta_MAE` values, median, mean, and positive/negative/zero counts. Classify
+`GENERALIZABLE PREDICTIVE INFORMATION` only if median industry-level
+`Delta_MAE > 0` and positive industries outnumber negative industries. Exact
+zeros are neutral. No p-value or significance gate is used.
+
+Secondary diagnostics are fixed in advance: out-of-fold Spearman and Pearson
+correlations, RMSE, alpha/beta by fold, median beta and its sign counts,
+observed-versus-predicted plots, and identity-benchmark performance. Positive
+out-of-fold Spearman is a supporting consistency check and cannot override the
+MAE acceptance rule. Valid phi may be translated to half-life descriptively,
+but no half-life model is allowed.
+
+If the acceptance rule fails, model development for this hypothesis stops. Do
+not switch targets, add predictors, use nonlinear models, tune transformations,
+or change the benchmark. If it passes, held-out outcomes still remain sealed:
+the development result, final all-development estimation rule, held-out metrics,
+acceptance rule, and a local pre-held-out milestone must be frozen before any
+held-out evaluation is authorized.
 
 ### Objective
 
@@ -679,3 +779,39 @@ classified as replicated and the overall development result as broadly
 replicated. These are development-pool findings, not held-out external
 validation. The seven held-out industries remain outcome-uninspected, and no
 Stage VIII-C model or Stage VIII-D intervention has been implemented.
+
+Stage VIII-B is also complete for the same 18 development industries under the
+strictly descriptive protocol. All 144 complete industry-years and all 18
+equal-weight industry summaries are retained. Industry median survival ranges
+from 0.00% to 20.71%; rolling-normalization absorption is positive in all 18
+industries; median M0 net return at 10 bps is positive in 13; and the frozen
+beta-drift/performance association is negative in all 18. These are descriptive
+development-sample patterns, not inferential, causal, or held-out claims.
+
+The Stage VIII-C stopping gate identified one interpretable prespecified
+candidate: formation phi/half-life versus OOS phi/half-life (equal-industry
+descriptive Spearman rho 0.606–0.750). This supports a researcher decision about
+an EQ2 persistence-speed generalization design, not automatic model execution.
+No predictor set, model class, target transformation, acceptance criterion, or
+held-out evaluation has been authorized. The seven held-out industries remain
+sealed.
+
+The authorized Stage VIII-C development-only LOIO experiment is now complete
+and fails its frozen primary acceptance rule. Median industry-level
+`Delta_MAE` is -0.000156, with eight positive and ten negative industries. The
+positive secondary OOF Spearman correlation (0.274), positive mean
+`Delta_MAE` (0.000682), and lower pooled RMSE do not override the equal-industry
+primary failure. The correct classification is `NO GENERALIZABLE PREDICTIVE
+INFORMATION UNDER FROZEN RULE`.
+
+Accordingly, model development for this hypothesis stops. No half-life model,
+additional predictor, nonlinear specification, transformation, performance or
+survival target, or held-out evaluation is authorized. The descriptive Stage
+VIII-B association did not translate into sufficiently broad out-of-industry
+MAE improvement under the prespecified model. The seven held-out industries
+remain sealed and outcome-uninspected.
+
+The consolidated development-sample evidence chain is documented in
+`docs/extension_cross_industry_results.md` and
+`docs/extension_cross_industry_discussion.md`. Literature connections are
+updated separately in `docs/literature_evidence_synthesis_checkpoint_02.md`.
