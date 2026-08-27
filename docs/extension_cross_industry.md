@@ -5,9 +5,10 @@
 This document defines a design-only extension to the completed pharmaceutical
 spread mean-reversion study. Stage VIII-1B has frozen a technically eligible C3
 list using taxonomy, listing, provider availability, date bounds, and calendar
-coverage only. No development/held-out assignment has been executed, no
-cross-industry price panel has been saved, and no cross-industry empirical
-outcome has been inspected.
+coverage only. The final pre-outcome protocol subsequently assigned the 25
+eligible external industries into 18 development/replication industries and
+seven sealed held-out industries. No cross-industry price panel has been saved
+and no cross-industry empirical outcome has been inspected.
 
 The completed chemical-pharmaceutical-preparations study is the development
 and discovery industry. Its results may motivate prespecified replication
@@ -210,24 +211,58 @@ hyperparameters, evidence classifications, or stopping rules. Once outcomes
 from a held-out industry are inspected, that industry can never be reclassified
 as development data within the same confirmatory exercise.
 
-The number and composition of development and held-out industries, and whether
-assignment is deterministic or seeded random, remain unresolved. The assignment
-rule must prevent discretionary allocation based on perceived economic
-similarity after outcome inspection.
+The eligible external set contains 25 exact C3 paths. Seven are reserved for
+final held-out external validation and the remaining 18 form the
+cross-industry development/replication set. Pharma remains a separate
+discovery/reference industry, is not counted among the 25, and cannot count as
+external validation.
 
-The future split policy is frozen, but no assignment is executed here. Pharma
-remains development/discovery evidence and can never be held out. Approximately
-25% of the frozen eligible external list must be reserved for final validation,
-with a minimum of four held-out industries when sufficient industries exist.
-Assignment must be deterministic and C1-stratified, and no Stage VIII-A/B/C
-outcome may enter it.
+Assignment is deterministic and outcome-blind. For every multi-industry C1
+stratum, at most one C3 is held out and at least one C3 remains in development.
+One held-out C3 is first allocated from every eligible multi-C3 C1 stratum.
+Remaining slots are filled from singleton C1 strata. Within either allocation
+pool, paths are ranked ascending by
+`SHA-256(namespace || canonical_key)`, where:
 
-With 25 eligible external paths, exact 25% allocation equals 6.25 industries.
-Most C1 strata contain only one or two eligible paths; a simple every-third
-within-stratum rule would reserve only the three paths arising from the three
-strata of size three and would miss the four-industry minimum. A deterministic
-rounding, global rebalancing, and tie-break rule must therefore be frozen by the
-researcher before outcomes. The split remains unexecuted.
+- `namespace = "cross_industry_extension_v1_20260827"`; and
+- `canonical_key = c1_name/c2_name/c3_name`.
+
+The frozen assignment is stored in
+`data/intermediate/cross_industry/industry_assignment.parquet`, with a
+researcher-readable copy at
+`outputs/diagnostics/cross_industry/frozen_industry_split.csv`. Both contain
+technical metadata only. The seven held-out industries must remain
+outcome-uninspected throughout VIII-A/B and VIII-C model development. No held-
+out return, correlation, Top-K, EG, ADF, spread, persistence, strategy, or beta-
+drift outcome may be calculated before final-validation authorization.
+
+### Frozen analysis unit and aggregation hierarchy
+
+The primary cross-industry analysis unit is the **industry-year**. Aggregation
+must proceed as:
+
+`pair-window -> industry-year -> industry -> cross-industry summary`.
+
+Headline cross-industry summaries use equal industry weighting, not weights
+proportional to selected-pair counts. Pair-window pooled statistics remain
+supplementary.
+
+For every Stage VIII-A industry-level metric, first calculate the metric within
+each valid industry-year, then take the median across valid complete years from
+2018 through 2025. Each valid year receives equal weight. Never weight years by
+stocks, candidate or selected pairs, trades, exposure, or observations. Do not
+require all eight years, and do not fill an unavailable annual statistic. Every
+industry result must retain its valid-year count, included years, unavailable
+years, and exact technical invalidity reasons. An industry-level metric is
+`NOT COMPARABLE` only when it has no valid annual value under the frozen method.
+
+- **EQ3:** primary outcome is OOS stationarity survival rate by industry-year.
+- **EQ4:** compare industry-year stationarity survival descriptively with
+  industry-year median M0 economic outcomes.
+- **EQ5:** calculate beta-drift/performance association within each
+  industry-year, then summarize its direction and magnitude across
+  industry-years and industries.
+- **EQ2:** persistence-speed statistics remain secondary and descriptive.
 
 ## Stage VIII-A: frozen cross-industry M0 replication
 
@@ -282,11 +317,105 @@ industry with too few valid pair-windows.
 
 ### Replication classification
 
-Before execution, freeze qualitative criteria for `replicated`,
-`partially replicated`, `not replicated`, and `not comparable`. Classification
-must consider the full prespecified evidence for each target and may not be
-based on a single favorable metric. No industry is removed after seeing a
-non-replication.
+Stage VIII-A is a directional/distributional external replication study. It
+does not use p-value or confidence-interval gates for replication. EQ3, EQ4,
+and EQ5 are the primary targets; EQ2 remains secondary/descriptive and cannot
+enter the overall classification.
+
+For **EQ3 (cross-industry persistence)**, the proposition is that
+formation-selected relationships generally exhibit minority rather than
+majority full-window OOS stationarity survival:
+
+Within each industry-year, survival is the number of OOS-stationary usable
+Stage-I-selected pairs divided by the number of usable Stage-I-selected pairs.
+Retain the annual numerator, denominator, rate, and validity. The industry
+survival rate is the median of valid annual rates. A pooled multi-year
+pair-window rate is supplementary only.
+
+- `REPLICATED`: median industry survival rate is below 0.50 and more industries
+  are below 0.50 than above 0.50;
+- `PARTIALLY REPLICATED`: exactly one condition holds; and
+- `NOT REPLICATED`: the median is at least 0.50 and below-0.50 industries do not
+  outnumber above-0.50 industries.
+
+Exact 0.50 values are neutral in directional counts. No other survival
+threshold is permitted.
+
+For **EQ4 (statistical versus economic stability)**, the proposition is that
+weak full-window persistence can coexist with positive M0 pair-window economic
+usefulness. Industry coexistence requires survival below 0.50 and median M0 net
+return at 10 bps above zero:
+
+Within each industry-year, calculate survival and the median pair-window M0 net
+return at 10 bps separately. Reduce each annual series independently to its
+industry median over valid years. Do not pool pair-windows across years for the
+primary metric.
+
+- `REPLICATED`: coexistence occurs in a majority of comparable external
+  development industries;
+- `PARTIALLY REPLICATED`: coexistence occurs in at least one but not a majority;
+  and
+- `NOT REPLICATED`: coexistence is absent across comparable industries.
+
+Cross-industry survival/economic correlation is descriptive only and cannot
+enter the category. No correlation cutoff may be introduced.
+
+For **EQ5 (relationship drift)**, the proposition is that greater beta or
+relationship drift is directionally associated with weaker economic outcomes:
+
+The sole categorical EQ5 association is the within-industry-year Spearman
+correlation across valid pair-windows between the exact frozen Stage III
+absolute beta drift and exact frozen Stage IV M0 net return at 10 bps. The
+industry association is the median of valid annual Spearman correlations, with
+equal annual weight.
+
+An annual correlation is valid only when Spearman correlation is mathematically
+identified by the frozen data. Insufficient observations, constant inputs,
+non-finite required values, or numerical identification failure make that year
+undefined and require an exact reason; never substitute zero or invent a new
+minimum-pair threshold. An industry is not comparable for EQ5 only if it has no
+valid annual correlation.
+
+- `REPLICATED`: the cross-industry median association is negative and negative
+  industries outnumber positive industries;
+- `PARTIALLY REPLICATED`: exactly one condition holds; and
+- `NOT REPLICATED`: the median association is non-negative and negative
+  industries do not outnumber positive industries.
+
+Exact-zero associations are neutral. Statistical significance is not required.
+Spearman associations with gross return or gross Sharpe, Pearson associations,
+annual distributions, and pooled pair-window associations are supplementary
+only. They cannot affect EQ5 or overall classification or be selected after
+inspection.
+
+For **EQ2 (persistence speed)**, report `phi_IS`, `phi_OOS`, and half-life under
+the same median-across-valid-industry-years reducer where mathematically
+appropriate, preserving valid-year counts. Optional labels are `descriptively concordant`,
+`mixed`, `descriptively discordant`, and `not comparable`; EQ2 never enters the
+overall Stage VIII-A classification.
+
+`NOT COMPARABLE` is permitted only for a pre-existing technical or
+identification failure: unavailable required source data, mathematically
+undefined frozen metric, insufficient observations under a frozen minimum,
+zero denominator, numerical identification failure, or inability to apply the
+frozen methodology. Economic unusualness, inconvenient direction, uncertainty,
+poor performance, disagreement with Pharma, or a technically eligible small
+sample cannot justify non-comparability.
+
+The overall classification uses only EQ3, EQ4, and EQ5:
+
+- three replicated: `BROADLY REPLICATED`;
+- two replicated plus one partially replicated:
+  `BROADLY REPLICATED WITH QUALIFICATION`;
+- two replicated plus one not replicated: `PARTIALLY REPLICATED`;
+- one replicated with the others partial or not replicated:
+  `LIMITED REPLICATION`; and
+- zero replicated: `NOT REPLICATED`.
+
+If any primary target is `NOT COMPARABLE`, do not rescale the denominator;
+report `OVERALL CLASSIFICATION NOT ASSIGNED DUE TO PRIMARY-TARGET
+NON-COMPARABILITY`. No industry may be removed after non-replication is seen.
+Any later inferential model requires a separate frozen research decision.
 
 ## Stage VIII-B: descriptive cross-industry heterogeneity
 
@@ -518,17 +647,16 @@ The following remain unresolved and must be frozen before their relevant stage:
 1. taxonomy provider/version and effective-date treatment;
 2. continued use of `company(2)` alone versus a documented reconciliation of
    both company snapshots;
-3. deterministic C1-stratified rounding, global rebalancing, and tie-break rule
-   for the already frozen approximately-25%/minimum-four held-out policy;
-4. LOIO predictor set, preprocessing, model class, regularization, primary
+3. LOIO predictor set, preprocessing, model class, regularization, primary
    metric, and acceptance criterion;
-5. dependence-aware uncertainty or inference method;
-6. treatment of securities mapped to multiple candidate taxonomy units;
-7. provider and point-in-time data strategy beyond the current prototype; and
-8. the evidence gate required to authorize Stage VIII-D.
+4. dependence-aware uncertainty or inference method;
+5. treatment of securities mapped to multiple candidate taxonomy units;
+6. provider and point-in-time data strategy beyond the current prototype; and
+7. the evidence gate required to authorize Stage VIII-D.
 
-Decision 3 must be resolved and the split executed before any Stage VIII-A
-outcome is inspected. Taxonomy limitations in decisions 1–2 must remain explicit.
+The sampling, held-out allocation, primary analysis unit, and aggregation
+hierarchy are now resolved and frozen. Taxonomy limitations in decisions 1–2
+must remain explicit.
 
 None of these decisions may be chosen from new-industry replication,
 stationarity, or performance outcomes.
@@ -537,7 +665,8 @@ stationarity, or performance outcomes.
 
 Stage VIII-1B outcome-blind technical metadata completion is complete. Twenty-
 five external C3 paths are technically eligible, the C3 breadth stop rule
-passes, and no technically feasible path remains unresolved. Pharma remains the
-development/discovery industry. The development/held-out assignment has not
-been executed, no model has been implemented, and no Stage VIII-A–D empirical
-result exists.
+passes, and no technically feasible path remains unresolved. The deterministic
+technical-only split is frozen at 18 development/replication and seven sealed
+held-out external industries. Pharma remains the separate discovery/reference
+industry. No model has been implemented and no Stage VIII-A–D empirical result
+exists.

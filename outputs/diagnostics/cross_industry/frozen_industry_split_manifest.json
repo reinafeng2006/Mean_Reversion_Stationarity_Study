@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "assignment_namespace": "cross_industry_extension_v1_20260827",
+  "split_path": "outputs/diagnostics/cross_industry/frozen_industry_split.csv",
+  "split_sha256": "058f17c2682241e38fa32c9dd50944c9d945064a3a6afd46d179aad5359382d0",
+  "source_inventory_path": "outputs/diagnostics/cross_industry/completed_industry_inventory.csv",
+  "source_inventory_sha256": "eb9ce1a7f4260426bb919cd8849cc161cc01125c04ab13976a2ddcd73776ef45",
+  "generated_parquet_path": "data/intermediate/cross_industry/industry_assignment.parquet",
+  "generated_parquet_sha256": "c0f6c9b6e63b8afe1b6f39886bc96dc491c981e912130df33148a9e7c058362e",
+  "external_count": 25,
+  "development_count": 18,
+  "held_out_count": 7,
+  "pharma_reference_count": 1,
+  "outcome_blind": true,
+  "held_out_outcomes_authorized": false
+}

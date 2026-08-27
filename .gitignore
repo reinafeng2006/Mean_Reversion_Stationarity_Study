@@ -63,6 +63,8 @@ outputs/diagnostics/**
 !outputs/diagnostics/cross_industry/taxonomy_provenance_report.json
 !outputs/diagnostics/cross_industry/taxonomy_provenance_report.md
 !outputs/diagnostics/cross_industry/final_technical_eligibility_report.md
+!outputs/diagnostics/cross_industry/frozen_industry_split.csv
+!outputs/diagnostics/cross_industry/frozen_industry_split_manifest.json
 
 # Preserved prototype inputs and generated figures
 prototypes/data/**

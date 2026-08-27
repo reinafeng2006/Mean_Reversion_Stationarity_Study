@@ -1,0 +1,136 @@
+schema_version: 1
+updated_at: "2026-08-27T14:55:00+08:00"
+
+facts:
+  project: a_share_cross_industry_mean_reversion_stability
+  branch: cross-industry-extension
+  head_commit: 0138434b4aff1e1fc4de88b6c0918c18dd2e9d58
+  core_freeze_commit: 8f5915e
+  pre_empirical_freeze_commit: 0138434
+  current_milestone: stage_viii_a_pre_execution
+  milestone_status: yellow_stop_required
+  completed_components:
+    - pharma_stage_i_vii_core_frozen
+    - literature_evidence_synthesis_checkpoint_01
+    - stage_viii_1_taxonomy_audit
+    - stage_viii_1b_technical_metadata_completion
+    - c3_breadth_gate
+    - external_industry_sampling_protocol
+    - cross_industry_aggregation_protocol
+    - autonomous_research_governance_initialized
+    - stage_viii_a_replication_classification_protocol
+    - stage_viii_a_industry_reducer_and_eq5_metric_protocol
+    - held_out_assignment_access_control
+  pending_components:
+    - stage_viii_a_external_development_replication
+    - stage_viii_b_heterogeneity_analysis
+    - stage_viii_c_loio_development
+    - final_held_out_validation_authorization
+  blocked_decisions:
+    - id: pre_outcome_local_milestone_commit
+      authority: YELLOW
+      status: researcher_authorization_required
+      description: >-
+        Governance, technical metadata, the 18/7 split, classification,
+        reducers, and fail-closed access controls should be committed before
+        Stage VIII-A development outcomes are inspected.
+  verified_counts:
+    taxonomy_securities: 2483
+    eligible_external_c3_industries: 25
+    development_external_c3_industries: 18
+    held_out_external_c3_industries: 7
+    pharma_discovery_reference_industries: 1
+  frozen_protocol:
+    taxonomy_granularity: exact_c3_path
+    c3_breadth_gate_passed: true
+    split_namespace: cross_industry_extension_v1_20260827
+    split_outcome_blind: true
+    primary_analysis_unit: industry_year
+    aggregation_hierarchy:
+      - pair_window
+      - industry_year
+      - industry
+      - cross_industry_summary
+    headline_weighting: equal_industry
+    pair_window_pooling: supplementary
+    replication_classification:
+      primary_targets:
+        - EQ3
+        - EQ4
+        - EQ5
+      secondary_targets:
+        - EQ2
+      inferential_gate: none
+      non_comparability: technical_or_identification_failure_only
+      overall_denominator_rescaling: prohibited
+    industry_reducer:
+      complete_years: 2018_2025
+      reducer: median_across_valid_industry_years
+      year_weighting: equal
+      require_all_eight_years: false
+      missing_value_imputation: prohibited
+      not_comparable_when: no_valid_annual_value
+    eq5_primary_association:
+      method: spearman
+      predictor: absolute_beta_drift_stage_iii
+      outcome: m0_net_return_10bps_stage_iv
+      annual_unit: industry_year_pair_windows
+      industry_reducer: median_across_valid_years
+      undefined_value_substitution: prohibited
+  protected_data:
+    pharma:
+      role: discovery_reference
+      outcome_status: inspected_and_frozen
+    external_development:
+      count: 18
+      outcome_status: uninspected
+      access_condition: pre_outcome_protocol_fully_frozen
+    held_out_external:
+      count: 7
+      outcome_status: sealed_uninspected
+      access_condition: explicit_final_validation_authorization
+    protected_outcome_types:
+      - returns
+      - correlations
+      - candidate_rankings
+      - cointegration_statistics
+      - adf_statistics
+      - spreads
+      - stationarity_survival
+      - persistence_and_drift
+      - z_scores
+      - signals_and_trades
+      - pnl_and_sharpe
+      - turnover
+      - predictor_outcomes
+  authoritative_artifacts:
+    active_design: docs/extension_cross_industry.md
+    literature_checkpoint: docs/literature_evidence_synthesis_checkpoint_01.md
+    technical_inventory: outputs/diagnostics/cross_industry/completed_industry_inventory.csv
+    frozen_split: outputs/diagnostics/cross_industry/frozen_industry_split.csv
+    split_manifest: outputs/diagnostics/cross_industry/frozen_industry_split_manifest.json
+    generated_split: data/intermediate/cross_industry/industry_assignment.parquet
+    access_control: src/cross_industry/access_control.py
+  last_validation:
+    date: "2026-08-27"
+    pytest: 104_passed
+    production_ruff_lint: clean
+    production_ruff_format: clean
+    governance_consistency: passed
+    fact_plan_separation: passed
+    protected_artifact_diff_audit: passed
+    deterministic_split_regeneration: passed
+    stage_viii_outcomes_inspected: false
+  last_commit: 0138434b4aff1e1fc4de88b6c0918c18dd2e9d58
+  literature_checkpoint: docs/literature_evidence_synthesis_checkpoint_01.md
+
+plan:
+  next_action: authorize_and_create_pre_outcome_local_milestone_commit
+  next_action_authority: YELLOW
+  governance_adoption:
+    status: implemented_uncommitted
+  pre_outcome_milestone_reconciliation:
+    status: ready_pending_local_commit_authorization
+    authority: YELLOW
+  final_validation:
+    status: not_authorized

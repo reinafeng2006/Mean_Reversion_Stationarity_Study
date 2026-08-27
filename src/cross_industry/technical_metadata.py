@@ -304,14 +304,22 @@ def render_eligibility_report(industries: pd.DataFrame) -> str:
         "",
         "## Eligible external C3 industries",
         "",
-        "| C1 | C2 | C3 | Stocks | Sina available | 2018 eligible | 2025 eligible |",
-        "|---|---|---|---:|---:|---:|---:|",
+        "| C1 / C2 / C3 | Stocks | Sina available (%) | Listing range | Eligible stocks 2018–2025 | Possible pairs 2018–2025 | Technical limitations |",
+        "|---|---:|---:|---|---|---|---|",
     ]
     for row in eligible.itertuples(index=False):
+        eligible_counts = "/".join(
+            str(int(getattr(row, f"eligible_stocks_{year}"))) for year in WINDOW_YEARS
+        )
+        pair_counts = "/".join(
+            str(int(getattr(row, f"possible_pairs_{year}"))) for year in WINDOW_YEARS
+        )
         lines.append(
-            f"| {row.c1_name} | {row.c2_name} | {row.c3_name} | "
-            f"{row.economic_universe_stocks} | {row.sina_available_stocks} | "
-            f"{int(row.eligible_stocks_2018)} | {int(row.eligible_stocks_2025)} |"
+            f"| {row.c1_name} / {row.c2_name} / {row.c3_name} | "
+            f"{row.economic_universe_stocks} | {row.sina_available_stocks} "
+            f"({row.sina_availability_rate:.1%}) | "
+            f"{row.listing_date_min:%Y-%m-%d} to {row.listing_date_max:%Y-%m-%d} | "
+            f"{eligible_counts} | {pair_counts} | {row.technical_limitations} |"
         )
     lines.extend(
         [
@@ -618,6 +626,8 @@ def classify_industries(
         assessed = int(group["sina_assessed"].fillna(False).sum())
         available = int(group["sina_available"].fillna(False).sum())
         listing_verified = int(group["listing_date"].notna().sum())
+        listing_dates = pd.to_datetime(group["listing_date"], errors="coerce")
+        unavailable = n - available if assessed == n else pd.NA
         row: dict[str, object] = {
             "c1_name": keys[0],
             "c2_name": keys[1],
@@ -626,9 +636,19 @@ def classify_industries(
             "sh_stocks": int(group["exchange"].eq("SH").sum()),
             "sz_stocks": int(group["exchange"].eq("SZ").sum()),
             "listing_dates_verified": listing_verified,
+            "listing_date_min": listing_dates.min(),
+            "listing_date_max": listing_dates.max(),
             "sina_assessed_stocks": assessed,
             "sina_available_stocks": available,
             "sina_availability_rate": available / n if assessed == n else pd.NA,
+            "technical_limitations": (
+                "Static taxonomy snapshot; termination history is incomplete; "
+                + (
+                    f"{int(unavailable)} Sina-unavailable member(s)."
+                    if pd.notna(unavailable) and unavailable
+                    else "no Sina-unavailable members."
+                )
+            ),
         }
         all_windows_known = True
         all_windows_pass = True

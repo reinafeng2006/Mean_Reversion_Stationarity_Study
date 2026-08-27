@@ -85,6 +85,10 @@ def test_pair_arithmetic_and_exact_rule() -> None:
     assert result["eligible_stocks_2018"] == 6
     assert result["possible_pairs_2018"] == 6 * 5 // 2
     assert result["technical_classification"] == "ELIGIBLE_EXTERNAL"
+    assert result["listing_date_min"] == pd.Timestamp("2000-01-01")
+    assert result["listing_date_max"] == pd.Timestamp("2000-01-01")
+    assert result["sina_availability_rate"] == 1.0
+    assert "Static taxonomy snapshot" in result["technical_limitations"]
     rerun = classify_industries(ledger, pd.DataFrame(rows)).iloc[0]
     pd.testing.assert_series_equal(result, rerun)
 

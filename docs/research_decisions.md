@@ -154,6 +154,19 @@ it does not imply universal methodological optimality.
 These choices specify the frozen baseline. The prespecified Stage VII
 sensitivity checks are complete and do not replace or optimize that baseline.
 
+## Cross-industry extension decisions
+
+| Date | Decision | Status | Boundary |
+|---|---|---|---|
+| 2026-08-27 | Reserve seven of 25 eligible external C3 industries using the frozen C1-aware SHA-256 rule; retain 18 for development and keep Pharma separate. | Fixed pre-outcome Stage VIII sampling rule | Held-out outcomes remain sealed until explicit final-validation authorization. |
+| 2026-08-27 | Use industry-year as the primary unit, aggregate pair-window to industry-year to industry to cross-industry, and weight industries equally in headline summaries. | Fixed Stage VIII aggregation rule | Pooled pair-window statistics are supplementary. |
+| 2026-08-27 | Use EQ3, EQ4, and EQ5 as primary directional Stage VIII-A replication targets; keep EQ2 secondary/descriptive. | Fixed Stage VIII-A classification scope | Inferential significance is not a replication requirement. |
+| 2026-08-27 | Classify EQ3 from the frozen 0.50 median/directional-count rule, EQ4 from majority industry coexistence of survival below 0.50 and median M0 10-bps net return above zero, and EQ5 from negative median/directional association. | Fixed Stage VIII-A target rules | Exact boundary values are neutral as documented; no alternate threshold or correlation cutoff is permitted. |
+| 2026-08-27 | Derive the overall Stage VIII-A label from the fixed EQ3/EQ4/EQ5 category mapping and decline an overall label if any primary target is not comparable. | Fixed Stage VIII-A synthesis rule | Non-comparability is limited to pre-existing technical or identification failure, never inconvenient outcomes. |
+| 2026-08-27 | Reduce every Stage VIII-A industry-year metric to the industry level using the equal-year median over valid complete 2018–2025 years. | Fixed Stage VIII-A reducer | Report valid/invalid years and reasons; do not require eight years, impute, or weight by stocks, pairs, trades, exposure, or observations. |
+| 2026-08-27 | Define the primary EQ5 association as annual Spearman correlation between Stage III absolute beta drift and Stage IV M0 10-bps net return, followed by the median over valid years. | Fixed Stage VIII-A EQ5 metric | Gross-return, gross-Sharpe, Pearson, annual-distribution, and pooled associations remain supplementary only. |
+| 2026-08-27 | Treat an industry metric as not comparable only when no valid annual value exists; preserve every invalidity reason and never substitute zero. | Fixed Stage VIII-A missingness rule | No new minimum-pair threshold or after-the-fact eight-year completeness rule is permitted. |
+
 ## Parameters and decisions still open
 
 - Additional holding constraints, capital allocation across simultaneous pairs,
