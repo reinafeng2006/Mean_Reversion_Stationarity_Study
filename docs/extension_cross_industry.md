@@ -668,5 +668,14 @@ five external C3 paths are technically eligible, the C3 breadth stop rule
 passes, and no technically feasible path remains unresolved. The deterministic
 technical-only split is frozen at 18 development/replication and seven sealed
 held-out external industries. Pharma remains the separate discovery/reference
-industry. No model has been implemented and no Stage VIII-A–D empirical result
-exists.
+industry.
+
+Stage VIII-A has now been executed for the 18 development industries only,
+using the frozen M0 pipeline and prespecified industry-year reducers. All 18
+development industries produced comparable results; 1,708 selected
+pair-windows reconciled through the persistence, instability, and M0 economic
+stages. Under the frozen directional classification, EQ3, EQ4, and EQ5 were
+classified as replicated and the overall development result as broadly
+replicated. These are development-pool findings, not held-out external
+validation. The seven held-out industries remain outcome-uninspected, and no
+Stage VIII-C model or Stage VIII-D intervention has been implemented.
