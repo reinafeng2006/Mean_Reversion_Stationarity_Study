@@ -1,14 +1,22 @@
 schema_version: 1
-updated_at: "2026-08-27T20:00:00+08:00"
+updated_at: "2026-08-27T20:30:00+08:00"
 
 facts:
   project: a_share_cross_industry_mean_reversion_stability
   branch: cross-industry-extension
-  head_commit: eaeda783bed420f9a6f17ef2343f4b771afcc650
+  head_commit: 5465cf07164e0f30291f379ad162f058bdfc4be9
   core_freeze_commit: 8f5915e
   pre_empirical_freeze_commit: 61ac310
-  current_milestone: stage_viii_development_sample_synthesis
-  milestone_status: complete_uncommitted
+  current_milestone: stage_viii_development
+  milestone_status: complete_frozen
+  heldout_status: sealed_uninspected
+  stage_freeze_status:
+    stage_viii_a: complete_frozen
+    stage_viii_b: complete_frozen
+    stage_viii_c: complete_frozen_failed_under_prespecified_rule
+    development_sample_synthesis: complete
+    held_out_industries: sealed_uninspected
+    stage_viii_d: not_authorized
   completed_components:
     - pharma_stage_i_vii_core_frozen
     - literature_evidence_synthesis_checkpoint_01
@@ -178,7 +186,7 @@ facts:
       outcome_status: inspected_and_frozen
     external_development:
       count: 18
-      outcome_status: inspected_through_stage_viii_c_uncommitted
+      outcome_status: inspected_through_stage_viii_c_frozen
       access_condition: pre_outcome_protocol_fully_frozen
     held_out_external:
       count: 7
@@ -251,12 +259,13 @@ facts:
     stage_viii_b_positive_net_industries_reporting_correction: 13_of_18
     literature_assessments_changed: false
     python_environment: python_3_11_9_project_venv
-  last_commit: eaeda783bed420f9a6f17ef2343f4b771afcc650
+  last_commit: 5465cf07164e0f30291f379ad162f058bdfc4be9
   literature_checkpoint: docs/literature_evidence_synthesis_checkpoint_01.md
 
 plan:
-  next_action: stop_stage_viii_development_work_under_accepted_failure_rule
-  next_action_authority: GREEN_COMPLETED_STOPPING_RULE
+  next_action:
+    action: await_new_researcher_authorized_hypothesis
+    authority: YELLOW
   governance_adoption:
     status: committed
     commit: 61ac310c54ebbb02aa3492a7b63e3c2d8af9f4cc
