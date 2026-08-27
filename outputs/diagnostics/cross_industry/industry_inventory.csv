@@ -1,0 +1,483 @@
+taxonomy_level,industry_code,industry_name,c1_name,c2_name,c3_name,economic_universe_stocks,sh_stocks,sz_stocks,provider_assessed_stocks,verified_sina_available_stocks,provider_unassessed_stocks,provider_availability_rate,verified_listing_dates,unverified_listing_dates,listing_date_min,listing_date_p25,listing_date_median,listing_date_p75,listing_date_max,audit_completeness,assessed_stocks_2018,potentially_eligible_stocks_2018,verified_eligible_lower_bound_2018,possible_unordered_pairs_2018,verified_pair_lower_bound_2018,assessed_stocks_2019,potentially_eligible_stocks_2019,verified_eligible_lower_bound_2019,possible_unordered_pairs_2019,verified_pair_lower_bound_2019,assessed_stocks_2020,potentially_eligible_stocks_2020,verified_eligible_lower_bound_2020,possible_unordered_pairs_2020,verified_pair_lower_bound_2020,assessed_stocks_2021,potentially_eligible_stocks_2021,verified_eligible_lower_bound_2021,possible_unordered_pairs_2021,verified_pair_lower_bound_2021,assessed_stocks_2022,potentially_eligible_stocks_2022,verified_eligible_lower_bound_2022,possible_unordered_pairs_2022,verified_pair_lower_bound_2022,assessed_stocks_2023,potentially_eligible_stocks_2023,verified_eligible_lower_bound_2023,possible_unordered_pairs_2023,verified_pair_lower_bound_2023,assessed_stocks_2024,potentially_eligible_stocks_2024,verified_eligible_lower_bound_2024,possible_unordered_pairs_2024,verified_pair_lower_bound_2024,assessed_stocks_2025,potentially_eligible_stocks_2025,verified_eligible_lower_bound_2025,possible_unordered_pairs_2025,verified_pair_lower_bound_2025,technical_classification,classification_reason
+C1,,交通运输,交通运输,,,69,43,26,0,0,69,,0,69,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,传媒,传媒,,,100,32,68,0,0,100,,0,100,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,公用事业,公用事业,,,115,52,63,0,0,115,,0,115,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,农林牧渔,农林牧渔,,,59,23,36,0,0,59,,0,59,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,医药生物,医药生物,,,270,104,166,63,59,207,,63,207,1992-08-20,2002-08-03 12:00:00,2011-02-18,2015-11-20,2022-12-27,partial,63,,23,,253,63,,31,,465,63,,38,,703,63,,45,,990,63,,52,,1326,63,,53,,1378,63,,56,,1540,63,,58,,1653,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,商贸零售,商贸零售,,,65,34,31,0,0,65,,0,65,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,国防军工,国防军工,,,68,20,48,0,0,68,,0,68,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,基础化工,基础化工,,,161,58,103,0,0,161,,0,161,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,家用电器,家用电器,,,37,10,27,0,0,37,,0,37,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,建筑材料,建筑材料,,,41,13,28,0,0,41,,0,41,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,建筑装饰,建筑装饰,,,67,27,40,0,0,67,,0,67,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,房地产,房地产,,,81,46,35,0,0,81,,0,81,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,有色金属,有色金属,,,80,29,51,0,0,80,,0,80,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,机械设备,机械设备,,,181,73,108,0,0,181,,0,181,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,汽车,汽车,,,110,50,60,0,0,110,,0,110,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,煤炭,煤炭,,,25,23,2,0,0,25,,0,25,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,电力设备,电力设备,,,175,61,114,0,0,175,,0,175,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,电子,电子,,,185,64,121,0,0,185,,0,185,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,石油石化,石油石化,,,24,8,16,0,0,24,,0,24,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,社会服务,社会服务,,,36,13,23,0,0,36,,0,36,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,纺织服饰,纺织服饰,,,55,24,31,0,0,55,,0,55,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,综合,综合,,,11,6,5,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,美容护理,美容护理,,,12,3,9,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,计算机,计算机,,,188,46,142,0,0,188,,0,188,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,轻工制造,轻工制造,,,72,34,38,0,0,72,,0,72,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,通信,通信,,,64,14,50,0,0,64,,0,64,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,钢铁,钢铁,,,23,13,10,0,0,23,,0,23,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,银行,银行,,,8,5,3,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,非银金融,非银金融,,,34,15,19,0,0,34,,0,34,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C1,,食品饮料,食品饮料,,,67,35,32,0,0,67,,0,67,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,公交,交通运输,公交,,3,3,0,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,机场,交通运输,机场,,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,港口,交通运输,港口,,11,6,5,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,物流,交通运输,物流,,20,10,10,0,0,20,,0,20,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,航空运输,交通运输,航空运输,,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,航运港口,交通运输,航运港口,,11,9,2,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,铁路运输,交通运输,铁路运输,,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,高速公路,交通运输,高速公路,,15,10,5,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,出版,传媒,出版,,19,13,6,0,0,19,,0,19,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,广告营销,传媒,广告营销,,19,4,15,0,0,19,,0,19,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,影视院线,传媒,影视院线,,16,4,12,0,0,16,,0,16,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,数字媒体,传媒,数字媒体,,8,3,5,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,游戏,传媒,游戏,,29,3,26,0,0,29,,0,29,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,电视广播,传媒,电视广播,,9,5,4,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,燃气,公用事业,燃气,,15,9,6,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,环境治理,公用事业,环境治理,,45,16,29,0,0,45,,0,45,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,电力,公用事业,电力,,55,27,28,0,0,55,,0,55,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,养殖业,农林牧渔,养殖业,,15,4,11,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,农业综合,农林牧渔,农业综合,,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,农产品加工,农林牧渔,农产品加工,,9,2,7,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,动物保健,农林牧渔,动物保健,,8,6,2,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,林业,农林牧渔,林业,,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,种植业,农林牧渔,种植业,,12,6,6,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,饲料,农林牧渔,饲料,,10,5,5,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,中药,医药生物,中药,,44,20,24,0,0,44,,0,44,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,化学制药,医药生物,化学制药,,85,28,57,63,59,22,,63,22,1992-08-20,2002-08-03 12:00:00,2011-02-18,2015-11-20,2022-12-27,partial,63,,23,,253,63,,31,,465,63,,38,,703,63,,45,,990,63,,52,,1326,63,,53,,1378,63,,56,,1540,63,,58,,1653,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,医疗器械,医药生物,医疗器械,,67,28,39,0,0,67,,0,67,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,医疗服务,医药生物,医疗服务,,31,10,21,0,0,31,,0,31,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,医药商业,医药生物,医药商业,,16,7,9,0,0,16,,0,16,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,生物制品,医药生物,生物制品,,27,11,16,0,0,27,,0,27,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,一般零售,商贸零售,一般零售,,39,22,17,0,0,39,,0,39,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,专业零售,商贸零售,专业零售,,5,0,5,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,互联网电商,商贸零售,互联网电商,,10,3,7,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,贸易,商贸零售,贸易,,11,9,2,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,军工电子,国防军工,军工电子,,32,8,24,0,0,32,,0,32,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,地面兵装,国防军工,地面兵装,,5,2,3,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,航天装备,国防军工,航天装备,,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,航海装备,国防军工,航海装备,,6,4,2,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,航空装备,国防军工,航空装备,,24,6,18,0,0,24,,0,24,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,农化制品,基础化工,农化制品,,6,4,2,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,化学制品,基础化工,化学制品,,80,25,55,0,0,80,,0,80,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,化学原料,基础化工,化学原料,,33,17,16,0,0,33,,0,33,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,化学纤维,基础化工,化学纤维,,11,3,8,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,塑料,基础化工,塑料,,21,5,16,0,0,21,,0,21,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,橡胶,基础化工,橡胶,,6,1,5,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,非金属材料,基础化工,非金属材料,,4,3,1,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,其他家电,家用电器,其他家电,,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,厨卫电器,家用电器,厨卫电器,,5,1,4,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,家电零部件,家用电器,家电零部件,,9,2,7,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,小家电,家用电器,小家电,,5,0,5,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,照明设备,家用电器,照明设备,,5,3,2,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,白色家电,家用电器,白色家电,,5,2,3,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,视听器材,家用电器,视听器材,,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,黑色家电,家用电器,黑色家电,,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,其他建材,建筑材料,其他建材,,14,0,14,0,0,14,,0,14,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,水泥,建筑材料,水泥,,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,水泥制造,建筑材料,水泥制造,,12,7,5,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,玻璃制造,建筑材料,玻璃制造,,7,5,2,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,玻璃纤维,建筑材料,玻璃纤维,,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,装修建材,建筑材料,装修建材,,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,专业工程,建筑装饰,专业工程,,20,7,13,0,0,20,,0,20,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,园林工程,建筑装饰,园林工程,,8,1,7,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,基础建设,建筑装饰,基础建设,,13,6,7,0,0,13,,0,13,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,工程咨询服务,建筑装饰,工程咨询服务,,7,6,1,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,房屋建设,建筑装饰,房屋建设,,6,5,1,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,装修装饰,建筑装饰,装修装饰,,13,2,11,0,0,13,,0,13,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,房地产开发,房地产,房地产开发,,75,46,29,0,0,75,,0,75,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,房地产服务,房地产,房地产服务,,6,0,6,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,小金属,有色金属,小金属,,9,4,5,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,工业金属,有色金属,工业金属,,34,14,20,0,0,34,,0,34,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,稀有金属,有色金属,稀有金属,,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,能源金属,有色金属,能源金属,,13,2,11,0,0,13,,0,13,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,贵金属,有色金属,贵金属,,9,4,5,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,金属新材料,有色金属,金属新材料,,11,4,7,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,专用设备,机械设备,专用设备,,73,30,43,0,0,73,,0,73,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,工程机械,机械设备,工程机械,,10,8,2,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,自动化设备,机械设备,自动化设备,,29,11,18,0,0,29,,0,29,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,轨交设备,机械设备,轨交设备,,10,4,6,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,通用设备,机械设备,通用设备,,59,20,39,0,0,59,,0,59,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,摩托车及其他,汽车,摩托车及其他,,7,6,1,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,汽车整车,汽车,汽车整车,,11,5,6,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,汽车服务,汽车,汽车服务,,11,8,3,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,汽车零部件,汽车,汽车零部件,,81,31,50,0,0,81,,0,81,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,焦炭,煤炭,焦炭,,6,6,0,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,煤炭开采,煤炭,煤炭开采,,19,17,2,0,0,19,,0,19,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,光伏设备,电力设备,光伏设备,,30,13,17,0,0,30,,0,30,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,电机,电力设备,电机,,8,2,6,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,电池,电力设备,电池,,46,17,29,0,0,46,,0,46,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,电源设备,电力设备,电源设备,,17,2,15,0,0,17,,0,17,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,电网设备,电力设备,电网设备,,58,20,38,0,0,58,,0,58,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,风电设备,电力设备,风电设备,,16,7,9,0,0,16,,0,16,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,元件,电子,元件,,21,7,14,0,0,21,,0,21,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,光学光电子,电子,光学光电子,,39,8,31,0,0,39,,0,39,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,其他电子,电子,其他电子,,20,3,17,0,0,20,,0,20,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,半导体,电子,半导体,,55,34,21,0,0,55,,0,55,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,消费电子,电子,消费电子,,35,8,27,0,0,35,,0,35,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,电子化学品,电子,电子化学品,,15,4,11,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,油服工程,石油石化,油服工程,,10,4,6,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,油气开采,石油石化,油气开采,,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,炼化及贸易,石油石化,炼化及贸易,,11,2,9,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,专业服务,社会服务,专业服务,,11,2,9,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,体育,社会服务,体育,,2,2,0,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,教育,社会服务,教育,,9,3,6,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,旅游及景区,社会服务,旅游及景区,,6,2,4,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,旅游景区,社会服务,旅游景区,,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,酒店餐饮,社会服务,酒店餐饮,,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,服装家纺,纺织服饰,服装家纺,,28,14,14,0,0,28,,0,28,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,纺织制造,纺织服饰,纺织制造,,15,5,10,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,饰品,纺织服饰,饰品,,12,5,7,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,综合,综合,综合,,11,6,5,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,个护用品,美容护理,个护用品,,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,化妆品,美容护理,化妆品,,7,2,5,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,医疗美容,美容护理,医疗美容,,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,计算机应用,计算机,计算机应用,,82,23,59,0,0,82,,0,82,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,计算机设备,计算机,计算机设备,,37,7,30,0,0,37,,0,37,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,软件开发,计算机,软件开发,,69,16,53,0,0,69,,0,69,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,包装印刷,轻工制造,包装印刷,,20,8,12,0,0,20,,0,20,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,家居用品,轻工制造,家居用品,,31,16,15,0,0,31,,0,31,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,文娱用品,轻工制造,文娱用品,,6,1,5,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,造纸,轻工制造,造纸,,15,9,6,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,通信服务,通信,通信服务,,17,1,16,0,0,17,,0,17,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,通信设备,通信,通信设备,,47,13,34,0,0,47,,0,47,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,冶钢原料,钢铁,冶钢原料,,4,3,1,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,普钢,钢铁,普钢,,11,7,4,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,特钢,钢铁,特钢,,8,3,5,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,农商行,银行,农商行,,6,4,2,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,城商行,银行,城商行,,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,保险,非银金融,保险,,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,多元金融,非银金融,多元金融,,23,9,14,0,0,23,,0,23,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,证券,非银金融,证券,,10,6,4,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,休闲食品,食品饮料,休闲食品,,15,7,8,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,食品加工,食品饮料,食品加工,,28,12,16,0,0,28,,0,28,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C2,,饮料制造,食品饮料,饮料制造,,24,16,8,0,0,24,,0,24,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,not_candidate_level,Inventory row only; frozen comparability unit is C3.
+C3,,公交,交通运输,公交,公交,3,3,0,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,机场,交通运输,机场,机场,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,港口,交通运输,港口,港口,11,6,5,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,中间产品及消费品供应链服务,交通运输,物流,中间产品及消费品供应链服务,5,1,4,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,仓储物流,交通运输,物流,仓储物流,5,3,2,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,公路货运,交通运输,物流,公路货运,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,原材料供应链服务,交通运输,物流,原材料供应链服务,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,快递,交通运输,物流,快递,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,跨境物流,交通运输,物流,跨境物流,4,4,0,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,航空运输,交通运输,航空运输,航空运输,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,航运,交通运输,航运港口,航运,11,9,2,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,铁路运输,交通运输,铁路运输,铁路运输,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,高速公路,交通运输,高速公路,高速公路,15,10,5,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,大众出版,传媒,出版,大众出版,14,9,5,0,0,14,,0,14,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,教育出版,传媒,出版,教育出版,5,4,1,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,广告媒体,传媒,广告营销,广告媒体,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,营销代理,传媒,广告营销,营销代理,17,4,13,0,0,17,,0,17,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,影视动漫制作,传媒,影视院线,影视动漫制作,14,3,11,0,0,14,,0,14,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,院线,传媒,影视院线,院线,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他数字媒体,传媒,数字媒体,其他数字媒体,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,图片媒体,传媒,数字媒体,图片媒体,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,文字媒体,传媒,数字媒体,文字媒体,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,视频媒体,传媒,数字媒体,视频媒体,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,门户网站,传媒,数字媒体,门户网站,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,游戏,传媒,游戏,游戏,29,3,26,0,0,29,,0,29,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,电视广播,传媒,电视广播,电视广播,9,5,4,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,燃气,公用事业,燃气,燃气,15,9,6,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,固废治理,公用事业,环境治理,固废治理,16,7,9,0,0,16,,0,16,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,大气治理,公用事业,环境治理,大气治理,4,0,4,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,水务及水治理,公用事业,环境治理,水务及水治理,19,9,10,0,0,19,,0,19,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,综合环境治理,公用事业,环境治理,综合环境治理,6,0,6,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,光伏发电,公用事业,电力,光伏发电,10,5,5,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他能源发电,公用事业,电力,其他能源发电,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,水力发电,公用事业,电力,水力发电,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,火力发电,公用事业,电力,火力发电,16,6,10,0,0,16,,0,16,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,热力服务,公用事业,电力,热力服务,6,3,3,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,电能综合服务,公用事业,电力,电能综合服务,11,8,3,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,风力发电,公用事业,电力,风力发电,7,4,3,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他养殖,农林牧渔,养殖业,其他养殖,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,生猪养殖,农林牧渔,养殖业,生猪养殖,6,3,3,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,肉鸡养殖,农林牧渔,养殖业,肉鸡养殖,6,0,6,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,农业综合,农林牧渔,农业综合,农业综合,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他农产品加工,农林牧渔,农产品加工,其他农产品加工,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,果蔬加工,农林牧渔,农产品加工,果蔬加工,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,粮油加工,农林牧渔,农产品加工,粮油加工,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,动物保健,农林牧渔,动物保健,动物保健,8,6,2,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,林业,农林牧渔,林业,林业,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他种植业,农林牧渔,种植业,其他种植业,2,2,0,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,种子,农林牧渔,种植业,种子,7,3,4,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,粮食种植,农林牧渔,种植业,粮食种植,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,食用菌,农林牧渔,种植业,食用菌,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,宠物食品,农林牧渔,饲料,宠物食品,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,水产养殖,农林牧渔,饲料,水产养殖,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,海洋捕捞,农林牧渔,饲料,海洋捕捞,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,畜禽饲料,农林牧渔,饲料,畜禽饲料,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,中药,医药生物,中药,中药,44,20,24,0,0,44,,0,44,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,医药化学制剂,医药生物,化学制药,医药化学制剂,63,20,43,63,59,0,0.9365079365079365,63,0,1992-08-20,2002-08-03 12:00:00,2011-02-18,2015-11-20,2022-12-27,complete,63,23,23,253,253,63,31,31,465,465,63,38,38,703,703,63,45,45,990,990,63,52,52,1326,1326,63,53,53,1378,1378,63,56,56,1540,1540,63,58,58,1653,1653,eligible_pharma_reference,"Passes technical rule; development reference, not external evidence."
+C3,,原料药,医药生物,化学制药,原料药,22,8,14,0,0,22,,0,22,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,体外诊断,医药生物,医疗器械,体外诊断,22,8,14,0,0,22,,0,22,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,医疗耗材,医药生物,医疗器械,医疗耗材,27,15,12,0,0,27,,0,27,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,医疗设备,医药生物,医疗器械,医疗设备,18,5,13,0,0,18,,0,18,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他医疗服务,医药生物,医疗服务,其他医疗服务,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,医疗研发外包,医药生物,医疗服务,医疗研发外包,12,6,6,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,医院,医药生物,医疗服务,医院,13,2,11,0,0,13,,0,13,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,诊断服务,医药生物,医疗服务,诊断服务,5,1,4,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,医药流通,医药生物,医药商业,医药流通,12,4,8,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,线下药店,医药生物,医药商业,线下药店,4,3,1,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他生物制品,医药生物,生物制品,其他生物制品,17,8,9,0,0,17,,0,17,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,疫苗,医药生物,生物制品,疫苗,7,3,4,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,血液制品,医药生物,生物制品,血液制品,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,商业物业经营,商贸零售,一般零售,商业物业经营,6,2,4,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,多业态零售,商贸零售,一般零售,多业态零售,12,10,2,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,百货,商贸零售,一般零售,百货,14,7,7,0,0,14,,0,14,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,超市,商贸零售,一般零售,超市,7,3,4,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,专业连锁,商贸零售,专业零售,专业连锁,5,0,5,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,电商服务,商贸零售,互联网电商,电商服务,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,综合电商,商贸零售,互联网电商,综合电商,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,跨境电商,商贸零售,互联网电商,跨境电商,5,1,4,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,贸易,商贸零售,贸易,贸易,11,9,2,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,军工电子,国防军工,军工电子,军工电子,32,8,24,0,0,32,,0,32,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,地面兵装,国防军工,地面兵装,地面兵装,5,2,3,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,航天装备,国防军工,航天装备,航天装备,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,航海装备,国防军工,航海装备,航海装备,6,4,2,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,航空装备,国防军工,航空装备,航空装备,24,6,18,0,0,24,,0,24,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,磷肥及磷化工,基础化工,农化制品,磷肥及磷化工,6,4,2,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他化学制品,基础化工,化学制品,其他化学制品,18,6,12,0,0,18,,0,18,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,农药,基础化工,化学制品,农药,13,4,9,0,0,13,,0,13,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,复合肥,基础化工,化学制品,复合肥,5,0,5,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,有机硅,基础化工,化学制品,有机硅,5,2,3,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,民爆制品,基础化工,化学制品,民爆制品,8,1,7,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,氟化工,基础化工,化学制品,氟化工,5,3,2,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,氮肥,基础化工,化学制品,氮肥,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,涂料油墨,基础化工,化学制品,涂料油墨,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,纺织化学制品,基础化工,化学制品,纺织化学制品,5,1,4,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,聚氨酯,基础化工,化学制品,聚氨酯,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,钾肥,基础化工,化学制品,钾肥,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,食品及饲料添加剂,基础化工,化学制品,食品及饲料添加剂,11,5,6,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他化学原料,基础化工,化学原料,其他化学原料,6,3,3,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,无机盐,基础化工,化学原料,无机盐,6,5,1,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,氯碱,基础化工,化学原料,氯碱,9,5,4,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,煤化工,基础化工,化学原料,煤化工,5,3,2,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,纯碱,基础化工,化学原料,纯碱,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,钛白粉,基础化工,化学原料,钛白粉,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他化学纤维,基础化工,化学纤维,其他化学纤维,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,氨纶,基础化工,化学纤维,氨纶,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,涤纶,基础化工,化学纤维,涤纶,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,粘胶,基础化工,化学纤维,粘胶,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,锦纶,基础化工,化学纤维,锦纶,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他塑料制品,基础化工,塑料,其他塑料制品,6,2,4,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,合成树脂,基础化工,塑料,合成树脂,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,改性塑料,基础化工,塑料,改性塑料,4,0,4,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,膜材料,基础化工,塑料,膜材料,8,2,6,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他橡胶制品,基础化工,橡胶,其他橡胶制品,5,1,4,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,炭黑,基础化工,橡胶,炭黑,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,非金属材料,基础化工,非金属材料,非金属材料,4,3,1,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他家电,家用电器,其他家电,其他家电,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,卫浴电器,家用电器,厨卫电器,卫浴电器,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,厨房电器,家用电器,厨卫电器,厨房电器,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,家电零部件,家用电器,家电零部件,家电零部件,9,2,7,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,厨房小家电,家用电器,小家电,厨房小家电,5,0,5,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,照明设备,家用电器,照明设备,照明设备,5,3,2,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,冰洗,家用电器,白色家电,冰洗,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,空调,家用电器,白色家电,空调,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,彩电,家用电器,视听器材,彩电,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他黑色家电,家用电器,黑色家电,其他黑色家电,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他建材,建筑材料,其他建材,其他建材,7,0,7,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,管材,建筑材料,其他建材,管材,5,0,5,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,耐火材料,建筑材料,其他建材,耐火材料,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,水泥制品,建筑材料,水泥,水泥制品,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,水泥制造,建筑材料,水泥制造,水泥制造,12,7,5,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,玻璃制造,建筑材料,玻璃制造,玻璃制造,7,5,2,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,玻纤制造,建筑材料,玻璃纤维,玻纤制造,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,防水材料,建筑材料,装修建材,防水材料,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他专业工程,建筑装饰,专业工程,其他专业工程,8,3,5,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,化学工程,建筑装饰,专业工程,化学工程,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,国际工程,建筑装饰,专业工程,国际工程,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,钢结构,建筑装饰,专业工程,钢结构,6,3,3,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,园林工程,建筑装饰,园林工程,园林工程,8,1,7,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,基建市政工程,建筑装饰,基础建设,基建市政工程,13,6,7,0,0,13,,0,13,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,工程咨询服务,建筑装饰,工程咨询服务,工程咨询服务,7,6,1,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,房屋建设,建筑装饰,房屋建设,房屋建设,4,3,1,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,涂料,建筑装饰,房屋建设,涂料,2,2,0,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,装修装饰,建筑装饰,装修装饰,装修装饰,13,2,11,0,0,13,,0,13,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,产业地产,房地产,房地产开发,产业地产,8,8,0,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,住宅开发,房地产,房地产开发,住宅开发,65,37,28,0,0,65,,0,65,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,商业地产,房地产,房地产开发,商业地产,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,房产租赁经纪,房地产,房地产服务,房产租赁经纪,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,物业管理,房地产,房地产服务,物业管理,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他小金属,有色金属,小金属,其他小金属,8,3,5,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,钼,有色金属,小金属,钼,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,铅锌,有色金属,工业金属,铅锌,11,5,6,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,铜,有色金属,工业金属,铜,6,2,4,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,铝,有色金属,工业金属,铝,17,7,10,0,0,17,,0,17,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,稀土,有色金属,稀有金属,稀土,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,钨,有色金属,稀有金属,钨,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,钴,有色金属,能源金属,钴,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,锂,有色金属,能源金属,锂,9,0,9,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,白银,有色金属,贵金属,白银,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,黄金,有色金属,贵金属,黄金,7,3,4,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他金属新材料,有色金属,金属新材料,其他金属新材料,5,3,2,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,磁性材料,有色金属,金属新材料,磁性材料,6,1,5,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他专用设备,机械设备,专用设备,其他专用设备,29,11,18,0,0,29,,0,29,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,农用机械,机械设备,专用设备,农用机械,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,印刷包装机械,机械设备,专用设备,印刷包装机械,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,楼宇设备,机械设备,专用设备,楼宇设备,5,2,3,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,环保设备,机械设备,专用设备,环保设备,11,4,7,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,纺织服饰设备,机械设备,专用设备,纺织服饰设备,5,3,2,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,能源及重型设备,机械设备,专用设备,能源及重型设备,17,8,9,0,0,17,,0,17,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,工程机械器件,机械设备,工程机械,工程机械器件,2,2,0,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,工程机械整机,机械设备,工程机械,工程机械整机,8,6,2,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他自动化设备,机械设备,自动化设备,其他自动化设备,5,3,2,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,工控设备,机械设备,自动化设备,工控设备,10,3,7,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,机器人,机械设备,自动化设备,机器人,10,3,7,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,激光设备,机械设备,自动化设备,激光设备,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,轨交设备,机械设备,轨交设备,轨交设备,10,4,6,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,仪器仪表,机械设备,通用设备,仪器仪表,13,3,10,0,0,13,,0,13,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他通用设备,机械设备,通用设备,其他通用设备,12,3,9,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,制冷空调设备,机械设备,通用设备,制冷空调设备,9,4,5,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,机床工具,机械设备,通用设备,机床工具,7,1,6,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,磨具磨料,机械设备,通用设备,磨具磨料,6,3,3,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,金属制品,机械设备,通用设备,金属制品,12,6,6,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他运输设备,汽车,摩托车及其他,其他运输设备,3,3,0,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,摩托车,汽车,摩托车及其他,摩托车,4,3,1,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,商用载客车,汽车,汽车整车,商用载客车,5,3,2,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,商用载货车,汽车,汽车整车,商用载货车,6,2,4,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,汽车经销商,汽车,汽车服务,汽车经销商,9,7,2,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,汽车综合服务,汽车,汽车服务,汽车综合服务,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他汽车零部件,汽车,汽车零部件,其他汽车零部件,14,6,8,0,0,14,,0,14,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,底盘与发动机系统,汽车,汽车零部件,底盘与发动机系统,30,9,21,0,0,30,,0,30,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,汽车电子电气系统,汽车,汽车零部件,汽车电子电气系统,11,3,8,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,车身附件及饰件,汽车,汽车零部件,车身附件及饰件,14,8,6,0,0,14,,0,14,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,轮胎轮毂,汽车,汽车零部件,轮胎轮毂,12,5,7,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,焦炭,煤炭,焦炭,焦炭,6,6,0,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,动力煤,煤炭,煤炭开采,动力煤,12,10,2,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,焦煤,煤炭,煤炭开采,焦煤,7,7,0,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,光伏加工设备,电力设备,光伏设备,光伏加工设备,9,4,5,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,光伏电池组件,电力设备,光伏设备,光伏电池组件,6,2,4,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,光伏辅材,电力设备,光伏设备,光伏辅材,10,5,5,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,硅料硅片,电力设备,光伏设备,硅料硅片,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,逆变器,电力设备,光伏设备,逆变器,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,电机,电力设备,电机,电机,8,2,6,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,燃料电池,电力设备,电池,燃料电池,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,电池化学品,电力设备,电池,电池化学品,21,8,13,0,0,21,,0,21,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,蓄电池及其他电池,电力设备,电池,蓄电池及其他电池,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,锂电专用设备,电力设备,电池,锂电专用设备,8,3,5,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,锂电池,电力设备,电池,锂电池,13,4,9,0,0,13,,0,13,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他电源设备,电力设备,电源设备,其他电源设备,12,1,11,0,0,12,,0,12,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,火电设备,电力设备,电源设备,火电设备,4,0,4,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,综合电力设备商,电力设备,电源设备,综合电力设备商,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,电工仪器仪表,电力设备,电网设备,电工仪器仪表,7,1,6,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,电网自动化设备,电力设备,电网设备,电网自动化设备,10,3,7,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,线缆部件及其他,电力设备,电网设备,线缆部件及其他,17,8,9,0,0,17,,0,17,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,输变电设备,电力设备,电网设备,输变电设备,15,4,11,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,配电设备,电力设备,电网设备,配电设备,9,4,5,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,风电整机,电力设备,风电设备,风电整机,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,风电零部件,电力设备,风电设备,风电零部件,13,5,8,0,0,13,,0,13,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,印制电路板,电子,元件,印制电路板,15,5,10,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,被动元件,电子,元件,被动元件,6,2,4,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,LED,电子,光学光电子,LED,15,0,15,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,光学元件,电子,光学光电子,光学元件,8,3,5,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,面板,电子,光学光电子,面板,16,5,11,0,0,16,,0,16,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他电子,电子,其他电子,其他电子,20,3,17,0,0,20,,0,20,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,分立器件,电子,半导体,分立器件,11,7,4,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,半导体材料,电子,半导体,半导体材料,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,半导体设备,电子,半导体,半导体设备,5,4,1,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,数字芯片设计,电子,半导体,数字芯片设计,14,7,7,0,0,14,,0,14,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,模拟芯片设计,电子,半导体,模拟芯片设计,14,11,3,0,0,14,,0,14,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,集成电路制造,电子,半导体,集成电路制造,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,集成电路封测,电子,半导体,集成电路封测,6,3,3,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,品牌消费电子,电子,消费电子,品牌消费电子,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,消费电子零部件及组装,电子,消费电子,消费电子零部件及组装,32,7,25,0,0,32,,0,32,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,电子化学品,电子,电子化学品,电子化学品,15,4,11,0,0,15,,0,15,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,油气及炼化工程,石油石化,油服工程,油气及炼化工程,7,3,4,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,油田服务,石油石化,油服工程,油田服务,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,油气开采,石油石化,油气开采,油气开采,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他石化,石油石化,炼化及贸易,其他石化,6,1,5,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,油品石化贸易,石油石化,炼化及贸易,油品石化贸易,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,炼油化工,石油石化,炼化及贸易,炼油化工,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,人力资源服务,社会服务,专业服务,人力资源服务,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,会展服务,社会服务,专业服务,会展服务,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,检测服务,社会服务,专业服务,检测服务,7,1,6,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,体育,社会服务,体育,体育,2,2,0,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,培训教育,社会服务,教育,培训教育,7,2,5,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,教育运营及其他,社会服务,教育,教育运营及其他,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,人工景区,社会服务,旅游及景区,人工景区,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,旅游综合,社会服务,旅游及景区,旅游综合,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,自然景区,社会服务,旅游景区,自然景区,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,酒店,社会服务,酒店餐饮,酒店,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,餐饮,社会服务,酒店餐饮,餐饮,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,家纺,纺织服饰,服装家纺,家纺,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,运动服装,纺织服饰,服装家纺,运动服装,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,非运动服装,纺织服饰,服装家纺,非运动服装,18,9,9,0,0,18,,0,18,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,鞋帽及其他,纺织服饰,服装家纺,鞋帽及其他,6,4,2,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他纺织,纺织服饰,纺织制造,其他纺织,7,3,4,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,印染,纺织服饰,纺织制造,印染,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,棉纺,纺织服饰,纺织制造,棉纺,5,1,4,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,辅料,纺织服饰,纺织制造,辅料,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他饰品,纺织服饰,饰品,其他饰品,2,2,0,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,钟表珠宝,纺织服饰,饰品,钟表珠宝,10,3,7,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,综合,综合,综合,综合,11,6,5,0,0,11,,0,11,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,洗护用品,美容护理,个护用品,洗护用品,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,生活用纸,美容护理,个护用品,生活用纸,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,化妆品制造及其他,美容护理,化妆品,化妆品制造及其他,4,0,4,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,品牌化妆品,美容护理,化妆品,品牌化妆品,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,医美服务,美容护理,医疗美容,医美服务,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,IT服务,计算机,计算机应用,IT服务,82,23,59,0,0,82,,0,82,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他计算机设备,计算机,计算机设备,其他计算机设备,29,5,24,0,0,29,,0,29,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,安防设备,计算机,计算机设备,安防设备,8,2,6,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,垂直应用软件,计算机,软件开发,垂直应用软件,51,9,42,0,0,51,,0,51,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,横向通用软件,计算机,软件开发,横向通用软件,18,7,11,0,0,18,,0,18,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,印刷,轻工制造,包装印刷,印刷,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,塑料包装,轻工制造,包装印刷,塑料包装,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,纸包装,轻工制造,包装印刷,纸包装,10,4,6,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,综合包装,轻工制造,包装印刷,综合包装,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,金属包装,轻工制造,包装印刷,金属包装,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他家居用品,轻工制造,家居用品,其他家居用品,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,卫浴制品,轻工制造,家居用品,卫浴制品,6,3,3,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,定制家居,轻工制造,家居用品,定制家居,7,4,3,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,成品家居,轻工制造,家居用品,成品家居,10,7,3,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,瓷砖地板,轻工制造,家居用品,瓷砖地板,5,0,5,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,娱乐用品,轻工制造,文娱用品,娱乐用品,4,1,3,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,文化用品,轻工制造,文娱用品,文化用品,2,0,2,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,大宗用纸,轻工制造,造纸,大宗用纸,8,5,3,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,特种纸,轻工制造,造纸,特种纸,7,4,3,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,通信工程及服务,通信,通信服务,通信工程及服务,10,1,9,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,通信应用增值服务,通信,通信服务,通信应用增值服务,7,0,7,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,其他通信设备,通信,通信设备,其他通信设备,5,2,3,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,通信线缆及配套,通信,通信设备,通信线缆及配套,5,2,3,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,通信终端及配件,通信,通信设备,通信终端及配件,19,8,11,0,0,19,,0,19,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,通信网络设备及器件,通信,通信设备,通信网络设备及器件,18,1,17,0,0,18,,0,18,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,冶钢辅料,钢铁,冶钢原料,冶钢辅料,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,铁矿石,钢铁,冶钢原料,铁矿石,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,板材,钢铁,普钢,板材,7,5,2,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,钢铁管材,钢铁,普钢,钢铁管材,1,1,0,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,长材,钢铁,普钢,长材,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,特钢,钢铁,特钢,特钢,8,3,5,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,农商行,银行,农商行,农商行,6,4,2,0,0,6,,0,6,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,城商行,银行,城商行,城商行,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,保险,非银金融,保险,保险,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,信托,非银金融,多元金融,信托,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他多元金融,非银金融,多元金融,其他多元金融,1,0,1,0,0,1,,0,1,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,期货,非银金融,多元金融,期货,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,租赁,非银金融,多元金融,租赁,2,1,1,0,0,2,,0,2,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,资产管理,非银金融,多元金融,资产管理,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,金融信息服务,非银金融,多元金融,金融信息服务,3,0,3,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,金融控股,非银金融,多元金融,金融控股,9,6,3,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,证券,非银金融,证券,证券,10,6,4,0,0,10,,0,10,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,烘焙食品,食品饮料,休闲食品,烘焙食品,4,3,1,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,熟食,食品饮料,休闲食品,熟食,3,2,1,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,零食,食品饮料,休闲食品,零食,8,2,6,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,乳品,食品饮料,食品加工,乳品,7,2,5,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,保健品,食品饮料,食品加工,保健品,4,2,2,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,肉制品,食品饮料,食品加工,肉制品,5,1,4,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,调味发酵品,食品饮料,食品加工,调味发酵品,7,5,2,0,0,7,,0,7,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,预加工食品,食品饮料,食品加工,预加工食品,5,2,3,0,0,5,,0,5,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,其他酒类,食品饮料,饮料制造,其他酒类,8,6,2,0,0,8,,0,8,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,啤酒,食品饮料,饮料制造,啤酒,3,1,2,0,0,3,,0,3,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.
+C3,,白酒,食品饮料,饮料制造,白酒,9,6,3,0,0,9,,0,9,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,ambiguous_requires_metadata,Listing/provider/coverage assessment is incomplete.
+C3,,软饮料,食品饮料,饮料制造,软饮料,4,3,1,0,0,4,,0,4,,,,,,partial,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,0,,0,,0,technically_insufficient,Static stock count is below the six-stock K=5 minimum.

@@ -1,0 +1,16 @@
+{
+  "primary_rows": 2483,
+  "legacy_rows": 1172,
+  "schemas_identical": true,
+  "primary_only_tickers": 1794,
+  "legacy_only_tickers": 483,
+  "common_tickers": 689,
+  "common_exact_rows": 689,
+  "common_taxonomy_mismatches": 0,
+  "relationship": "unresolved_legacy_metadata",
+  "primary_sha256": "0a2858604f0020c54859ddb6b124484fdba460f56bc2bcc8aa465f278cfe0d0c",
+  "legacy_sha256": "76d0573911488856ede184c47976685ee29ed06be6143c49fdc4830b7438eb9e",
+  "taxonomy_point_in_time": false,
+  "taxonomy_effective_date": "unknown",
+  "taxonomy_provider": "unknown"
+}

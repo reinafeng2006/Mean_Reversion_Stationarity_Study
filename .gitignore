@@ -54,6 +54,16 @@ outputs/diagnostics/**
 !outputs/tables/core/final_report/**
 !outputs/figures/core/final_report/**
 
+# Frozen outcome-blind Stage VIII-1 universe-audit artifacts only
+!outputs/diagnostics/cross_industry/industry_inventory.csv
+!outputs/diagnostics/cross_industry/universe_audit_report.md
+!outputs/diagnostics/cross_industry/completed_industry_inventory.csv
+!outputs/diagnostics/cross_industry/eligibility_by_window.csv
+!outputs/diagnostics/cross_industry/metadata_acquisition_report.md
+!outputs/diagnostics/cross_industry/taxonomy_provenance_report.json
+!outputs/diagnostics/cross_industry/taxonomy_provenance_report.md
+!outputs/diagnostics/cross_industry/final_technical_eligibility_report.md
+
 # Preserved prototype inputs and generated figures
 prototypes/data/**
 prototypes/output/**
@@ -69,3 +79,7 @@ prototypes/output/**
 *.db
 *.sqlite
 *.sqlite3
+
+# Local full-text literature sources (derived notes and metadata remain tracked)
+literature/papers/**
+!literature/papers/README.md

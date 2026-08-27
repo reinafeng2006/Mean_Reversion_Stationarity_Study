@@ -1,0 +1,171 @@
+# Structured bibliographic and workflow metadata.
+# This file is not an evidence assessment and contains no admitted claims.
+# Do not populate bibliographic facts from memory or partial access.
+
+# Allowed evidence_status values:
+#   discovery
+#   full_text_available
+#   triaged
+#   admitted_light
+#   admitted_deep
+#   archived
+#   rejected_as_evidence
+
+# Field schema for each future entry:
+# - id: stable internal paper identifier; normally matches the source/note stem
+# - citation_key: bibliography-manager key, if used
+# - authors: ordered list of author names verified from the source
+# - year: publication or version year
+# - title: verified title
+# - venue: journal, series, institution, or repository
+# - doi: DOI, if objectively verified
+# - official_url: stable publisher/repository/authoritative source URL
+# - local_file: literature/papers/<deterministic_filename>.pdf
+# - sha256: hash of the exact local full-text version reviewed
+# - note_file: literature/notes/<id>.md
+# - full_text_verified: true or false
+# - full_text_verified_date: YYYY-MM-DD or null
+# - publication_status: peer_reviewed, working_paper, preprint, thesis, or other
+# - review_depth: triage, light, deep, or null before review
+# - evidence_status: one of the allowed values above
+# - evidence_status_history: optional administrative history retained during
+#   status-schema migrations
+# - deep_claim_ids: optional stable Claim IDs admitted through selective deep
+#   review while the paper-level review_depth/evidence_status remain unchanged
+# - partial_deep_review_date: YYYY-MM-DD when deep_claim_ids is present
+# - partial_deep_review_note: exact boundary of the claim-level escalation
+# - added_date: YYYY-MM-DD
+
+# Full-text availability does not imply evidence admission, and evidence
+# admission does not imply acceptance of every claim.
+papers:
+  - id: sun_2025_survey_non_ml
+    citation_key: sun_2025_survey_non_ml
+    authors:
+      - Yufei Sun
+    year: 2025
+    title: "A survey of statistical arbitrage pairs trading strategies with non-machine learning methods, 2016-2023"
+    venue: "Faculty of Economic Sciences, University of Warsaw, Working Papers 19/2025 (482)"
+    doi: null
+    official_url: "https://www.wne.uw.edu.pl/application/files/5317/5698/2606/WNE_WP482.pdf"
+    local_file: "literature/papers/A SURVEY OF STATISTICAL ARBITRAGE PAIRS.pdf"
+    sha256: "9eaac8332fdc9f013ae8eca9323696727057d1cbb4f7a6845b96e67518358e3e"
+    note_file: "literature/notes/sun_2025_survey_non_ml.md"
+    full_text_verified: true
+    full_text_verified_date: 2026-08-26
+    publication_status: working_paper
+    review_depth: light
+    evidence_status: admitted_light
+    evidence_status_history:
+      - status: full_text_available
+        date: 2026-08-26
+      - status: admitted_light
+        date: 2026-08-27
+    added_date: 2026-08-26
+
+  - id: chen_alexiou_2025_etf_pairs
+    citation_key: chen_alexiou_2025_etf_pairs
+    authors:
+      - Kezhong Chen
+      - Constantinos Alexiou
+    year: 2025
+    title: "Cointegration-based pairs trading: identifying and exploiting similar exchange-traded funds"
+    venue: "Journal of Asset Management 26: 464-488"
+    doi: "10.1057/s41260-025-00416-0"
+    official_url: "https://link.springer.com/article/10.1057/s41260-025-00416-0"
+    local_file: "literature/papers/Cointegration‑based pairs trading identifying and exploiting similar_2025.pdf"
+    sha256: "a971feaa8aab596bdcb452101a1f8eba0bed1249165e0c784b418949d400289e"
+    note_file: "literature/notes/chen_alexiou_2025_etf_pairs.md"
+    full_text_verified: true
+    full_text_verified_date: 2026-08-26
+    publication_status: peer_reviewed
+    review_depth: deep
+    evidence_status: admitted_deep
+    evidence_status_history:
+      - status: admitted
+        note: "Legacy admission status before the tiered-workflow migration."
+    added_date: 2026-08-26
+
+  - id: ti_et_al_2024_improving_cointegration
+    citation_key: ti_et_al_2024_improving_cointegration
+    authors:
+      - Yen-Wu Ti
+      - Tian-Shyr Dai
+      - Kuan-Lun Wang
+      - Hao-Han Chang
+      - You-Jia Sun
+    year: 2024
+    title: "Improving Cointegration-Based Pairs Trading Strategy with Asymptotic Analyses and Convergence Rate Filters"
+    venue: "Computational Economics 64: 2717-2745"
+    doi: "10.1007/s10614-023-10539-4"
+    official_url: "https://link.springer.com/article/10.1007/s10614-023-10539-4"
+    local_file: "literature/papers/Improving Cointegration‑Based Pairs Trading Strategy_2024.pdf"
+    sha256: "ac3dfe35c81d451e02effb2bc21ab76814ab9424ef23b3ed632c3d34b7d81087"
+    note_file: "literature/notes/ti_2024_improving_cointegration.md"
+    full_text_verified: true
+    full_text_verified_date: 2026-08-26
+    publication_status: peer_reviewed
+    review_depth: deep
+    evidence_status: admitted_deep
+    evidence_status_history:
+      - status: admitted
+        note: "Legacy admission status before the tiered-workflow migration."
+    added_date: 2026-08-26
+
+  - id: brunetti_de_luca_2023_preselection
+    citation_key: brunetti_de_luca_2023_preselection
+    authors:
+      - Marianna Brunetti
+      - Roberta De Luca
+    year: 2023
+    title: "Pre-selection in cointegration-based pairs trading"
+    venue: "Statistical Methods & Applications 32: 1611-1640"
+    doi: "10.1007/s10260-023-00702-4"
+    official_url: "https://link.springer.com/article/10.1007/s10260-023-00702-4"
+    local_file: "literature/papers/Pre‑selection in cointegration‑based pairs trading_2023.pdf"
+    sha256: "3487aa397a07b42f6d2a1b63172d4b02b6c70eb4b3a727c177694cbbce7649ab"
+    note_file: "literature/notes/brunetti_2023_preselection.md"
+    full_text_verified: true
+    full_text_verified_date: 2026-08-26
+    publication_status: peer_reviewed
+    review_depth: deep
+    evidence_status: admitted_deep
+    evidence_status_history:
+      - status: admitted
+        note: "Legacy admission status before the tiered-workflow migration."
+    added_date: 2026-08-26
+
+  - id: dai_et_al_2025_unconventional_refinement
+    citation_key: dai_et_al_2025_unconventional_refinement
+    authors:
+      - Tian-Shyr Dai
+      - Hung-Sheng Kuo
+      - Hao-Han Chang
+      - Tzu-Chi Huang
+      - Chu-Lan Michael Kao
+    year: 2025
+    title: "Unconventional Refinement for VECM-Based Pairs Trading Strategy through Asymptotic Properties"
+    venue: "Computational Economics"
+    doi: "10.1007/s10614-025-11227-1"
+    official_url: "https://link.springer.com/article/10.1007/s10614-025-11227-1"
+    local_file: "literature/papers/Unconventional Refinement for VECM-Based Pairs Trading Strategy through Asymptotic Properties_2025.pdf"
+    sha256: "73098317eddb0b1e0d7a25dd283fcc05fb5d08c6ebe0cea72b1c8ead36b1f44a"
+    note_file: "literature/notes/dai_2025_unconventional_refinement_triage.md"
+    full_text_verified: true
+    full_text_verified_date: 2026-08-26
+    publication_status: peer_reviewed
+    review_depth: triage
+    evidence_status: triaged
+    deep_claim_ids:
+      - DAI2025-C01
+      - DAI2025-C02
+      - DAI2025-C03
+      - DAI2025-C04
+      - DAI2025-C05
+      - DAI2025-C06
+    partial_deep_review_date: 2026-08-27
+    partial_deep_review_note: "Only triage claims T03-T07 and the minimum necessary upstream dependency were selectively deep-audited; the remainder of the paper remains triaged."
+    evidence_status_history:
+      - status: full_text_available
+        note: "Complete full text verified before adaptive-workflow triage."
+    added_date: 2026-08-26
