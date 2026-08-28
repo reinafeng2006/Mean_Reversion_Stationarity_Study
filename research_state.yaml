@@ -4,7 +4,7 @@ updated_at: "2026-08-28T00:00:00+08:00"
 facts:
   project: a_share_cross_industry_mean_reversion_stability
   branch: cross-industry-extension
-  head_commit: 285a8748601a186b39983b7c71142ea7b160281c
+  head_commit: f5dc5cf22aa6740a36c9fee250a2ab4876da6c3d
   core_freeze_commit: 8f5915e
   pre_empirical_freeze_commit: 61ac310
   current_milestone: final_research_synthesis
@@ -264,7 +264,7 @@ facts:
     final_synthesis_empirical_artifacts_changed: false
     final_synthesis_methodology_changed: false
     final_synthesis_held_out_industries_inspected: 0
-  last_commit: 285a8748601a186b39983b7c71142ea7b160281c
+  last_commit: f5dc5cf22aa6740a36c9fee250a2ab4876da6c3d
   literature_checkpoint: docs/literature_evidence_synthesis_checkpoint_02.md
 
 plan:
