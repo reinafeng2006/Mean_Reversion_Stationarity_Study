@@ -1,13 +1,13 @@
 schema_version: 1
-updated_at: "2026-08-27T20:30:00+08:00"
+updated_at: "2026-08-28T00:00:00+08:00"
 
 facts:
   project: a_share_cross_industry_mean_reversion_stability
   branch: cross-industry-extension
-  head_commit: 5465cf07164e0f30291f379ad162f058bdfc4be9
+  head_commit: 285a8748601a186b39983b7c71142ea7b160281c
   core_freeze_commit: 8f5915e
   pre_empirical_freeze_commit: 61ac310
-  current_milestone: stage_viii_development
+  current_milestone: final_research_synthesis
   milestone_status: complete_frozen
   heldout_status: sealed_uninspected
   stage_freeze_status:
@@ -36,8 +36,12 @@ facts:
     - stage_viii_c_eq2_loio_protocol
     - stage_viii_c_eq2_loio_development
     - stage_viii_development_sample_synthesis
-  pending_components:
-    - final_held_out_validation_authorization
+    - final_research_synthesis
+    - final_claim_and_numerical_audit
+    - final_publication_inventory
+    - reusable_pipeline_extraction
+    - bounded_future_research_map
+  pending_components: []
   blocked_decisions: []
   verified_counts:
     taxonomy_securities: 2483
@@ -128,58 +132,49 @@ facts:
       held_out_access: prohibited
   milestone_contract:
     objective: >-
-      Test whether formation phi_IS contains generalizable information about
-      phi_OOS using one frozen strict leave-one-industry-out OLS experiment
-      across the 18 external development industries.
+      Integrate the frozen Pharma Stage I-VII and Stage VIII-A-C development
+      evidence into one bounded, traceable final research synthesis without
+      generating or inspecting new outcomes.
     allowed_inputs:
-      - frozen_18_industry_development_assignment
-      - technical_universe_and_listing_metadata
-      - independent_a_share_trading_calendar
-      - frozen_stage_viii_b_industry_year_phi_is_and_phi_oos
+      - frozen_pharma_empirical_artifacts_and_documents
+      - frozen_stage_viii_a_b_c_development_artifacts_and_documents
+      - admitted_literature_claims_and_synthesis_checkpoints
+      - research_decisions_logs_and_milestone_commits
     protected_inputs:
       - seven_held_out_external_industry_outcomes
     allowed_methods:
-      - intercept_ols_phi_oos_on_phi_is
-      - strict_leave_one_industry_out_validation
-      - training_fold_mean_baseline
-      - equal_industry_delta_mae_acceptance_rule
-      - prespecified_secondary_diagnostics
-    forbidden_methods:
-      - additional_predictors_or_feature_selection
-      - nonlinear_models_transformations_or_hyperparameter_tuning
-      - half_life_as_competing_target
-      - survival_or_performance_prediction
-      - row_wise_cross_validation
-      - global_development_mean_baseline
-      - held_out_outcome_access
-      - adaptive_trading_models
-    required_outputs:
-      - loio_industry_year_predictions
-      - loio_industry_mae_comparison
-      - fold_coefficients
-      - overall_validation_summary
-      - prediction_diagnostics_and_figures
-      - acceptance_classification
-      - sample_and_leakage_audit
-    validation_requirements:
-      - exact_18_industry_scope_and_zero_held_out
-      - exact_single_predictor_and_target_boundary
-      - exact_18_fold_industry_separation
-      - training_only_coefficients_and_baseline
-      - equal_industry_mae_reconciliation
-      - no_held_out_access
       - deterministic_artifact_reconciliation
-      - full_pytest_and_production_ruff
+      - claim_scope_audit
+      - literature_claim_traceability
+      - documentation_synthesis_and_packaging
+    forbidden_methods:
+      - new_empirical_analysis_or_literature_search
+      - alternative_stage_viii_c_models_targets_or_predictors
+      - held_out_outcome_access
+      - stage_viii_d
+      - changes_to_frozen_methods_results_or_literature_assessments
+    required_outputs:
+      - unified_final_research_synthesis
+      - audited_final_claims_and_numerical_reconciliation
+      - final_publication_inventory
+      - reusable_research_pipeline
+      - bounded_future_research_map
+      - factual_state_and_log_update
+    validation_requirements:
+      - headline_values_reconcile_to_frozen_artifacts
+      - claims_trace_to_artifacts_and_admitted_literature
+      - frozen_artifact_hashes_unchanged
+      - zero_held_out_outcome_access
+      - no_methodology_result_or_literature_assessment_change
     stop_conditions:
       - protected_held_out_access_requested
-      - frozen_protocol_conflict
-      - fold_or_sample_reconciliation_failure
       - material_unreconciled_contradiction
-      - any_new_model_predictor_target_or_acceptance_choice
+      - any_new_hypothesis_model_or_intervention_choice
     completion_definition: >-
-      All 18 LOIO folds and required artifacts reconcile; the frozen acceptance
-      rule is applied; tests and Ruff pass; no held-out outcome is inspected;
-      and the pass/fail stopping rule is followed without model adaptation.
+      Final claims and headline values reconcile to frozen sources; the unified
+      synthesis, publication inventory, reusable pipeline, and future map are
+      documented; the holdout remains sealed; and repository state remains
+      complete_frozen and paused.
   protected_data:
     pharma:
       role: discovery_reference
@@ -227,8 +222,12 @@ facts:
     stage_viii_development_results: docs/extension_cross_industry_results.md
     stage_viii_development_discussion: docs/extension_cross_industry_discussion.md
     literature_checkpoint_02: docs/literature_evidence_synthesis_checkpoint_02.md
+    final_research_synthesis: docs/final_research_synthesis.md
+    final_publication_inventory: docs/final_publication_inventory.md
+    reusable_research_pipeline: docs/reusable_research_pipeline.md
+    future_research_map: docs/future_research_map.md
   last_validation:
-    date: "2026-08-27"
+    date: "2026-08-28"
     pytest: 126_passed
     production_ruff_lint: clean
     production_ruff_format: clean
@@ -259,8 +258,14 @@ facts:
     stage_viii_b_positive_net_industries_reporting_correction: 13_of_18
     literature_assessments_changed: false
     python_environment: python_3_11_9_project_venv
-  last_commit: 5465cf07164e0f30291f379ad162f058bdfc4be9
-  literature_checkpoint: docs/literature_evidence_synthesis_checkpoint_01.md
+    final_synthesis_headline_reconciliation: passed
+    final_synthesis_claim_traceability: passed
+    final_synthesis_material_contradictions: 0
+    final_synthesis_empirical_artifacts_changed: false
+    final_synthesis_methodology_changed: false
+    final_synthesis_held_out_industries_inspected: 0
+  last_commit: 285a8748601a186b39983b7c71142ea7b160281c
+  literature_checkpoint: docs/literature_evidence_synthesis_checkpoint_02.md
 
 plan:
   next_action:

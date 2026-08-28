@@ -29,18 +29,24 @@ they are evaluated in the following out-of-sample trading year?
 The frozen core pair baseline uses formation-period return-correlation
 screening, Top `K = 5`, a log-price OLS residual spread, an ADF screen at
 `p < 0.05`, and a rolling residual-spread Z-score. The empirical pipeline is
-complete through the frozen Stage VII robustness analysis.
+complete through the frozen Stage VII robustness analysis. The cross-industry
+extension is complete through its frozen Stage VIII-A–C development-sample
+evidence: broad descriptive replication and heterogeneity were documented, and
+the prespecified LOIO predictive model failed its acceptance rule.
 
 ## Project status
 
-**Core empirical research: complete through Stage VII.**
+**Research synthesis: complete for the frozen Pharma core and Stage VIII
+development evidence.**
 
 - Research design: complete.
 - Data layer: complete for the frozen study.
 - Methodology: complete and frozen.
-- Results: consolidated.
-- Discussion: drafted.
-- Conclusion: pending.
+- Pharma Results, Discussion, and Conclusion: complete.
+- Cross-industry development Results and Discussion: complete.
+- Final integrated synthesis: complete.
+- Seven external held-out industries: sealed and outcome-uninspected after the
+  Stage VIII-C development gate failed.
 - Nonlinear Price-State Estimation extension: design documented; implementation
   not started.
 
@@ -88,7 +94,13 @@ Start with:
 - [`docs/04_results.md`](docs/04_results.md)
 - [`docs/05_discussion.md`](docs/05_discussion.md)
 - [`docs/06_conclusion.md`](docs/06_conclusion.md)
+- [`docs/final_research_synthesis.md`](docs/final_research_synthesis.md) —
+  integrated Pharma and cross-industry development evidence
+- [`docs/final_publication_inventory.md`](docs/final_publication_inventory.md)
+- [`docs/reusable_research_pipeline.md`](docs/reusable_research_pipeline.md)
+- [`docs/future_research_map.md`](docs/future_research_map.md)
 - [`docs/research_decisions.md`](docs/research_decisions.md)
+- [`docs/extension_cross_industry.md`](docs/extension_cross_industry.md)
 - [`docs/extension_price_state.md`](docs/extension_price_state.md) — separate,
   unimplemented extension design
 
